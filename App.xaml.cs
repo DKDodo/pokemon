@@ -10,7 +10,7 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test")
+        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test")
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             var destination = e.Args[1];
@@ -32,6 +32,12 @@ public partial class App : Application
                         break;
                     case "--ui-test":
                         TestWindow(guide, destination);
+                        break;
+                    case "--release-test":
+                        var installed = AppUpdates.Current;
+                        var latest = await AppUpdates.GetLatest(CancellationToken.None);
+                        await File.WriteAllTextAsync(destination,
+                            $"Yerel {installed} · GitHub {latest.Version} · Yeni sürüm {latest.IsNewer}\n{latest.Download}");
                         break;
                 }
                 Shutdown(0);
@@ -56,7 +62,8 @@ public partial class App : Application
         {
             ["charmlar"] = "charms", ["exp share"] = "exp-share", ["6x31"] = "breeding-current",
             ["dark lord"] = "dark-lord", ["ability capsule"] = "capsule", ["leftovers"] = "field-",
-            ["npc yumurta kaç saatte"] = "egg-reset"
+            ["npc yumurta kaç saatte"] = "egg-reset", ["günlük yumurta farmı"] = "egg-farm-route",
+            ["sinnoh farm threadkeeper"] = "egg-farm-sinnoh"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -70,7 +77,25 @@ public partial class App : Application
         var catalogueCount = guide.Baseline.Metrics.GetValueOrDefault("TM ve Hareket|TM kataloğundaki kayıt sayısı");
         if (tms.ToString(System.Globalization.CultureInfo.InvariantCulture) != catalogueCount || old != 119)
             throw new InvalidOperationException("TM kataloğu veya arşivi eksik.");
-        return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama doğrulandı";
+        TestReleaseDocument();
+        return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
+    }
+
+    private static void TestReleaseDocument()
+    {
+        var trusted = AppUpdates.Read("""
+           {"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://github.com/DKDodo/pokemon/releases/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe"}]}
+           """u8.ToArray());
+        if (!trusted.IsNewer || trusted.Version != new Version(99, 0, 0))
+            throw new InvalidOperationException("Yeni sürüm karşılaştırması çalışmadı.");
+        try
+        {
+            AppUpdates.Read("""
+               {"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://example.invalid/PokemonMMO-Saha-Rehberi.exe"}]}
+               """u8.ToArray());
+        }
+        catch (InvalidDataException) { return; }
+        throw new InvalidOperationException("Yayın belgesinde depo dışı bir indirme kabul edildi.");
     }
 
     private static void TestWindow(Guide guide, string folder)
@@ -89,7 +114,7 @@ public partial class App : Application
         window.TestUpdates();
         Capture(window, Path.Combine(folder, "updates.png"));
         window.Close();
-        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, makale, rapor kategorileri");
+        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, rota, ana ekran güncellemeleri, rapor kategorileri");
     }
 
     private static void Capture(Window window, string path)

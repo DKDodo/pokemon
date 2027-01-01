@@ -24,10 +24,21 @@ internal sealed record Guide(Entry[] Entries, Release[] Releases, Baseline Basel
 {
     public static Guide Load()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("guide.json")
-            ?? throw new InvalidDataException("Rehber verisi bulunamadı.");
-        return JsonSerializer.Deserialize<Guide>(stream, Codec.Json)
-            ?? throw new InvalidDataException("Rehber verisi okunamadı.");
+        var guide = Read<Guide>("guide.json");
+        var routes = Read<Entry[]>("egg-route.json");
+        return guide with
+        {
+            Entries = [.. guide.Entries, .. routes],
+            Featured = ["egg-farm-route", .. guide.Featured]
+        };
+    }
+
+    private static T Read<T>(string resource)
+    {
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource)
+            ?? throw new InvalidDataException($"Rehber verisi bulunamadı. {resource}");
+        return JsonSerializer.Deserialize<T>(stream, Codec.Json)
+            ?? throw new InvalidDataException($"Rehber verisi okunamadı. {resource}");
     }
 }
 

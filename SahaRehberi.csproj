@@ -8,11 +8,12 @@
     <AssemblyName>SahaRehberi</AssemblyName>
     <RootNamespace>SahaRehberi</RootNamespace>
     <ApplicationIcon>Data/app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data/guide.json" LogicalName="guide.json" />
+    <EmbeddedResource Include="Data/egg-route.json" LogicalName="egg-route.json" />
     <Resource Include="Data/app.ico" />
   </ItemGroup>
 </Project>

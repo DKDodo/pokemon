@@ -1,0 +1,105 @@
+[
+  {
+    "id": "egg-farm-route",
+    "title": "Günlük yumurta farmı · hızlı rota",
+    "summary": "Red → Mewtwo → Lt. Surge → Forest Sketcher Pia → Shrine Keeper Hana → Morty → Jasmine → Eusine.",
+    "details": [
+      "1. Red · Fly ile Mt. Silver → Mount Silver Cave Summit (30, 11). Pikachu yumurtası %30. Hikâyedeki Red galibiyeti gerekir.",
+      "2. Mewtwo · Fly ile Cerulean → Cerulean Cave B1F (56, 24). Normalde %10 toplam yumurta, zırhlı günde %27. 8 Kanto rozeti ve Mewtwo yakalama kaydı gerekir.",
+      "3. Lt. Surge · Mağaradan çıkınca Route 10 Fly durağı → onarılmış Power Plant (19, 10). Zapdos %5. Kanto şampiyonluğu ve santral onarımı gerekir.",
+      "4. Forest Sketcher Pia · Fly ile Viridian → Route 2 güney kapısı → Viridian Forest (18, 49). Mew %5.",
+      "5. Shrine Keeper Hana · Fly ile Azalea → batı kapısı → Ilex Forest (16, 56). Celebi %5.",
+      "6. Morty · Fly ile Ecruteak → Burned Tower B1F (18, 12). Entei %5.",
+      "7. Jasmine · Fly ile Olivine, Pokémon Center yakınında (13, 37). Raikou %5.",
+      "8. Eusine · Fly ile Cianwood (16, 23). Suicune %5. Sinnoh veya Unova turuna geçeceksen buradan Olivine limanına dön.",
+      "Sekiz galibiyetin beklentisi normal günde 0,70, zırhlı Mewtwo gününde 0,87 yumurta. Bağımsız ödül çekilişi varsayımıyla en az bir yumurta olasılığı sırasıyla yaklaşık %53,7 ve %62,4.",
+      "Red ve Mewtwo üçlü savaş. En az üç sağlıklı Pokémon götür. Guardian’lar çiftli savaş. Yumurtaya yer kalmadığında ödül PC’ye gider.",
+      "Guardian hikâyesi kapalıysa görev günlüğünden başlangıç NPC’sini izle. Bu görevler bir defa açılır. Fly durakları önceden ziyaret edilmiş, rotadaki savaşlar açılmış kabul edildi.",
+      "Sıralama yumurta olasılığı ve harita sapmasına göre önerildi. Savaş ve yol süreleri kronometreyle ölçülmedi. Bir %5 durağına göre Red’in şansı 6 kat, normal Mewtwo’nun 2 kat, zırhlı Mewtwo’nun 5,4 kat.",
+      "Vaktin varsa Kanto, Johto, Sinnoh ve Unova rota kayıtlarını kullan. 30 günlük NPC’nin tümü kazanılırsa beklenen yumurta sayısı normal günde 1,80, zırhlı günde 1,97."
+    ],
+    "terms": "yumurta farm farmı farming günlük rota en verimli hızlı red mewtwo npc sıra boss kısa rotası",
+    "category": "Yumurtalar",
+    "version": "0.961.0",
+    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+  },
+  {
+    "id": "egg-farm-kanto",
+    "title": "Günlük yumurta rotası · Kanto ve Sevii",
+    "summary": "Mewtwo → Lt. Surge → Forest Sketcher Pia → Lorelei → Blaine.",
+    "details": [
+      "1. Fly Cerulean → Cerulean Cave B1F (56, 24) → Mewtwo. Normal %10, zırhlı gün %27 toplam.",
+      "2. Fly Route 10 (Rock Tunnel) → Power Plant Repaired (19, 10) → Lt. Surge. Zapdos %5.",
+      "3. Fly Viridian → Route 2 güney kapısından Viridian Forest (18, 49) → Forest Sketcher Pia. Mew %5. İlk seferde Photo Aide Vivi ile Route 25 Sea Cottage’da konuş.",
+      "4. Fly Cinnabar → Route 20 üzerinden Seafoam Islands B4F (30, 12) → Lorelei. Articuno %5.",
+      "5. Sevii erişimin açıksa One Island → Kindle Road → Mt. Ember Summit (9, 7) → Blaine. Moltres %5. Cinnabar’daki Bill ilk Sevii geçişini açar.",
+      "Üç kuşun özel form günü ihtimali %20. Bu durumda Galar formu ödül havuzuna geçer ve yumurta çekilişi %5 kalır. Uzun mağara ve ada sapmalarını sona bırak.",
+      "Mewtwo için 8 Kanto rozeti ve yakalama kaydı. Diğer dört NPC için Kanto şampiyonluğu. Lt. Surge için ayrıca santral onarımı."
+    ],
+    "terms": "kanto sevii yumurta farm tam rota galar moltres articuno zapdos mew",
+    "category": "Yumurtalar",
+    "version": "0.961.0",
+    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+  },
+  {
+    "id": "egg-farm-johto",
+    "title": "Günlük yumurta rotası · Johto",
+    "summary": "Red → Shrine Keeper Hana → Morty → Zuki → Jasmine → Eusine → Kimono Girl Sayo.",
+    "details": [
+      "1. Mt. Silver Fly durağı → Mount Silver Cave Summit (30, 11) → Red. Pikachu %30, hikâyedeki Red galibiyeti gerekir.",
+      "2. Fly Azalea → Ilex Forest (16, 56) → Shrine Keeper Hana. Celebi %5. İlk görev Kurt’ta, Azalea.",
+      "3. Fly Ecruteak → Burned Tower B1F (18, 12) → Morty. Entei %5. İlk görev Rin the Bellmaker’da, Burned Tower 1F.",
+      "4. Ecruteak’tan Bell Tower Roof (13, 13) → Zuki and the Kimono Girls. Ho-Oh %5. Ho-Oh yakalama kaydı ve Dance Theater’daki Theater Drummer görevi gerekir. Kuleyi çıkacaksan Morty’den sonra yap.",
+      "5. Fly Olivine (13, 37) → Jasmine. Raikou %5. İlk seferde Lighthouse Light Room’da Keeper Fen.",
+      "6. Fly Cianwood (16, 23) → Eusine. Suicune %5.",
+      "7. Route 41 → Whirl Islands B3F Lugia Cave (13, 28) → Kimono Girl Sayo. Lugia %5. İlk görev Ecruteak Dance Theater’da Apprentice Mio. Mağara sapmasını sona bırak.",
+      "Guardian’lar Johto şampiyonluğu ister. Bölge değişimi gerekiyorsa Olivine limanının dış iskelesinde Sailor Britton (20, 22)."
+    ],
+    "terms": "johto yumurta farm tam rota hooh lugia celebi raikou entei suicune",
+    "category": "Yumurtalar",
+    "version": "0.961.0",
+    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+  },
+  {
+    "id": "egg-farm-sinnoh",
+    "title": "Günlük yumurta rotası · Sinnoh",
+    "summary": "The Reed Singer → Dream Nurse Mara → The Dreaming Boy → Keeper of Memory → The Clockmaker → Threadkeeper Nia → Bridge Scout Kai → The Lost Hiker.",
+    "details": [
+      "1. Fly Twinleaf → Lake Verity (52, 37) → The Reed Singer. Mesprit %5. İlk görev Twinleaf’te Cora.",
+      "2. Fly Canalave → Sailor Eldritch (26, 50) → Fullmoon Island (13, 13) → Dream Nurse Mara. Cresselia %5.",
+      "3. Fullmoon iskelesindeki Night Ferry (17, 15) → Newmoon Island (13, 13) → The Dreaming Boy. Darkrai %5. İlk görev Fullmoon’da Night Watch Ivo. Buradan dönüş de Night Ferry ile.",
+      "4. Fly Snowpoint → Lake Acuity (15, 43) → Keeper of Memory. Uxie %5. İlk görev Snowpoint’te Librarian Edith.",
+      "5. Mt. Coronet → Spear Pillar (31, 35) → The Clockmaker. Dialga %5. İlk görev Celestic’te Archivist Nessa.",
+      "6. Aynı Spear Pillar haritasında (35, 32) → Threadkeeper Nia. Palkia %5. İlk görev Canalave’de Pilot Orla. İki savaşı tek tırmanışta yap.",
+      "7. Valor Lakefront → Lake Valor (38, 14) → Bridge Scout Kai. Azelf %5. İlk görev Solaceon’da Scout Ren.",
+      "8. Sendoff Spring → Turnback Cave (15, 12) → The Lost Hiker. Giratina %5. İlk görev Sendoff Spring’de Ranger Toma.",
+      "Sekiz savaş için Sinnoh şampiyonluğu ve ilgili guardian görevleri gerekir. Canalave adalarını aynı feribot turunda, Spear Pillar ikilisini aynı tırmanışta bitir."
+    ],
+    "terms": "sinnoh yumurta farm tam rota dialga palkia darkrai cresselia giratina uxie mesprit azelf",
+    "category": "Yumurtalar",
+    "version": "0.961.0",
+    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+  },
+  {
+    "id": "egg-farm-unova",
+    "title": "Günlük yumurta rotası · Unova",
+    "summary": "Engineer Len → Oath Student Lark → Warden Asha → Mechanic Penn → Trail Scout Fern → Mason Gale → Ranger Finn → Captain Mira → Harvest Keeper Sol → Dr. Sera.",
+    "details": [
+      "1. Fly Nimbasa City (28, 36) → Engineer Len. Zekrom %5. İlk görev Virbank’ta Nurse Aya.",
+      "2. Fly Floccesy → Pledge Grove (14, 29) → Oath Student Lark. Keldeo %5. İlk görev Floccesy’de Stable Hand Pip.",
+      "3. Route 6 → Mistralton Cave → Guidance Chamber (6, 2) → Warden Asha. Cobalion %5. İlk görev mağarada Miner Bram.",
+      "4. Fly Mistralton City → Route 7 (50, 12) → Mechanic Penn. Thundurus %5. İlk görev şehirde Pilot Tess.",
+      "5. Fly Opelucid → Route 11 (31, 13) → Trail Scout Fern. Virizion %5. İlk görev Village Bridge’de Rancher Ada.",
+      "6. Fly Humilau → Route 22 (29, 5) → Mason Gale. Terrakion %5. İlk görev Route 11’de Mason Cole, açılışları yaparken bu iki adımı birleştir.",
+      "7. Route 22’den Giant Chasm → Route 13’e bağlanan açık Giant Chasm alanı (17, 13) → Ranger Finn. Kyurem %5. İlk görev Lacunosa’da Baker Lio.",
+      "8. Route 13 → Undella Town (30, 13) → Captain Mira. Tornadus %5. İlk görev Route 13’te Deckhand Cam.",
+      "9. Undella → Route 14 → Abundant Shrine (30, 35) → Harvest Keeper Sol. Landorus %5. İlk görev Route 12’de Grower Ona.",
+      "10. Fly Lentimas → Reversal Mountain dış haritası (16, 11) → Dr. Sera. Reshiram %5. İlk görev Lentimas’ta Kiln Worker Paz.",
+      "Unova şampiyonluğu, Black 2 haritaları ve guardian açılışları gerekir. Victini için Black Tower, Meloetta için White Treehollow ayrı birer %5 verir ve 10’ar oda ister. Türü hedefliyorsan NPC turunun sonuna ekle."
+    ],
+    "terms": "unova yumurta farm tam rota zekrom reshiram kyurem cobalion virizion terrakion keldeo tornadus landorus thundurus",
+    "category": "Yumurtalar",
+    "version": "0.961.0",
+    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+  }
+]

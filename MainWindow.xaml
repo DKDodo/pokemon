@@ -177,10 +177,15 @@
                     <TextBlock x:Name="PageDescription" Margin="0,4,0,0" Foreground="{StaticResource Muted}"
                                Text="Oyun mekanikleri, eşya konumları ve bölge sonu rotaları." FontSize="13"/>
                 </StackPanel>
-                <Border Grid.Column="1" Background="#19323C" BorderBrush="#386065" BorderThickness="1"
-                        CornerRadius="15" Padding="11,5" VerticalAlignment="Top" Margin="12,5,0,0">
-                    <TextBlock x:Name="TopBadge" Foreground="{StaticResource Mint}" FontSize="12" FontWeight="SemiBold"/>
-                </Border>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,5,0,0">
+                    <Border Background="#19323C" BorderBrush="#386065" BorderThickness="1"
+                            CornerRadius="15" Padding="11,5" VerticalAlignment="Center">
+                        <TextBlock x:Name="TopBadge" Foreground="{StaticResource Mint}" FontSize="12" FontWeight="SemiBold"/>
+                    </Border>
+                    <Button x:Name="HeaderUpdates" Content="Güncellemeler" Margin="10,0,0,0"
+                            Style="{StaticResource Primary}" Click="AuditPage_Click"
+                            AutomationProperties.Name="Oyun ve rehber güncellemeleri"/>
+                </StackPanel>
             </Grid>
 
             <Grid Grid.Row="1" x:Name="Library">
@@ -226,6 +231,14 @@
                     </Grid.ColumnDefinitions>
                     <ListBox x:Name="Results" SelectionChanged="Results_SelectionChanged"
                              AutomationProperties.Name="Rehber sonuçları">
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="ListBox">
+                                <ScrollViewer x:Name="ResultScroll" CanContentScroll="True"
+                                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsPresenter/>
+                                </ScrollViewer>
+                            </ControlTemplate>
+                        </ListBox.Template>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel>
@@ -282,13 +295,17 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <Border Style="{StaticResource Panel}" Padding="17,13">
                     <DockPanel>
-                        <Button x:Name="CheckButton" Content="Sunucuyu denetle" Style="{StaticResource Primary}"
+                        <Button x:Name="CheckButton" Content="Oyun sürümünü denetle" Style="{StaticResource Primary}"
                                 Click="Check_Click" DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"/>
-                        <Button Content="Kurulum klasörü" Click="Folder_Click" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                        <Button Content="Oyun başlatıcısını aç" Click="Launcher_Click" DockPanel.Dock="Right"
+                                Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        <Button Content="Kurulum klasörü" Click="Folder_Click"
+                                DockPanel.Dock="Right" VerticalAlignment="Center"/>
                         <StackPanel>
                             <TextBlock x:Name="InstalledInfo" FontSize="15" FontWeight="SemiBold"/>
                             <TextBlock x:Name="FolderInfo" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"
@@ -296,7 +313,20 @@
                         </StackPanel>
                     </DockPanel>
                 </Border>
-                <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,11,0,11" Padding="17,12">
+                <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,10,0,0" Padding="17,12">
+                    <DockPanel>
+                        <Button x:Name="DownloadRelease" Content="EXE’yi indir" Click="DownloadRelease_Click"
+                                DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"
+                                Style="{StaticResource Primary}" Visibility="Collapsed"/>
+                        <Button x:Name="CheckRelease" Content="GitHub sürümünü denetle" Click="CheckRelease_Click"
+                                DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock x:Name="ReleaseStatus" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ReleaseDetail" FontSize="12" Margin="0,5,10,0" Foreground="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Row="2" Style="{StaticResource Panel}" Margin="0,10,0,11" Padding="17,12">
                     <DockPanel>
                         <Button x:Name="SaveReport" Content="Raporu kaydet" Click="Save_Click" DockPanel.Dock="Right"
                                 Margin="11,0,0,0" VerticalAlignment="Center" IsEnabled="False"/>
@@ -306,7 +336,7 @@
                         </StackPanel>
                     </DockPanel>
                 </Border>
-                <Grid Grid.Row="2">
+                <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="3*" MinWidth="222"/>
                         <ColumnDefinition Width="17"/>

@@ -25,6 +25,8 @@ public partial class MainWindow : Window
     private readonly AuditItem[] _releaseNotes;
     private AuditReport? _report;
     private CancellationTokenSource? _check;
+    private readonly CancellationTokenSource _windowLifetime = new();
+    private AppRelease? _newRelease;
     private int _versionIndex;
     private string _category = "";
     private string _gameFolder;
@@ -53,11 +55,18 @@ public partial class MainWindow : Window
         ReferenceVersion.Text = $"Rehber {guide.Baseline.Version}";
         TopBadge.Text = $"{guide.Entries.Length} kayıt";
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
+        ReleaseStatus.Text = $"Saha Rehberi · {AppUpdates.Current}";
+        ReleaseDetail.Text = "Yeni rehber sürümünü GitHub’da kontrol et.";
         _initialized = true;
         RefreshLibrary();
         RefreshUpdate();
         PreviewKeyDown += Keyboard;
-        Closed += (_, _) => _check?.Cancel();
+        Closed += (_, _) =>
+        {
+            _check?.Cancel();
+            _windowLifetime.Cancel();
+            _windowLifetime.Dispose();
+        };
     }
 
     private void BuildNavigation()
@@ -99,6 +108,7 @@ public partial class MainWindow : Window
         PageTitle.Text = category.Length == 0 ? "Rehber kütüphanesi" : category;
         PageDescription.Text = "Oyun mekanikleri, eşya konumları ve bölge sonu rotaları.";
         TopBadge.Text = $"{_guide.Entries.Length} kayıt";
+        HeaderUpdates.Visibility = Visibility.Visible;
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
         SyncNavigation();
         RefreshLibrary();
@@ -111,11 +121,68 @@ public partial class MainWindow : Window
         Library.Visibility = Visibility.Collapsed;
         Updates.Visibility = Visibility.Visible;
         PageTitle.Text = "Güncelleme denetimi";
-        PageDescription.Text = "Kurulumunu sunucu yayını ve rehberin doğrulanmış sürümüyle karşılaştır.";
+        PageDescription.Text = "Oyun kurulumunu PokémonMMO sunucusuyla, rehberini GitHub yayınıyla karşılaştır.";
         TopBadge.Text = $"Rehber {_guide.Baseline.Version}";
+        HeaderUpdates.Visibility = Visibility.Collapsed;
         Footer.Text = "Denetim zamanı ve yayın derlemesi kaydedilen raporda yer alır.";
         SyncNavigation();
         RefreshUpdate();
+    }
+
+    private void Launcher_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            string launcher = Audit.Launcher(_gameFolder);
+            if (!File.Exists(launcher))
+            {
+                Footer.Text = "Başlatıcı bulunamadı. PokémonMMO.exe’nin bulunduğu klasörü seç.";
+                return;
+            }
+            Process.Start(new ProcessStartInfo(launcher)
+            {
+                UseShellExecute = true,
+                WorkingDirectory = Path.GetDirectoryName(launcher)!
+            });
+            Footer.Text = "PokémonMMO’nun güncellemeleri başlatıcıda yönetilir.";
+        }
+        catch (Exception error) when (error is System.ComponentModel.Win32Exception or IOException or ArgumentException)
+        {
+            Footer.Text = $"Oyun başlatıcısı açılamadı. {error.Message}";
+        }
+    }
+
+    private async void CheckRelease_Click(object sender, RoutedEventArgs e)
+    {
+        var token = _windowLifetime.Token;
+        CheckRelease.IsEnabled = false;
+        DownloadRelease.Visibility = Visibility.Collapsed;
+        ReleaseDetail.Text = "GitHub sürümü denetleniyor.";
+        _newRelease = null;
+        try
+        {
+            ShowRelease(await AppUpdates.GetLatest(token));
+        }
+        catch (Exception error) when (error is HttpRequestException or InvalidDataException or JsonException or OperationCanceledException)
+        {
+            if (!token.IsCancellationRequested)
+                ReleaseDetail.Text = "GitHub sürümüne erişilemedi. GitHub sürümleri bağlantısını kullanabilirsin.";
+        }
+        finally { CheckRelease.IsEnabled = true; }
+    }
+
+    private void ShowRelease(AppRelease release)
+    {
+        _newRelease = release.IsNewer ? release : null;
+        DownloadRelease.Visibility = release.IsNewer ? Visibility.Visible : Visibility.Collapsed;
+        ReleaseDetail.Text = release.IsNewer
+            ? $"GitHub’da yeni rehber sürümü var · {release.Version}"
+            : $"GitHub sürümü {release.Version} · Yüklü rehber güncel.";
+    }
+
+    private void DownloadRelease_Click(object sender, RoutedEventArgs e)
+    {
+        if (_newRelease is not null) OpenLink(_newRelease.Download.AbsoluteUri);
     }
 
     private void RefreshLibrary()
@@ -134,7 +201,12 @@ public partial class MainWindow : Window
         ResultCount.Text = featured ? $"{entries.Count} konu" : $"{entries.Count} sonuç";
         EmptyResults.Visibility = entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         Results.SelectedItem = entries.FirstOrDefault(entry => entry.Id == previous) ?? entries.FirstOrDefault();
-        if (Results.SelectedItem is Entry selected) Results.ScrollIntoView(selected);
+        if (Results.SelectedIndex == 0)
+        {
+            Results.ApplyTemplate();
+            if (Results.Template.FindName("ResultScroll", Results) is ScrollViewer scroll) scroll.ScrollToHome();
+        }
+        else if (Results.SelectedItem is Entry selected) Results.ScrollIntoView(selected);
         SetArticle(Results.SelectedItem as Entry);
     }
 
@@ -267,7 +339,7 @@ public partial class MainWindow : Window
         finally
         {
             _check = null;
-            CheckButton.Content = "Sunucuyu denetle";
+            CheckButton.Content = "Oyun sürümünü denetle";
         }
     }
 
@@ -324,11 +396,13 @@ public partial class MainWindow : Window
         }
     }
 
-    private void GitHub_Click(object sender, RoutedEventArgs e)
+    private void GitHub_Click(object sender, RoutedEventArgs e) => OpenLink(AppUpdates.ReleasesPage);
+
+    private void OpenLink(string address)
     {
         try
         {
-            Process.Start(new ProcessStartInfo("https://github.com/DKDodo/pokemon/releases") { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(address) { UseShellExecute = true });
         }
         catch (System.ComponentModel.Win32Exception)
         {
@@ -391,7 +465,17 @@ public partial class MainWindow : Window
 
     internal void TestUpdates()
     {
-        ShowUpdates();
+        HeaderUpdates.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (Updates.Visibility != Visibility.Visible || CheckRelease.Visibility != Visibility.Visible)
+            throw new InvalidOperationException("Ana ekrandaki güncellemeler düğmesi çalışmadı.");
+        var newer = new AppRelease("v99.0.0", new Version(99, 0, 0),
+            new Uri(AppUpdates.ReleasesPage + "/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe"));
+        ShowRelease(newer);
+        if (DownloadRelease.Visibility != Visibility.Visible || _newRelease != newer)
+            throw new InvalidOperationException("Yeni rehber sürümü ekranda gösterilmedi.");
+        ShowRelease(new AppRelease($"v{AppUpdates.Current}", AppUpdates.Current, newer.Download));
+        if (DownloadRelease.Visibility != Visibility.Collapsed)
+            throw new InvalidOperationException("Güncel rehber için indirme düğmesi gösterildi.");
         if (AuditCategories.Items.Count < 2 || Findings.Items.Count == 0)
             throw new InvalidOperationException("Yayın geçmişi açılamadı.");
         AuditCategories.SelectedIndex = 1;

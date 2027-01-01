@@ -64,6 +64,8 @@ internal static class Audit
             ? Directory.GetParent(path)!.FullName : path;
     }
 
+    public static string Launcher(string folder) => Path.Combine(Root(folder), "PokemonMMO.exe");
+
     public static string Installed(string path)
     {
         try
@@ -88,7 +90,7 @@ internal static class Audit
         if (Uri.CheckHostName(host) == UriHostNameType.Unknown || port is < 1 or >= 65535)
             throw new InvalidDataException("Başlatıcının sunucu adresi geçersiz.");
 
-        using var cert = ReadCertificate(Path.Combine(root, "PokemonMMO.exe"));
+        using var cert = ReadCertificate(Launcher(root));
         using var policyStore = new CertificateStore(cert);
         using var sockets = new SocketsHttpHandler
         {
