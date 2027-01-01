@@ -285,7 +285,7 @@
                             <TextBox x:Name="Search" Grid.Column="1" BorderThickness="0" Background="Transparent"
                                      Foreground="#EDF3FA" CaretBrush="#78E2C3" FontSize="15" Padding="0,9"
                                      TextChanged="Search_TextChanged" AutomationProperties.Name="Rehberde ara"/>
-                            <TextBlock x:Name="SearchHint" Grid.Column="1" Text="Pokémon, eşya, TM veya rota ara"
+                            <TextBlock x:Name="SearchHint" Grid.Column="1" Text="Pokémon, eşya, TM veya bölge ara"
                                        Foreground="{StaticResource Muted}" VerticalAlignment="Center" FontSize="14"
                                        IsHitTestVisible="False" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                             <TextBlock Grid.Column="2" Text="Ctrl + F" Margin="8,0,0,0" Foreground="{StaticResource Muted}"
