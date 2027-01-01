@@ -13,7 +13,7 @@ internal static class Codec
 }
 
 internal sealed record Entry(string Id, string Title, string Category, string Version,
-    string Summary, string[] Details, string Terms, string Source);
+    string Summary, string[] Details, string Terms, string Source, string? QuestKind = null, string? Region = null);
 
 internal sealed record Release(string Version, string Patch, string Summary, string[] Notes);
 
@@ -26,9 +26,10 @@ internal sealed record Guide(Entry[] Entries, Release[] Releases, Baseline Basel
     {
         var guide = Read<Guide>("guide.json");
         var routes = Read<Entry[]>("egg-route.json");
+        var quests = Read<Entry[]>("quests.json");
         return guide with
         {
-            Entries = [.. guide.Entries, .. routes],
+            Entries = [.. guide.Entries, .. routes, .. quests],
             Featured = ["egg-farm-route", .. guide.Featured]
         };
     }
@@ -82,22 +83,31 @@ internal sealed class SearchIndex
         return query;
     }
 
-    public IReadOnlyList<Entry> Find(string raw, string category, string version, int limit = 500,
-        IReadOnlySet<string>? permittedIds = null)
+    public IReadOnlyList<Entry> Find(string raw, string category, string version,
+        IReadOnlySet<string>? permittedIds = null, string questKind = "", string region = "")
     {
         var query = Query(raw);
         var tokens = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         return _rows
             .Where(row => (permittedIds is null || permittedIds.Contains(row.Entry.Id))
                 && (category.Length == 0 || row.Entry.Category == category)
-                && (version.Length == 0 || row.Entry.Version == version))
+                && (version.Length == 0 || row.Entry.Version == version)
+                && (questKind.Length == 0 || row.Entry.QuestKind == questKind)
+                && MatchesRegion(row.Entry.Region, region))
             .Select(row => (row.Entry, Score: Rank(row, query, tokens)))
             .Where(result => result.Score >= 0)
             .OrderByDescending(result => result.Score)
             .ThenBy(result => result.Entry.Title, StringComparer.CurrentCultureIgnoreCase)
-            .Take(limit)
             .Select(result => result.Entry)
             .ToArray();
+    }
+
+    private static bool MatchesRegion(string? actual, string requested)
+    {
+        if (requested.Length == 0 || requested == actual) return true;
+        if (actual is null) return false;
+        if (requested == "Unova" && actual.StartsWith("Unova (", StringComparison.Ordinal)) return true;
+        return actual.Split(" / ").Contains(requested, StringComparer.Ordinal);
     }
 
     private static int Rank(Row row, string query, string[] tokens)

@@ -68,7 +68,12 @@ public partial class App : Application
             ["npc yumurta kaç saatte"] = "egg-reset", ["günlük yumurta farmı"] = "egg-farm-route",
             ["sinnoh farm threadkeeper"] = "egg-farm-sinnoh", ["driftveil 24 bp"] = "bp-driftveil-24",
             ["johto 48 bp"] = "bp-johto-48", ["triple rotom nature"] = "pwt-triple-team",
-            ["kanto celadon take down"] = "sv_tm001", ["sevii mt ember"] = "guardian_moltres"
+            ["kanto celadon take down"] = "sv_tm001", ["sevii mt ember"] = "guardian_moltres",
+            ["garchomp dragon claw lv 42"] = "learn-move-early", ["machine part power plant"] = "side-power-plant",
+            ["sinnoh roark oreburgh"] = "story-sinnoh-", ["unova black 2 plasma frigate"] = "story-unova2-",
+            ["bug catcher sammy rematch"] = "bounty-viridian_sherman", ["mew vivi viridian"] = "trial-guardian_mew",
+            ["heart scale nerden edinilir"] = "heart-scale", ["en iyi kazı yapılacak yerler"] = "underground-dig-places",
+            ["kazı fossilized drake"] = "underground-dig-items", ["explorer kit underground man"] = "side-explorer-kit"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -89,13 +94,19 @@ public partial class App : Application
         var quickRoute = guide.Entries.Single(entry => entry.Id == "egg-farm-route");
         if (quickRoute.Details.Take(8).Count(line => line.Contains(". Johto · ") || line.Contains(". Kanto · ")) != 8)
             throw new InvalidOperationException("Hızlı yumurta rotasında bir durak bölgesiz kaldı.");
+        var quests = guide.Entries.Where(entry => entry.Category == "Görevler").ToArray();
+        if (quests.Length < 250 || quests.Select(entry => entry.Id).Distinct().Count() != quests.Length
+            || quests.Any(entry => entry.Details.Length == 0 || entry.QuestKind is null || entry.Region is null))
+            throw new InvalidOperationException("Görev kataloğu eksik veya yinelenen kayıt içeriyor.");
+        if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
+            throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
         var server = new Version(0, 961, 0);
         if (Audit.InstalledStatus("0.938.0", server) != "Oyun güncellemesi var"
             || Audit.InstalledStatus("0.961.0", server) != "Kurulu oyun sürümü sunucuyla aynı"
             || Audit.InstalledStatus("Bulunamadı", server) != "Kurulu oyun sürümü okunamadı")
             throw new InvalidOperationException("Oyun sürümü durumları ayrıştırılamadı.");
         TestReleaseDocument();
-        return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
+        return $"PASS · {guide.Entries.Length} rehber kaydı · {quests.Length} görev · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
     }
 
     private static void TestReleaseDocument()
@@ -123,6 +134,8 @@ public partial class App : Application
         Capture(window, Path.Combine(folder, "library.png"));
         window.TestRoutesAndBookmarks();
         Capture(window, Path.Combine(folder, "triple.png"));
+        window.TestQuestFilters();
+        Capture(window, Path.Combine(folder, "quests.png"));
         window.TestUpdates();
         Capture(window, Path.Combine(folder, "updates.png"));
         window.Width = window.MinWidth;
@@ -130,7 +143,7 @@ public partial class App : Application
         window.TestLibrary();
         Capture(window, Path.Combine(folder, "compact.png"));
         window.Close();
-        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, BP ve Triple kartları, kayıtlar, güncelleme ekranı, kompakt pencere");
+        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, görev türü ve bölgesi, BP ve Triple kartları, kayıtlar, güncelleme ekranı, kompakt pencere");
     }
 
     private static async Task<string> TestLiveUpdates(Guide guide, string outputPath)

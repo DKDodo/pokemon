@@ -205,6 +205,14 @@
                             <TextBlock Text="Ana sayfa"/>
                         </StackPanel>
                     </Button>
+                    <Button x:Name="QuestNav" Click="QuestNav_Click" Style="{StaticResource NavButton}"
+                            AutomationProperties.Name="Görev kataloğu">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE736;" Margin="0,0,9,0"
+                                       Foreground="{StaticResource Mint}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Görevler"/>
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="SavedNav" Click="SavedNav_Click" Style="{StaticResource NavButton}"
                             AutomationProperties.Name="Kaydedilen rehber kayıtları">
                         <StackPanel Orientation="Horizontal">
@@ -343,6 +351,15 @@
                         </StackPanel>
                     </Button>
                 </UniformGrid>
+                <DockPanel x:Name="QuestFilters" Grid.Row="1" Visibility="Collapsed" Margin="0,12,0,0">
+                    <Button x:Name="QuestRegionFilter" Content="Tüm bölgeler" DockPanel.Dock="Right" MinWidth="126"
+                            Click="QuestRegion_Click" AutomationProperties.Name="Görev bölgesi filtresi"/>
+                    <Button x:Name="QuestKindFilter" Content="Tüm görev türleri" DockPanel.Dock="Right" MinWidth="130"
+                            Margin="0,0,9,0" Click="QuestKind_Click" AutomationProperties.Name="Görev türü filtresi"/>
+                    <TextBlock Text="Ana hikâye, yan görevler ve günlük hedefler" Foreground="{StaticResource Muted}"
+                               FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center" TextWrapping="NoWrap"
+                               TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
                 <DockPanel Grid.Row="2" Margin="0,13,0,9">
                     <TextBlock x:Name="ResultsHeading" Style="{StaticResource Section}"/>
                     <TextBlock x:Name="ResultCount" DockPanel.Dock="Right" HorizontalAlignment="Right"
@@ -370,8 +387,19 @@
                                     <DockPanel>
                                         <TextBlock Text="{Binding Version}" Foreground="#A9B8CD" FontSize="11"
                                                    DockPanel.Dock="Right" Margin="5,0,0,0"/>
-                                        <TextBlock Text="{Binding Category}" Foreground="#78E2C3" FontSize="11" FontWeight="SemiBold"
-                                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Foreground="#78E2C3" FontSize="11" FontWeight="SemiBold"
+                                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                    <Setter Property="Text" Value="{Binding QuestKind}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding QuestKind}" Value="{x:Null}">
+                                                            <Setter Property="Text" Value="{Binding Category}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </DockPanel>
                                     <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,3"/>
                                     <TextBlock Text="{Binding Summary}" Foreground="#C0CEE0" FontSize="12"

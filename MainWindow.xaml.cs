@@ -34,6 +34,8 @@ public partial class MainWindow : Window
     private readonly string _state;
     private readonly Dictionary<string, Button> _navigation = new(StringComparer.Ordinal);
     private readonly string[] _versions;
+    private readonly string[] _questKinds;
+    private readonly string[] _questRegions;
     private readonly AuditItem[] _releaseNotes;
     private readonly HashSet<string> _bookmarks;
     private AuditReport? _report;
@@ -41,6 +43,8 @@ public partial class MainWindow : Window
     private readonly CancellationTokenSource _windowLifetime = new();
     private AppRelease? _newRelease;
     private int _versionIndex;
+    private int _questKindIndex;
+    private int _questRegionIndex;
     private string _category = "";
     private bool _savedOnly;
     private string _gameFolder;
@@ -53,6 +57,10 @@ public partial class MainWindow : Window
         _state = state ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SahaRehberi");
         _versions = guide.Entries.Select(entry => entry.Version).Distinct()
             .OrderByDescending(Version.Parse).Prepend("").ToArray();
+        _questKinds = guide.Entries.Select(entry => entry.QuestKind).OfType<string>()
+            .Distinct().Order().Prepend("").ToArray();
+        _questRegions = guide.Entries.Select(entry => entry.Region).OfType<string>()
+            .Append("Unova").Distinct().Order().Prepend("").ToArray();
         _bookmarks = new HashSet<string>(Read<string[]>("bookmarks.json") ?? [], StringComparer.Ordinal);
         _bookmarks.IntersectWith(guide.Entries.Select(entry => entry.Id));
         _gameFolder = Read<string>("folder.json") ?? Audit.Detect();
@@ -87,7 +95,7 @@ public partial class MainWindow : Window
 
     private void BuildNavigation()
     {
-        foreach (var category in _guide.Entries.Select(entry => entry.Category).Distinct()
+        foreach (var category in _guide.Entries.Select(entry => entry.Category).Distinct().Where(category => category != "Görevler")
                      .Order(StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), false)))
         {
             var button = new Button
@@ -120,6 +128,9 @@ public partial class MainWindow : Window
         HomeNav.BorderBrush = home ? selectedEdge : Brushes.Transparent;
         SavedNav.Background = saved ? selected : Brushes.Transparent;
         SavedNav.BorderBrush = saved ? selectedEdge : Brushes.Transparent;
+        bool quests = Library.Visibility == Visibility.Visible && !_savedOnly && _category == "Görevler";
+        QuestNav.Background = quests ? selected : Brushes.Transparent;
+        QuestNav.BorderBrush = quests ? selectedEdge : Brushes.Transparent;
         SavedLabel.Text = _bookmarks.Count == 0 ? "Kaydedilenler" : $"Kaydedilenler · {_bookmarks.Count}";
     }
 
@@ -134,6 +145,12 @@ public partial class MainWindow : Window
     {
         ResetSearch();
         ShowLibrary("", savedOnly: true);
+    }
+
+    private void QuestNav_Click(object sender, RoutedEventArgs e)
+    {
+        ResetSearch();
+        ShowLibrary("Görevler");
     }
 
     private void RouteTile_Click(object sender, RoutedEventArgs e)
@@ -161,6 +178,7 @@ public partial class MainWindow : Window
         Updates.Visibility = Visibility.Collapsed;
         PageTitle.Text = savedOnly ? "Kaydedilenler" : category.Length == 0 ? "Rehber kütüphanesi" : category;
         PageDescription.Text = savedOnly ? "Daha sonra açmak için kaydettiğin rehber kayıtları."
+            : category == "Görevler" ? "Görevlerin başlangıç noktaları, tamamlanma adımları ve ödülleri."
             : "PokémonMMO Godot · Mekanikler, konumlar ve farm rotaları";
         TopBadge.Text = $"{_guide.Entries.Length} kayıt";
         HeaderUpdates.Visibility = Visibility.Visible;
@@ -254,9 +272,12 @@ public partial class MainWindow : Window
         ClearSearch.Visibility = Search.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         bool featured = !_savedOnly && query.Length == 0 && version.Length == 0 && _category.Length == 0;
         RouteShelf.Visibility = featured ? Visibility.Visible : Visibility.Collapsed;
+        bool quests = _category == "Görevler" && !_savedOnly;
+        QuestFilters.Visibility = quests ? Visibility.Visible : Visibility.Collapsed;
         var entries = featured
             ? _guide.Featured.Select(id => _guide.Entries.First(entry => entry.Id == id)).ToArray()
-            : _index.Find(query, _category, version, permittedIds: _savedOnly ? _bookmarks : null);
+            : _index.Find(query, _category, version, permittedIds: _savedOnly ? _bookmarks : null,
+                questKind: quests ? _questKinds[_questKindIndex] : "", region: quests ? _questRegions[_questRegionIndex] : "");
         var previous = (Results.SelectedItem as Entry)?.Id;
         Results.ItemsSource = entries;
         ResultsHeading.Text = featured ? "Sık başvurulan konular" : query.Length > 0 ? "Arama sonuçları" : "Kayıtlar";
@@ -284,28 +305,51 @@ public partial class MainWindow : Window
     }
 
     private void VersionFilter_Click(object sender, RoutedEventArgs e)
+        => OpenChoices(VersionFilter, _versions, "Tüm sürümler", _versionIndex, SelectVersion);
+
+    private void QuestKind_Click(object sender, RoutedEventArgs e)
+        => OpenChoices(QuestKindFilter, _questKinds, "Tüm görev türleri", _questKindIndex, SelectQuestKind);
+
+    private void QuestRegion_Click(object sender, RoutedEventArgs e)
+        => OpenChoices(QuestRegionFilter, _questRegions, "Tüm bölgeler", _questRegionIndex, SelectQuestRegion);
+
+    private void OpenChoices(Button button, string[] options, string defaultLabel, int selected, Action<int> choose)
     {
         var menu = new ContextMenu
         {
-            PlacementTarget = VersionFilter,
+            PlacementTarget = button,
             Background = new SolidColorBrush(Color.FromRgb(24, 37, 55)),
             Foreground = Foreground,
             BorderBrush = (Brush)FindResource("Edge")
         };
-        for (int index = 0; index < _versions.Length; index++)
+        for (int index = 0; index < options.Length; index++)
         {
             int choice = index;
             var item = new MenuItem
             {
-                Header = index == 0 ? "Tüm sürümler" : _versions[index],
+                Header = index == 0 ? defaultLabel : options[index],
                 Foreground = Foreground,
                 IsCheckable = true,
-                IsChecked = index == _versionIndex
+                IsChecked = index == selected
             };
-            item.Click += (_, _) => SelectVersion(choice);
+            item.Click += (_, _) => choose(choice);
             menu.Items.Add(item);
         }
         menu.IsOpen = true;
+    }
+
+    private void SelectQuestKind(int choice)
+    {
+        _questKindIndex = choice;
+        QuestKindFilter.Content = choice == 0 ? "Tüm görev türleri" : _questKinds[choice];
+        RefreshLibrary();
+    }
+
+    private void SelectQuestRegion(int choice)
+    {
+        _questRegionIndex = choice;
+        QuestRegionFilter.Content = choice == 0 ? "Tüm bölgeler" : _questRegions[choice];
+        RefreshLibrary();
     }
 
     private void SelectVersion(int choice)
@@ -325,7 +369,9 @@ public partial class MainWindow : Window
         CopyEntry.IsEnabled = entry is not null;
         BookmarkEntry.IsEnabled = entry is not null;
         UpdateBookmarkButton(entry);
-        ArticleMeta.Text = entry is null ? "" : $"{entry.Category}  /  {entry.Version}";
+        ArticleMeta.Text = entry is null ? "" : entry.QuestKind is null
+            ? $"{entry.Category}  /  {entry.Version}"
+            : $"{entry.QuestKind}  /  {entry.Region}";
         ArticleTitle.Text = entry?.Title ?? "Kayıt seç";
         ArticleLead.Visibility = entry is null ? Visibility.Collapsed : Visibility.Visible;
         ArticleSummary.Text = entry?.Summary ?? "";
@@ -614,6 +660,23 @@ public partial class MainWindow : Window
         }
         HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         TripleTile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    }
+
+    internal void TestQuestFilters()
+    {
+        QuestNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (QuestFilters.Visibility != Visibility.Visible || Results.Items.Count < 250)
+            throw new InvalidOperationException("Görev kataloğu açılmadı.");
+        SelectQuestKind(Array.IndexOf(_questKinds, "Guardian"));
+        SelectQuestRegion(Array.IndexOf(_questRegions, "Sinnoh"));
+        if (Results.Items.Count != 8 || Results.Items.OfType<Entry>().Any(entry => entry is not { QuestKind: "Guardian", Region: "Sinnoh" }))
+            throw new InvalidOperationException("Görev türü ve bölge filtreleri birlikte çalışmadı.");
+        Search.Text = "The Missing Minute";
+        if (Results.SelectedItem is not Entry { Id: "trial-guardian_dialga" })
+            throw new InvalidOperationException("Filtreli Guardian araması çalışmadı.");
+        Search.Clear();
+        HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        QuestNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
     }
 
     internal void TestUpdates()
