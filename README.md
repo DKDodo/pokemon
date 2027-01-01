@@ -2,7 +2,7 @@
 
 PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows rehberi. [Windows x64 sürümleri](https://github.com/DKDodo/pokemon/releases)
 
-- 486 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, yumurta, boss, raid, BP, ekonomi ve eşya konumları.
+- 487 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
 - 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.961.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.
 - Oyun başlatıcısının yayın hizmetiyle sürüm karşılaştırması, kategori filtreleri ve Markdown raporu.
 

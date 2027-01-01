@@ -88,6 +88,35 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Border Background="#101B2A" CornerRadius="5">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False" Opacity="0"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="#536B80" CornerRadius="4" Margin="2,0"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False" Opacity="0"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="Panel" TargetType="Border">
             <Setter Property="Background" Value="#121E2D"/>
             <Setter Property="BorderBrush" Value="{StaticResource Edge}"/>
@@ -100,7 +129,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid Background="#0D1522">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="214"/>
             <ColumnDefinition Width="*"/>
@@ -222,17 +251,22 @@
                                 <TextBlock x:Name="ArticleMeta" Foreground="{StaticResource Mint}" FontWeight="SemiBold" FontSize="12"
                                            VerticalAlignment="Center" Margin="0,0,7,0"/>
                             </DockPanel>
-                            <ScrollViewer x:Name="ArticleScroll" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer x:Name="ArticleScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <StackPanel>
                                     <TextBlock x:Name="ArticleTitle" FontSize="27" FontWeight="Bold"/>
                                     <TextBlock x:Name="ArticleSummary" FontSize="15" Foreground="{StaticResource Gold}" Margin="0,7,0,17"/>
                                     <ItemsControl x:Name="ArticleBody">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <DockPanel Margin="0,0,8,10">
-                                                    <TextBlock DockPanel.Dock="Left" Text="•" Foreground="#78E2C3" Margin="0,0,9,0"/>
-                                                    <TextBlock Text="{Binding}" FontSize="14" LineHeight="21" Foreground="#DCE6F4"/>
-                                                </DockPanel>
+                                                <Grid Margin="0,0,8,10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="15"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="•" Foreground="#78E2C3"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding}" FontSize="14" LineHeight="21"
+                                                               TextWrapping="Wrap" Foreground="#DCE6F4"/>
+                                                </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -292,7 +326,7 @@
                                         <StackPanel>
                                             <TextBlock Text="{Binding Category}" Foreground="#78E2C3" FontSize="11" FontWeight="SemiBold"/>
                                             <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Margin="0,3,0,3"/>
-                                            <TextBlock Text="{Binding Detail}" FontSize="13" Foreground="#C0CEE0"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="13" Foreground="#C0CEE0" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>

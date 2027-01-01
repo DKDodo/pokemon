@@ -55,18 +55,20 @@ public partial class App : Application
         var cases = new Dictionary<string, string>
         {
             ["charmlar"] = "charms", ["exp share"] = "exp-share", ["6x31"] = "breeding-current",
-            ["dark lord"] = "dark-lord", ["ability capsule"] = "capsule", ["leftovers"] = "field-"
+            ["dark lord"] = "dark-lord", ["ability capsule"] = "capsule", ["leftovers"] = "field-",
+            ["npc yumurta kaç saatte"] = "egg-reset"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
                 throw new InvalidOperationException($"Arama kaydı eksik: {query}.");
-        var tm = search.Find("TM 001", "TM ve Hareket", "0.961.0");
+        var tm = search.Find("TM 001", "TM ve Hareket", guide.Baseline.Version);
         if (tm.Count != 1 || tm[0].Title.IndexOf("TM001", StringComparison.Ordinal) < 0
             && !tm[0].Details.Any(line => line.Contains("TM001")))
             throw new InvalidOperationException("Tam TM numarası araması çalışmadı.");
         var tms = guide.Entries.Count(entry => entry.Id.StartsWith("sv_tm"));
         var old = guide.Entries.Count(entry => entry.Id.StartsWith("oldtm-"));
-        if (tms != 268 || old != 119)
+        var catalogueCount = guide.Baseline.Metrics.GetValueOrDefault("TM ve Hareket|TM kataloğundaki kayıt sayısı");
+        if (tms.ToString(System.Globalization.CultureInfo.InvariantCulture) != catalogueCount || old != 119)
             throw new InvalidOperationException("TM kataloğu veya arşivi eksik.");
         return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama doğrulandı";
     }
