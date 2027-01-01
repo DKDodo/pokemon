@@ -18,17 +18,19 @@ internal static class UpdateInstall
         public string Backup => Path.Combine(Directory, "previous.exe");
         public string ReadyEvent => @"Local\SahaRehberiReady-" + Session.ToString("N");
 
-        public void CleanUp()
+        public bool TryCleanUp()
         {
             try
             {
-                File.Delete(Candidate);
                 File.Delete(Worker);
+                File.Delete(Candidate);
                 File.Delete(Backup);
                 System.IO.Directory.Delete(Directory);
+                return true;
             }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            catch (DirectoryNotFoundException) { return true; }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
         }
     }
 
@@ -56,8 +58,13 @@ internal static class UpdateInstall
             using (process)
             using (var limit = new CancellationTokenSource(timeout))
             {
-                if (process.HasExited || From(process) != this) return;
-                await process.WaitForExitAsync(limit.Token).ConfigureAwait(false);
+                try
+                {
+                    if (process.HasExited || From(process) != this) return;
+                    await process.WaitForExitAsync(limit.Token).ConfigureAwait(false);
+                }
+                catch (InvalidOperationException) when (process.HasExited) { }
+                catch (Win32Exception) when (process.HasExited) { }
             }
         }
     }
@@ -81,7 +88,7 @@ internal static class UpdateInstall
         }
         catch
         {
-            files.CleanUp();
+            files.TryCleanUp();
             throw;
         }
     }
@@ -191,7 +198,12 @@ internal static class UpdateInstall
         }
         try { await helper.WaitForExit(TimeSpan.FromSeconds(15)).ConfigureAwait(false); }
         catch (Exception error) when (error is OperationCanceledException or Win32Exception or InvalidOperationException) { return; }
-        files.CleanUp();
+        // Windows can keep the executable mapping briefly after the updater exits.
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            if (files.TryCleanUp()) return;
+            await Task.Delay(250).ConfigureAwait(false);
+        }
     }
 
     private static void ShowFailure(string message)
