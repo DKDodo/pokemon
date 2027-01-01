@@ -72,7 +72,7 @@ public partial class MainWindow : Window
         TopBadge.Text = $"{guide.Entries.Length} kayıt";
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
         ReleaseStatus.Text = $"Saha Rehberi · {AppUpdates.Current}";
-        ReleaseDetail.Text = "Yeni rehber sürümünü GitHub’da kontrol et.";
+        ReleaseDetail.Text = "Denetim, GitHub’daki Windows EXE sürümünü de kontrol eder.";
         _initialized = true;
         RefreshLibrary();
         RefreshUpdate();
@@ -208,8 +208,11 @@ public partial class MainWindow : Window
     }
 
     private async void CheckRelease_Click(object sender, RoutedEventArgs e)
+        => await CheckReleases(_windowLifetime.Token);
+
+    private async Task CheckReleases(CancellationToken token)
     {
-        var token = _windowLifetime.Token;
+        if (!CheckRelease.IsEnabled) return;
         CheckRelease.IsEnabled = false;
         DownloadRelease.Visibility = Visibility.Collapsed;
         ReleaseDetail.Text = "GitHub sürümü denetleniyor.";
@@ -220,8 +223,9 @@ public partial class MainWindow : Window
         }
         catch (Exception error) when (error is HttpRequestException or InvalidDataException or JsonException or OperationCanceledException)
         {
-            if (!token.IsCancellationRequested)
-                ReleaseDetail.Text = "GitHub sürümüne erişilemedi. GitHub sürümleri bağlantısını kullanabilirsin.";
+            ReleaseDetail.Text = token.IsCancellationRequested
+                ? "Rehber denetimi iptal edildi."
+                : "GitHub sürümüne erişilemedi. GitHub sürümleri bağlantısını kullanabilirsin.";
         }
         finally { CheckRelease.IsEnabled = true; }
     }
@@ -232,7 +236,8 @@ public partial class MainWindow : Window
         DownloadRelease.Visibility = release.IsNewer ? Visibility.Visible : Visibility.Collapsed;
         ReleaseDetail.Text = release.IsNewer
             ? $"GitHub’da yeni rehber sürümü var · {release.Version}"
-            : $"GitHub sürümü {release.Version} · Yüklü rehber güncel.";
+            : release.Version == AppUpdates.Current ? $"Rehber güncel · GitHub {release.Version}"
+            : $"GitHub’da yayımlanan son sürüm {release.Version}. Bu EXE daha yeni.";
     }
 
     private void DownloadRelease_Click(object sender, RoutedEventArgs e)
@@ -403,6 +408,9 @@ public partial class MainWindow : Window
     }
 
     private async void Check_Click(object sender, RoutedEventArgs e)
+        => await CheckAllUpdates();
+
+    private async Task CheckAllUpdates()
     {
         if (_check is not null)
         {
@@ -410,15 +418,29 @@ public partial class MainWindow : Window
             return;
         }
 
-        using var check = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+        using var check = CancellationTokenSource.CreateLinkedTokenSource(_windowLifetime.Token);
+        check.CancelAfter(TimeSpan.FromSeconds(45));
         _check = check;
         CheckButton.Content = "İptal et";
-        AuditStatus.Text = "Sunucu denetleniyor";
-        AuditDetail.Text = "Sürüm, manifest ve paket listesi karşılaştırılıyor.";
         try
         {
-            var folder = _gameFolder;
-            var result = await Task.Run(() => Audit.Run(_guide, folder, check.Token));
+            await Task.WhenAll(CheckGame(check.Token), CheckReleases(check.Token));
+        }
+        finally
+        {
+            _check = null;
+            CheckButton.Content = "Güncellemeleri denetle";
+        }
+    }
+
+    private async Task CheckGame(CancellationToken token)
+    {
+        var folder = _gameFolder;
+        AuditStatus.Text = "PokémonMMO sunucusu denetleniyor";
+        AuditDetail.Text = "Kurulu oyun sürümü yayın sunucusuyla karşılaştırılıyor.";
+        try
+        {
+            var result = await Task.Run(() => Audit.Run(_guide, folder, token));
             if (folder != _gameFolder) return;
             _report = result;
             Write("audit.json", _report);
@@ -429,20 +451,16 @@ public partial class MainWindow : Window
             or ArgumentException or FormatException or OperationCanceledException or InvalidOperationException
             or KeyNotFoundException or OverflowException)
         {
-            AuditStatus.Text = "Canlı denetim tamamlanamadı";
+            if (folder != _gameFolder) return;
+            AuditStatus.Text = "Oyun denetimi tamamlanamadı";
             string message = error switch
             {
-                FileNotFoundException or DirectoryNotFoundException => "PokémonMMO başlatıcısının bulunduğu klasörü seç.",
+                FileNotFoundException or DirectoryNotFoundException => "Kurulum klasörü’nden PokémonMMO.exe’nin bulunduğu yeri seç.",
                 OperationCanceledException => "Denetim iptal edildi veya süre sınırına ulaştı.",
                 HttpRequestException => $"Yayın sunucusuna erişilemedi. {error.Message}",
                 _ => error.Message
             };
             AuditDetail.Text = _report is null ? message : message + " Aşağıda son başarılı rapor gösteriliyor.";
-        }
-        finally
-        {
-            _check = null;
-            CheckButton.Content = "Oyun sürümünü denetle";
         }
     }
 
@@ -453,7 +471,7 @@ public partial class MainWindow : Window
         SaveReport.IsEnabled = _report is not null;
         AuditStatus.Text = _report?.Status ?? "Yayın geçmişi";
         AuditDetail.Text = _report is null
-            ? $"Bilinen oyun sürümü {_guide.Baseline.Version}. Canlı sonuç için sunucuyu denetle."
+            ? $"Rehberin oyun verisi {_guide.Baseline.Version}. Canlı sürüm için Güncellemeleri denetle’ye bas."
             : $"Sunucu {_report.Remote} · {_report.CheckedAt:dd.MM.yyyy HH:mm} · {_report.Detail}";
         var items = _report?.Items ?? _releaseNotes;
         var groups = items.GroupBy(item => item.Category).OrderBy(group => group.Key)
@@ -617,5 +635,21 @@ public partial class MainWindow : Window
         if (Findings.Items.OfType<AuditItem>().Select(item => item.Category).Distinct().Count() != 1)
             throw new InvalidOperationException("Rapor filtresi çalışmadı.");
         AuditCategories.SelectedIndex = 0;
+    }
+
+    internal async Task<string> TestLiveUpdates(string folder, bool installed)
+    {
+        _gameFolder = folder;
+        _report = null;
+        ShowUpdates();
+        await CheckAllUpdates();
+        bool hasGame = _report is not null;
+        if (hasGame != installed || !installed && AuditStatus.Text != "Oyun denetimi tamamlanamadı")
+            throw new InvalidOperationException($"Birleşik kontrolde beklenmeyen oyun sonucu. {AuditStatus.Text} · {AuditDetail.Text}");
+        if (ReleaseDetail.Text.StartsWith("GitHub sürümüne erişilemedi", StringComparison.Ordinal)
+            || ReleaseDetail.Text is "Rehber denetimi iptal edildi." or "GitHub sürümü denetleniyor."
+            || CheckButton.Content as string != "Güncellemeleri denetle")
+            throw new InvalidOperationException($"Birleşik kontrolde rehber sürümü okunamadı. {ReleaseDetail.Text}");
+        return $"{AuditStatus.Text} · {AuditDetail.Text}{Environment.NewLine}{ReleaseDetail.Text}";
     }
 }

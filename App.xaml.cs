@@ -10,7 +10,7 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test")
+        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test" or "--updates-test")
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             var destination = e.Args[1];
@@ -32,6 +32,9 @@ public partial class App : Application
                         break;
                     case "--ui-test":
                         TestWindow(guide, destination);
+                        break;
+                    case "--updates-test":
+                        await File.WriteAllTextAsync(destination, await TestLiveUpdates(guide, destination));
                         break;
                     case "--release-test":
                         var installed = AppUpdates.Current;
@@ -86,6 +89,11 @@ public partial class App : Application
         var quickRoute = guide.Entries.Single(entry => entry.Id == "egg-farm-route");
         if (quickRoute.Details.Take(8).Count(line => line.Contains(". Johto · ") || line.Contains(". Kanto · ")) != 8)
             throw new InvalidOperationException("Hızlı yumurta rotasında bir durak bölgesiz kaldı.");
+        var server = new Version(0, 961, 0);
+        if (Audit.InstalledStatus("0.938.0", server) != "Oyun güncellemesi var"
+            || Audit.InstalledStatus("0.961.0", server) != "Kurulu oyun sürümü sunucuyla aynı"
+            || Audit.InstalledStatus("Bulunamadı", server) != "Kurulu oyun sürümü okunamadı")
+            throw new InvalidOperationException("Oyun sürümü durumları ayrıştırılamadı.");
         TestReleaseDocument();
         return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
     }
@@ -110,14 +118,7 @@ public partial class App : Application
     private static void TestWindow(Guide guide, string folder)
     {
         Directory.CreateDirectory(folder);
-        var window = new MainWindow(guide, folder)
-        {
-            Left = -18000,
-            Top = -18000,
-            ShowActivated = false,
-            WindowStartupLocation = WindowStartupLocation.Manual
-        };
-        window.Show();
+        var window = PreviewWindow(guide, folder);
         window.TestLibrary();
         Capture(window, Path.Combine(folder, "library.png"));
         window.TestRoutesAndBookmarks();
@@ -130,6 +131,32 @@ public partial class App : Application
         Capture(window, Path.Combine(folder, "compact.png"));
         window.Close();
         File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, BP ve Triple kartları, kayıtlar, güncelleme ekranı, kompakt pencere");
+    }
+
+    private static async Task<string> TestLiveUpdates(Guide guide, string outputPath)
+    {
+        var state = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outputPath))!, "combined-preview");
+        var window = PreviewWindow(guide, state);
+        try
+        {
+            var both = await window.TestLiveUpdates(Audit.Detect(), installed: true);
+            var withoutGame = await window.TestLiveUpdates(Path.Combine(state, "missing-installation"), installed: false);
+            return $"PASS · Kurulu oyun{Environment.NewLine}{both}{Environment.NewLine}{Environment.NewLine}PASS · Kurulum olmadan{Environment.NewLine}{withoutGame}";
+        }
+        finally { window.Close(); }
+    }
+
+    private static MainWindow PreviewWindow(Guide guide, string state)
+    {
+        var window = new MainWindow(guide, state)
+        {
+            Left = -18000,
+            Top = -18000,
+            ShowActivated = false,
+            WindowStartupLocation = WindowStartupLocation.Manual
+        };
+        window.Show();
+        return window;
     }
 
     private static void Capture(Window window, string path)

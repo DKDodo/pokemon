@@ -123,23 +123,23 @@ internal static class Audit
 
         var baseline = guide.Baseline;
         var installed = Installed(folder);
-        var reference = Version.Parse(baseline.Version);
         var items = InstalledChanges(guide, installed, published);
-        string status;
-        string detail;
-        if (latest.Build == baseline.Build)
-        {
-            status = Version.TryParse(installed, out var local) && local < published ? "Oyun güncellemesi var" : "Rehber yayınla eşleşiyor";
-            detail = "Sunucudaki derleme, rehberin doğrulanmış derlemesiyle aynı.";
-        }
-        else
-        {
-            status = published > reference ? "Yeni oyun yayını bulundu" : "Sunucu derlemesi farklı";
-            detail = await Changes(client, manifest, packs, baseline, items, ct);
-        }
+        var status = InstalledStatus(installed, published);
+        var detail = latest.Build == baseline.Build
+            ? $"Sunucu derlemesi rehberin oyun verisiyle eşleşiyor ({baseline.Version})."
+            : $"Sunucu derlemesi rehberin oyun verisinden farklı ({baseline.Version}). " +
+              await Changes(client, manifest, packs, baseline, items, ct);
 
         return new AuditReport(DateTimeOffset.Now, installed, latest.Version, latest.Build, baseline.Version,
             status, detail, items.ToArray());
+    }
+
+    internal static string InstalledStatus(string installed, Version published)
+    {
+        if (!Version.TryParse(installed, out var local)) return "Kurulu oyun sürümü okunamadı";
+        if (local < published) return "Oyun güncellemesi var";
+        if (local > published) return "Kurulu oyun sürümü sunucudan yeni";
+        return "Kurulu oyun sürümü sunucuyla aynı";
     }
 
     private static List<AuditItem> InstalledChanges(Guide guide, string installed, Version published)

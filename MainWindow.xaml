@@ -445,7 +445,7 @@
                 </Grid.RowDefinitions>
                 <Border Style="{StaticResource Panel}" Padding="17,13">
                     <DockPanel>
-                        <Button x:Name="CheckButton" Content="Oyun sürümünü denetle" Style="{StaticResource Primary}"
+                        <Button x:Name="CheckButton" Content="Güncellemeleri denetle" Style="{StaticResource Primary}"
                                 Click="Check_Click" DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"/>
                         <Button Content="Oyun başlatıcısını aç" Click="Launcher_Click" DockPanel.Dock="Right"
                                 Margin="9,0,0,0" VerticalAlignment="Center"/>
@@ -463,11 +463,12 @@
                         <Button x:Name="DownloadRelease" Content="EXE’yi indir" Click="DownloadRelease_Click"
                                 DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"
                                 Style="{StaticResource Primary}" Visibility="Collapsed"/>
-                        <Button x:Name="CheckRelease" Content="GitHub sürümünü denetle" Click="CheckRelease_Click"
+                        <Button x:Name="CheckRelease" Content="Yalnızca rehberi denetle" Click="CheckRelease_Click"
                                 DockPanel.Dock="Right" VerticalAlignment="Center"/>
                         <StackPanel>
                             <TextBlock x:Name="ReleaseStatus" FontSize="15" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="ReleaseDetail" FontSize="12" Margin="0,5,10,0" Foreground="{StaticResource Muted}"/>
+                            <TextBlock x:Name="ReleaseDetail" FontSize="12" Margin="0,5,10,0" Foreground="{StaticResource Muted}"
+                                       AutomationProperties.LiveSetting="Polite"/>
                         </StackPanel>
                     </DockPanel>
                 </Border>
@@ -476,7 +477,8 @@
                         <Button x:Name="SaveReport" Content="Raporu kaydet" Click="Save_Click" DockPanel.Dock="Right"
                                 Margin="11,0,0,0" VerticalAlignment="Center" IsEnabled="False"/>
                         <StackPanel>
-                            <TextBlock x:Name="AuditStatus" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Mint}"/>
+                            <TextBlock x:Name="AuditStatus" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Mint}"
+                                       AutomationProperties.LiveSetting="Polite"/>
                             <TextBlock x:Name="AuditDetail" FontSize="13" Margin="0,5,0,0" Foreground="{StaticResource Muted}"/>
                         </StackPanel>
                     </DockPanel>
