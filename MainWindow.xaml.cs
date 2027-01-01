@@ -1,0 +1,402 @@
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Text.Json;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using Microsoft.Win32;
+
+namespace SahaRehberi;
+
+public partial class MainWindow : Window
+{
+    private sealed record ReportCategory(string Name, string Label)
+    {
+        public override string ToString() => Label;
+    }
+
+    private readonly Guide _guide;
+    private readonly SearchIndex _index;
+    private readonly string _state;
+    private readonly Dictionary<string, Button> _navigation = new(StringComparer.Ordinal);
+    private readonly string[] _versions;
+    private readonly AuditItem[] _releaseNotes;
+    private AuditReport? _report;
+    private CancellationTokenSource? _check;
+    private int _versionIndex;
+    private string _category = "";
+    private string _gameFolder;
+    private bool _initialized;
+
+    internal MainWindow(Guide guide, string? state = null)
+    {
+        _guide = guide;
+        _index = new SearchIndex(guide.Entries);
+        _state = state ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SahaRehberi");
+        _versions = guide.Entries.Select(entry => entry.Version).Distinct()
+            .OrderByDescending(Version.Parse).Prepend("").ToArray();
+        _gameFolder = Read<string>("folder.json") ?? Audit.Detect();
+        _report = Read<AuditReport>("audit.json");
+        if (_report?.Reference != guide.Baseline.Version) _report = null;
+        _releaseNotes = guide.Releases.SelectMany(release =>
+            release.Notes.Select(note =>
+            {
+                var parts = note.Split(" · ", 2);
+                return new AuditItem(parts.Length == 2 ? parts[0] : "Yayın notları",
+                    $"{release.Version} · Yama {release.Patch}", parts[^1]);
+            })).ToArray();
+
+        InitializeComponent();
+        BuildNavigation();
+        ReferenceVersion.Text = $"Rehber {guide.Baseline.Version}";
+        TopBadge.Text = $"{guide.Entries.Length} kayıt";
+        Footer.Text = "Rehber çevrimdışı kullanılabilir.";
+        _initialized = true;
+        RefreshLibrary();
+        RefreshUpdate();
+        PreviewKeyDown += Keyboard;
+        Closed += (_, _) => _check?.Cancel();
+    }
+
+    private void BuildNavigation()
+    {
+        foreach (var category in _guide.Entries.Select(entry => entry.Category).Distinct()
+                     .Order(StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), false)).Prepend(""))
+        {
+            var button = new Button
+            {
+                Content = category.Length == 0 ? "Tüm konular" : category,
+                Style = (Style)FindResource("NavButton")
+            };
+            button.Click += (_, _) => ShowLibrary(category);
+            CategoryNav.Children.Add(button);
+            _navigation[category] = button;
+        }
+        SyncNavigation();
+    }
+
+    private void SyncNavigation()
+    {
+        var selected = new SolidColorBrush(Color.FromRgb(28, 55, 66));
+        var selectedEdge = new SolidColorBrush(Color.FromRgb(59, 108, 117));
+        foreach (var (category, button) in _navigation)
+        {
+            bool current = Library.Visibility == Visibility.Visible && category == _category;
+            button.Background = current ? selected : Brushes.Transparent;
+            button.BorderBrush = current ? selectedEdge : Brushes.Transparent;
+        }
+        AuditNav.Background = Updates.Visibility == Visibility.Visible ? selected : Brushes.Transparent;
+        AuditNav.BorderBrush = Updates.Visibility == Visibility.Visible ? selectedEdge : Brushes.Transparent;
+    }
+
+    private void ShowLibrary(string category)
+    {
+        _category = category;
+        Library.Visibility = Visibility.Visible;
+        Updates.Visibility = Visibility.Collapsed;
+        PageTitle.Text = category.Length == 0 ? "Rehber kütüphanesi" : category;
+        PageDescription.Text = "Oyun mekanikleri, eşya konumları ve bölge sonu rotaları.";
+        TopBadge.Text = $"{_guide.Entries.Length} kayıt";
+        Footer.Text = "Rehber çevrimdışı kullanılabilir.";
+        SyncNavigation();
+        RefreshLibrary();
+    }
+
+    private void AuditPage_Click(object sender, RoutedEventArgs e) => ShowUpdates();
+
+    private void ShowUpdates()
+    {
+        Library.Visibility = Visibility.Collapsed;
+        Updates.Visibility = Visibility.Visible;
+        PageTitle.Text = "Güncelleme denetimi";
+        PageDescription.Text = "Kurulumunu sunucu yayını ve rehberin doğrulanmış sürümüyle karşılaştır.";
+        TopBadge.Text = $"Rehber {_guide.Baseline.Version}";
+        Footer.Text = "Denetim zamanı ve yayın derlemesi kaydedilen raporda yer alır.";
+        SyncNavigation();
+        RefreshUpdate();
+    }
+
+    private void RefreshLibrary()
+    {
+        if (!_initialized) return;
+        var query = Search.Text.Trim();
+        var version = _versions[_versionIndex];
+        SearchHint.Visibility = Search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        bool featured = query.Length == 0 && version.Length == 0 && _category.Length == 0;
+        var entries = featured
+            ? _guide.Featured.Select(id => _guide.Entries.First(entry => entry.Id == id)).ToArray()
+            : _index.Find(query, _category, version);
+        var previous = (Results.SelectedItem as Entry)?.Id;
+        Results.ItemsSource = entries;
+        ResultsHeading.Text = featured ? "Sık başvurulan konular" : query.Length > 0 ? "Arama sonuçları" : "Kayıtlar";
+        ResultCount.Text = featured ? $"{entries.Count} konu" : $"{entries.Count} sonuç";
+        EmptyResults.Visibility = entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        Results.SelectedItem = entries.FirstOrDefault(entry => entry.Id == previous) ?? entries.FirstOrDefault();
+        if (Results.SelectedItem is Entry selected) Results.ScrollIntoView(selected);
+        SetArticle(Results.SelectedItem as Entry);
+    }
+
+    private void Search_TextChanged(object sender, TextChangedEventArgs e) => RefreshLibrary();
+
+    private void VersionFilter_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = VersionFilter };
+        for (int index = 0; index < _versions.Length; index++)
+        {
+            int choice = index;
+            var item = new MenuItem
+            {
+                Header = index == 0 ? "Tüm sürümler" : _versions[index],
+                IsCheckable = true,
+                IsChecked = index == _versionIndex
+            };
+            item.Click += (_, _) => SelectVersion(choice);
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
+    }
+
+    private void SelectVersion(int choice)
+    {
+        _versionIndex = choice;
+        VersionFilter.Content = choice == 0 ? "Tüm sürümler" : $"Sürüm {_versions[choice]}";
+        RefreshLibrary();
+    }
+
+    private void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_initialized) SetArticle(Results.SelectedItem as Entry);
+    }
+
+    private void SetArticle(Entry? entry)
+    {
+        CopyEntry.IsEnabled = entry is not null;
+        ArticleMeta.Text = entry is null ? "" : $"{entry.Category}  /  {entry.Version}";
+        ArticleTitle.Text = entry?.Title ?? "Kayıt seç";
+        ArticleSummary.Text = entry?.Summary ?? "";
+        ArticleBody.ItemsSource = entry?.Details;
+        ArticleSource.Text = entry is null ? "" : $"Kaynak · {entry.Source}";
+        ArticleScroll.ScrollToTop();
+    }
+
+    private void CopyEntry_Click(object sender, RoutedEventArgs e)
+    {
+        if (Results.SelectedItem is not Entry entry) return;
+        var record = string.Join(Environment.NewLine,
+            entry.Details.Prepend(entry.Summary).Prepend(entry.Title).Append($"Kaynak · {entry.Source}"));
+        try
+        {
+            Clipboard.SetText(record);
+            Footer.Text = "Rehber kaydı panoya kopyalandı.";
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+            Footer.Text = "Panoya erişilemedi.";
+        }
+    }
+
+    private void Keyboard(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F && KeyboardModifiers() == ModifierKeys.Control)
+        {
+            ShowLibrary("");
+            Search.Focus();
+            Search.SelectAll();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && Search.IsKeyboardFocusWithin)
+        {
+            Search.Clear();
+            e.Handled = true;
+        }
+    }
+
+    private static ModifierKeys KeyboardModifiers() => System.Windows.Input.Keyboard.Modifiers;
+
+    private void Folder_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new OpenFolderDialog { Title = "PokémonMMO veya game klasörünü seç" };
+        if (Directory.Exists(_gameFolder)) picker.InitialDirectory = _gameFolder;
+        if (picker.ShowDialog(this) != true) return;
+        _gameFolder = picker.FolderName;
+        _report = null;
+        Write("audit.json", _report);
+        Write("folder.json", _gameFolder);
+        RefreshUpdate();
+    }
+
+    private async void Check_Click(object sender, RoutedEventArgs e)
+    {
+        if (_check is not null)
+        {
+            _check.Cancel();
+            return;
+        }
+
+        using var check = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+        _check = check;
+        CheckButton.Content = "İptal et";
+        AuditStatus.Text = "Sunucu denetleniyor";
+        AuditDetail.Text = "Sürüm, manifest ve paket listesi karşılaştırılıyor.";
+        try
+        {
+            var folder = _gameFolder;
+            var result = await Task.Run(() => Audit.Run(_guide, folder, check.Token));
+            if (folder != _gameFolder) return;
+            _report = result;
+            Write("audit.json", _report);
+            RefreshUpdate();
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or HttpRequestException
+            or JsonException or InvalidDataException or System.Security.Cryptography.CryptographicException
+            or ArgumentException or FormatException or OperationCanceledException or InvalidOperationException
+            or KeyNotFoundException or OverflowException)
+        {
+            AuditStatus.Text = "Canlı denetim tamamlanamadı";
+            string message = error switch
+            {
+                FileNotFoundException or DirectoryNotFoundException => "PokémonMMO başlatıcısının bulunduğu klasörü seç.",
+                OperationCanceledException => "Denetim iptal edildi veya süre sınırına ulaştı.",
+                HttpRequestException => $"Yayın sunucusuna erişilemedi. {error.Message}",
+                _ => error.Message
+            };
+            AuditDetail.Text = _report is null ? message : message + " Aşağıda son başarılı rapor gösteriliyor.";
+        }
+        finally
+        {
+            _check = null;
+            CheckButton.Content = "Sunucuyu denetle";
+        }
+    }
+
+    private void RefreshUpdate()
+    {
+        InstalledInfo.Text = $"Kurulu oyun · {Audit.Installed(_gameFolder)}";
+        FolderInfo.Text = _gameFolder;
+        SaveReport.IsEnabled = _report is not null;
+        AuditStatus.Text = _report?.Status ?? "Yayın geçmişi";
+        AuditDetail.Text = _report is null
+            ? $"Bilinen oyun sürümü {_guide.Baseline.Version}. Canlı sonuç için sunucuyu denetle."
+            : $"Sunucu {_report.Remote} · {_report.CheckedAt:dd.MM.yyyy HH:mm} · {_report.Detail}";
+        var items = _report?.Items ?? _releaseNotes;
+        var groups = items.GroupBy(item => item.Category).OrderBy(group => group.Key)
+            .Select(group => new ReportCategory(group.Key, $"{group.Key}  ·  {group.Count()}"))
+            .Prepend(new ReportCategory("", $"Tüm bulgular  ·  {items.Length}")).ToArray();
+        AuditCategories.ItemsSource = groups;
+        AuditCategories.SelectedIndex = 0;
+        RenderFindings();
+    }
+
+    private void AuditCategory_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_initialized) RenderFindings();
+    }
+
+    private void RenderFindings()
+    {
+        var category = (AuditCategories.SelectedItem as ReportCategory)?.Name ?? "";
+        var matches = (_report?.Items ?? _releaseNotes).Where(item => category.Length == 0 || item.Category == category).ToArray();
+        AuditHeading.Text = category.Length > 0 ? category : _report is null ? "Bilinen yayın notları" : "Denetim bulguları";
+        Findings.ItemsSource = matches.Length == 0
+            ? new[] { new AuditItem("Sürüm karşılaştırması", "Ek bulgu yok", "Denetim sonucu yukarıda yer alıyor.") }
+            : matches;
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        if (_report is null) return;
+        var picker = new SaveFileDialog
+        {
+            Title = "Güncelleme raporunu kaydet", Filter = "Markdown raporu (*.md)|*.md",
+            DefaultExt = ".md", FileName = $"PokemonMMO-{_report.Remote}-{_report.CheckedAt:yyyy-MM-dd}.md"
+        };
+        if (picker.ShowDialog(this) != true) return;
+        try
+        {
+            File.WriteAllText(picker.FileName, _report.Markdown());
+            Footer.Text = "Güncelleme raporu kaydedildi.";
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Footer.Text = $"Rapor kaydedilemedi. {error.Message}";
+        }
+    }
+
+    private void GitHub_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("https://github.com/DKDodo/pokemon/releases") { UseShellExecute = true });
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            Footer.Text = "GitHub sürümleri açılamadı.";
+        }
+    }
+
+    private T? Read<T>(string name)
+    {
+        try
+        {
+            using var stream = File.OpenRead(Path.Combine(_state, name));
+            return JsonSerializer.Deserialize<T>(stream, Codec.Json);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return default;
+        }
+    }
+
+    private void Write<T>(string name, T data)
+    {
+        try
+        {
+            Directory.CreateDirectory(_state);
+            var path = Path.Combine(_state, name);
+            var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temp, JsonSerializer.Serialize(data, Codec.Json));
+                File.Move(temp, path, overwrite: true);
+            }
+            finally { File.Delete(temp); }
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Footer.Text = "Sonuç bu oturumda açık. Yerel kayıt yazılamadı.";
+        }
+    }
+
+    internal void TestLibrary()
+    {
+        Search.Text = "charmlar";
+        if (Results.SelectedItem is not Entry { Id: "charms" })
+        {
+            Search.Text = "charm";
+            if (!Results.Items.OfType<Entry>().Any(entry => entry.Id == "charms"))
+                throw new InvalidOperationException("Charm araması çalışmadı.");
+        }
+        Search.Text = "EXP Share";
+        if (!Results.Items.OfType<Entry>().Any(entry => entry.Id == "exp-share"))
+            throw new InvalidOperationException("EXP Share araması çalışmadı.");
+        SelectVersion(Array.IndexOf(_versions, _guide.Baseline.Version));
+        if (Results.Items.OfType<Entry>().Any(entry => entry.Version != _guide.Baseline.Version))
+            throw new InvalidOperationException("Sürüm filtresi çalışmadı.");
+        SelectVersion(0);
+        Search.Clear();
+        Results.SelectedIndex = 0;
+    }
+
+    internal void TestUpdates()
+    {
+        ShowUpdates();
+        if (AuditCategories.Items.Count < 2 || Findings.Items.Count == 0)
+            throw new InvalidOperationException("Yayın geçmişi açılamadı.");
+        AuditCategories.SelectedIndex = 1;
+        if (Findings.Items.OfType<AuditItem>().Select(item => item.Category).Distinct().Count() != 1)
+            throw new InvalidOperationException("Rapor filtresi çalışmadı.");
+        AuditCategories.SelectedIndex = 0;
+    }
+}

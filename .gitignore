@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+ui-smoke/
+*.user
+*.tmp
+*-test.txt
+*-test.md
+*.error.txt
+Data/word-content.json
+scripts/

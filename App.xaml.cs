@@ -1,0 +1,104 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+namespace SahaRehberi;
+
+public partial class App : Application
+{
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test")
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            var destination = e.Args[1];
+            try
+            {
+                var guide = Guide.Load();
+                switch (e.Args[0])
+                {
+                    case "--self-test":
+                        await File.WriteAllTextAsync(destination, TestData(guide));
+                        break;
+                    case "--audit-test":
+                        using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(42)))
+                        {
+                            var folder = e.Args.Length > 2 ? e.Args[2] : Audit.Detect();
+                            var report = await Audit.Run(guide, folder, timeout.Token);
+                            await File.WriteAllTextAsync(destination, report.Markdown());
+                        }
+                        break;
+                    case "--ui-test":
+                        TestWindow(guide, destination);
+                        break;
+                }
+                Shutdown(0);
+            }
+            catch (Exception error)
+            {
+                var path = e.Args[0] == "--ui-test" ? destination + ".error.txt" : destination;
+                await File.WriteAllTextAsync(path, error.ToString());
+                Shutdown(1);
+            }
+            return;
+        }
+
+        MainWindow = new MainWindow(Guide.Load());
+        MainWindow.Show();
+    }
+
+    private static string TestData(Guide guide)
+    {
+        var search = new SearchIndex(guide.Entries);
+        var cases = new Dictionary<string, string>
+        {
+            ["charmlar"] = "charms", ["exp share"] = "exp-share", ["6x31"] = "breeding-current",
+            ["dark lord"] = "dark-lord", ["ability capsule"] = "capsule", ["leftovers"] = "field-"
+        };
+        foreach (var (query, expected) in cases)
+            if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
+                throw new InvalidOperationException($"Arama kaydı eksik: {query}.");
+        var tm = search.Find("TM 001", "TM ve Hareket", "0.961.0");
+        if (tm.Count != 1 || tm[0].Title.IndexOf("TM001", StringComparison.Ordinal) < 0
+            && !tm[0].Details.Any(line => line.Contains("TM001")))
+            throw new InvalidOperationException("Tam TM numarası araması çalışmadı.");
+        var tms = guide.Entries.Count(entry => entry.Id.StartsWith("sv_tm"));
+        var old = guide.Entries.Count(entry => entry.Id.StartsWith("oldtm-"));
+        if (tms != 268 || old != 119)
+            throw new InvalidOperationException("TM kataloğu veya arşivi eksik.");
+        return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama doğrulandı";
+    }
+
+    private static void TestWindow(Guide guide, string folder)
+    {
+        Directory.CreateDirectory(folder);
+        var window = new MainWindow(guide, folder)
+        {
+            Left = -18000,
+            Top = -18000,
+            ShowActivated = false,
+            WindowStartupLocation = WindowStartupLocation.Manual
+        };
+        window.Show();
+        window.TestLibrary();
+        Capture(window, Path.Combine(folder, "library.png"));
+        window.TestUpdates();
+        Capture(window, Path.Combine(folder, "updates.png"));
+        window.Close();
+        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, makale, rapor kategorileri");
+    }
+
+    private static void Capture(Window window, string path)
+    {
+        window.UpdateLayout();
+        var visual = (UIElement)window.Content;
+        var bmp = new RenderTargetBitmap((int)visual.RenderSize.Width, (int)visual.RenderSize.Height, 96, 96, PixelFormats.Pbgra32);
+        bmp.Render(visual);
+        var codec = new PngBitmapEncoder();
+        codec.Frames.Add(BitmapFrame.Create(bmp));
+        using var stream = File.Create(path);
+        codec.Save(stream);
+    }
+}
