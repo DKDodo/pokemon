@@ -8,7 +8,7 @@
     <AssemblyName>SahaRehberi</AssemblyName>
     <RootNamespace>SahaRehberi</RootNamespace>
     <ApplicationIcon>Data/app.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>

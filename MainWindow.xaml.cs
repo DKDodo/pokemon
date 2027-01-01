@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -17,18 +18,31 @@ public partial class MainWindow : Window
         public override string ToString() => Label;
     }
 
+    private sealed record ArticleLine(string Marker, string Text, bool IsStep)
+    {
+        public static ArticleLine FromText(string text)
+        {
+            var separator = text.IndexOf(". ", StringComparison.Ordinal);
+            return separator is > 0 and < 4 && int.TryParse(text.AsSpan(0, separator), out _)
+                ? new ArticleLine(text[..separator], text[(separator + 2)..], true)
+                : new ArticleLine("•", text, false);
+        }
+    }
+
     private readonly Guide _guide;
     private readonly SearchIndex _index;
     private readonly string _state;
     private readonly Dictionary<string, Button> _navigation = new(StringComparer.Ordinal);
     private readonly string[] _versions;
     private readonly AuditItem[] _releaseNotes;
+    private readonly HashSet<string> _bookmarks;
     private AuditReport? _report;
     private CancellationTokenSource? _check;
     private readonly CancellationTokenSource _windowLifetime = new();
     private AppRelease? _newRelease;
     private int _versionIndex;
     private string _category = "";
+    private bool _savedOnly;
     private string _gameFolder;
     private bool _initialized;
 
@@ -39,6 +53,8 @@ public partial class MainWindow : Window
         _state = state ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SahaRehberi");
         _versions = guide.Entries.Select(entry => entry.Version).Distinct()
             .OrderByDescending(Version.Parse).Prepend("").ToArray();
+        _bookmarks = new HashSet<string>(Read<string[]>("bookmarks.json") ?? [], StringComparer.Ordinal);
+        _bookmarks.IntersectWith(guide.Entries.Select(entry => entry.Id));
         _gameFolder = Read<string>("folder.json") ?? Audit.Detect();
         _report = Read<AuditReport>("audit.json");
         if (_report?.Reference != guide.Baseline.Version) _report = null;
@@ -52,7 +68,7 @@ public partial class MainWindow : Window
 
         InitializeComponent();
         BuildNavigation();
-        ReferenceVersion.Text = $"Rehber {guide.Baseline.Version}";
+        ReferenceVersion.Text = $"Oyun verisi · {guide.Baseline.Version}";
         TopBadge.Text = $"{guide.Entries.Length} kayıt";
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
         ReleaseStatus.Text = $"Saha Rehberi · {AppUpdates.Current}";
@@ -72,11 +88,11 @@ public partial class MainWindow : Window
     private void BuildNavigation()
     {
         foreach (var category in _guide.Entries.Select(entry => entry.Category).Distinct()
-                     .Order(StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), false)).Prepend(""))
+                     .Order(StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), false)))
         {
             var button = new Button
             {
-                Content = category.Length == 0 ? "Tüm konular" : category,
+                Content = category,
                 Style = (Style)FindResource("NavButton")
             };
             button.Click += (_, _) => ShowLibrary(category);
@@ -92,21 +108,60 @@ public partial class MainWindow : Window
         var selectedEdge = new SolidColorBrush(Color.FromRgb(59, 108, 117));
         foreach (var (category, button) in _navigation)
         {
-            bool current = Library.Visibility == Visibility.Visible && category == _category;
+            bool current = Library.Visibility == Visibility.Visible && !_savedOnly && category == _category;
             button.Background = current ? selected : Brushes.Transparent;
             button.BorderBrush = current ? selectedEdge : Brushes.Transparent;
         }
         AuditNav.Background = Updates.Visibility == Visibility.Visible ? selected : Brushes.Transparent;
         AuditNav.BorderBrush = Updates.Visibility == Visibility.Visible ? selectedEdge : Brushes.Transparent;
+        bool home = Library.Visibility == Visibility.Visible && !_savedOnly && _category.Length == 0;
+        bool saved = Library.Visibility == Visibility.Visible && _savedOnly;
+        HomeNav.Background = home ? selected : Brushes.Transparent;
+        HomeNav.BorderBrush = home ? selectedEdge : Brushes.Transparent;
+        SavedNav.Background = saved ? selected : Brushes.Transparent;
+        SavedNav.BorderBrush = saved ? selectedEdge : Brushes.Transparent;
+        SavedLabel.Text = _bookmarks.Count == 0 ? "Kaydedilenler" : $"Kaydedilenler · {_bookmarks.Count}";
     }
 
-    private void ShowLibrary(string category)
+    private void HomeNav_Click(object sender, RoutedEventArgs e)
+    {
+        ResetSearch();
+        Results.SelectedIndex = -1;
+        ShowLibrary("");
+    }
+
+    private void SavedNav_Click(object sender, RoutedEventArgs e)
+    {
+        ResetSearch();
+        ShowLibrary("", savedOnly: true);
+    }
+
+    private void RouteTile_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string id }) return;
+        var entry = _guide.Entries.FirstOrDefault(item => item.Id == id);
+        if (entry is null) return;
+        ResetSearch();
+        ShowLibrary(entry.Category);
+        Results.SelectedItem = entry;
+        Results.ScrollIntoView(entry);
+    }
+
+    private void ResetSearch()
+    {
+        Search.Clear();
+        SelectVersion(0);
+    }
+
+    private void ShowLibrary(string category, bool savedOnly = false)
     {
         _category = category;
+        _savedOnly = savedOnly;
         Library.Visibility = Visibility.Visible;
         Updates.Visibility = Visibility.Collapsed;
-        PageTitle.Text = category.Length == 0 ? "Rehber kütüphanesi" : category;
-        PageDescription.Text = "Oyun mekanikleri, eşya konumları ve bölge sonu rotaları.";
+        PageTitle.Text = savedOnly ? "Kaydedilenler" : category.Length == 0 ? "Rehber kütüphanesi" : category;
+        PageDescription.Text = savedOnly ? "Daha sonra açmak için kaydettiğin rehber kayıtları."
+            : "PokémonMMO Godot · Mekanikler, konumlar ve farm rotaları";
         TopBadge.Text = $"{_guide.Entries.Length} kayıt";
         HeaderUpdates.Visibility = Visibility.Visible;
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
@@ -191,14 +246,19 @@ public partial class MainWindow : Window
         var query = Search.Text.Trim();
         var version = _versions[_versionIndex];
         SearchHint.Visibility = Search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        bool featured = query.Length == 0 && version.Length == 0 && _category.Length == 0;
+        ClearSearch.Visibility = Search.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        bool featured = !_savedOnly && query.Length == 0 && version.Length == 0 && _category.Length == 0;
+        RouteShelf.Visibility = featured ? Visibility.Visible : Visibility.Collapsed;
         var entries = featured
             ? _guide.Featured.Select(id => _guide.Entries.First(entry => entry.Id == id)).ToArray()
-            : _index.Find(query, _category, version);
+            : _index.Find(query, _category, version, permittedIds: _savedOnly ? _bookmarks : null);
         var previous = (Results.SelectedItem as Entry)?.Id;
         Results.ItemsSource = entries;
         ResultsHeading.Text = featured ? "Sık başvurulan konular" : query.Length > 0 ? "Arama sonuçları" : "Kayıtlar";
         ResultCount.Text = featured ? $"{entries.Count} konu" : $"{entries.Count} sonuç";
+        EmptyResults.Text = _savedOnly && _bookmarks.Count == 0
+            ? "Bir rehber kaydını aç ve Kaydet düğmesine bas."
+            : "Eşleşme bulunamadı. Arama sözcüğünü veya sürüm filtresini değiştir.";
         EmptyResults.Visibility = entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         Results.SelectedItem = entries.FirstOrDefault(entry => entry.Id == previous) ?? entries.FirstOrDefault();
         if (Results.SelectedIndex == 0)
@@ -212,15 +272,28 @@ public partial class MainWindow : Window
 
     private void Search_TextChanged(object sender, TextChangedEventArgs e) => RefreshLibrary();
 
+    private void ClearSearch_Click(object sender, RoutedEventArgs e)
+    {
+        Search.Clear();
+        Search.Focus();
+    }
+
     private void VersionFilter_Click(object sender, RoutedEventArgs e)
     {
-        var menu = new ContextMenu { PlacementTarget = VersionFilter };
+        var menu = new ContextMenu
+        {
+            PlacementTarget = VersionFilter,
+            Background = new SolidColorBrush(Color.FromRgb(24, 37, 55)),
+            Foreground = Foreground,
+            BorderBrush = (Brush)FindResource("Edge")
+        };
         for (int index = 0; index < _versions.Length; index++)
         {
             int choice = index;
             var item = new MenuItem
             {
                 Header = index == 0 ? "Tüm sürümler" : _versions[index],
+                Foreground = Foreground,
                 IsCheckable = true,
                 IsChecked = index == _versionIndex
             };
@@ -245,12 +318,35 @@ public partial class MainWindow : Window
     private void SetArticle(Entry? entry)
     {
         CopyEntry.IsEnabled = entry is not null;
+        BookmarkEntry.IsEnabled = entry is not null;
+        UpdateBookmarkButton(entry);
         ArticleMeta.Text = entry is null ? "" : $"{entry.Category}  /  {entry.Version}";
         ArticleTitle.Text = entry?.Title ?? "Kayıt seç";
+        ArticleLead.Visibility = entry is null ? Visibility.Collapsed : Visibility.Visible;
         ArticleSummary.Text = entry?.Summary ?? "";
-        ArticleBody.ItemsSource = entry?.Details;
+        ArticleBody.ItemsSource = entry?.Details.Select(ArticleLine.FromText).ToArray();
         ArticleSource.Text = entry is null ? "" : $"Kaynak · {entry.Source}";
         ArticleScroll.ScrollToTop();
+    }
+
+    private void UpdateBookmarkButton(Entry? entry)
+    {
+        bool saved = entry is not null && _bookmarks.Contains(entry.Id);
+        BookmarkEntry.Content = saved ? "★ Kaydedildi" : "☆ Kaydet";
+        BookmarkEntry.Foreground = saved ? (Brush)FindResource("Gold") : Foreground;
+        AutomationProperties.SetName(BookmarkEntry, saved ? "Kaydı yer imlerinden çıkar" : "Rehber kaydını kaydet");
+    }
+
+    private void BookmarkEntry_Click(object sender, RoutedEventArgs e)
+    {
+        if (Results.SelectedItem is not Entry entry) return;
+        bool added = _bookmarks.Add(entry.Id);
+        if (!added) _bookmarks.Remove(entry.Id);
+        Footer.Text = added ? "Rehber kaydı Kaydedilenler’e eklendi." : "Rehber kaydı Kaydedilenler’den çıkarıldı.";
+        Write("bookmarks.json", _bookmarks.Order(StringComparer.Ordinal).ToArray());
+        SyncNavigation();
+        if (_savedOnly) RefreshLibrary();
+        else UpdateBookmarkButton(entry);
     }
 
     private void CopyEntry_Click(object sender, RoutedEventArgs e)
@@ -281,6 +377,13 @@ public partial class MainWindow : Window
         else if (e.Key == Key.Escape && Search.IsKeyboardFocusWithin)
         {
             Search.Clear();
+            e.Handled = true;
+        }
+        else if (e.Key is Key.Down or Key.Enter && Search.IsKeyboardFocusWithin && Results.SelectedItem is Entry entry)
+        {
+            Results.ScrollIntoView(entry);
+            Results.UpdateLayout();
+            (Results.ItemContainerGenerator.ContainerFromItem(entry) as ListBoxItem)?.Focus();
             e.Handled = true;
         }
     }
@@ -445,6 +548,7 @@ public partial class MainWindow : Window
 
     internal void TestLibrary()
     {
+        HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Search.Text = "charmlar";
         if (Results.SelectedItem is not Entry { Id: "charms" })
         {
@@ -458,9 +562,40 @@ public partial class MainWindow : Window
         SelectVersion(Array.IndexOf(_versions, _guide.Baseline.Version));
         if (Results.Items.OfType<Entry>().Any(entry => entry.Version != _guide.Baseline.Version))
             throw new InvalidOperationException("Sürüm filtresi çalışmadı.");
-        SelectVersion(0);
-        Search.Clear();
-        Results.SelectedIndex = 0;
+        ClearSearch.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (Search.Text.Length != 0 || RouteShelf.Visibility != Visibility.Visible)
+            throw new InvalidOperationException("Arama temizlenince hızlı rotalar görünmedi.");
+    }
+
+    internal void TestRoutesAndBookmarks()
+    {
+        foreach (var (button, id) in new[] { (DriftveilTile, "bp-driftveil-24"), (JohtoTile, "bp-johto-48"), (TripleTile, "pwt-triple-team") })
+        {
+            if (RouteShelf.Visibility != Visibility.Visible)
+                throw new InvalidOperationException("Hızlı rota kartları görünmüyor.");
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if ((Results.SelectedItem as Entry)?.Id != id)
+                throw new InvalidOperationException($"Hızlı rota kartı kaydı açmadı. {id}");
+            HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+        TripleTile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        const string triple = "pwt-triple-team";
+        bool wasSaved = _bookmarks.Contains(triple);
+        if (!wasSaved) BookmarkEntry.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        SavedNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (!Results.Items.OfType<Entry>().Any(entry => entry.Id == triple)
+            || Read<string[]>("bookmarks.json")?.Contains(triple) != true)
+            throw new InvalidOperationException("Triple kaydı Kaydedilenler’e yazılmadı.");
+        if (!wasSaved)
+        {
+            Results.SelectedItem = Results.Items.OfType<Entry>().Single(entry => entry.Id == triple);
+            BookmarkEntry.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if (Results.Items.OfType<Entry>().Any(entry => entry.Id == triple))
+                throw new InvalidOperationException("Kaldırılan kayıt Kaydedilenler’de kaldı.");
+        }
+        HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        TripleTile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
     }
 
     internal void TestUpdates()

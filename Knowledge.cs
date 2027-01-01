@@ -82,12 +82,14 @@ internal sealed class SearchIndex
         return query;
     }
 
-    public IReadOnlyList<Entry> Find(string raw, string category, string version, int limit = 500)
+    public IReadOnlyList<Entry> Find(string raw, string category, string version, int limit = 500,
+        IReadOnlySet<string>? permittedIds = null)
     {
         var query = Query(raw);
         var tokens = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         return _rows
-            .Where(row => (category.Length == 0 || row.Entry.Category == category)
+            .Where(row => (permittedIds is null || permittedIds.Contains(row.Entry.Id))
+                && (category.Length == 0 || row.Entry.Category == category)
                 && (version.Length == 0 || row.Entry.Version == version))
             .Select(row => (row.Entry, Score: Rank(row, query, tokens)))
             .Where(result => result.Score >= 0)

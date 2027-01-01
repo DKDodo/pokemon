@@ -2,9 +2,10 @@
 
 PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows rehberi. [Windows x64 sürümleri](https://github.com/DKDodo/pokemon/releases)
 
-- 492 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
+- 495 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
 - 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.961.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.
 - Günlük yumurta farmı için sekiz duraklı kısa tur ve 30 NPC’yi kapsayan bölge rotaları.
+- Ana ekrandan Driftveil’de 24 Unova BP, Johto’da 48 Frontier BP, PWT Triple kadrosu ve yumurta rotasına doğrudan erişim. Sık kullanılan kayıtlar **Kaydedilenler** bölümünde saklanır.
 - Ana ekrandaki **Güncellemeler** bölümünde oyun sürümü karşılaştırması, Markdown raporu, oyun başlatıcısı ve GitHub EXE sürümü denetimi.
 
 ## Derleme

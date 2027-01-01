@@ -63,7 +63,8 @@ public partial class App : Application
             ["charmlar"] = "charms", ["exp share"] = "exp-share", ["6x31"] = "breeding-current",
             ["dark lord"] = "dark-lord", ["ability capsule"] = "capsule", ["leftovers"] = "field-",
             ["npc yumurta kaç saatte"] = "egg-reset", ["günlük yumurta farmı"] = "egg-farm-route",
-            ["sinnoh farm threadkeeper"] = "egg-farm-sinnoh"
+            ["sinnoh farm threadkeeper"] = "egg-farm-sinnoh", ["driftveil 24 bp"] = "bp-driftveil-24",
+            ["johto 48 bp"] = "bp-johto-48", ["triple rotom nature"] = "pwt-triple-team"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -77,6 +78,10 @@ public partial class App : Application
         var catalogueCount = guide.Baseline.Metrics.GetValueOrDefault("TM ve Hareket|TM kataloğundaki kayıt sayısı");
         if (tms.ToString(System.Globalization.CultureInfo.InvariantCulture) != catalogueCount || old != 119)
             throw new InvalidOperationException("TM kataloğu veya arşivi eksik.");
+        var bp = guide.Entries.Single(entry => entry.Id == "battle-points");
+        if (!bp.Summary.Contains("36 galibiyet") || !bp.Summary.Contains("42 galibiyet")
+            || bp.Details.Any(line => line.Contains("3 galibiyetle 3 BP", StringComparison.Ordinal)))
+            throw new InvalidOperationException("BP rotası düzeltilmiş savaş sayılarını içermiyor.");
         TestReleaseDocument();
         return $"PASS · {guide.Entries.Length} rehber kaydı · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
     }
@@ -111,10 +116,16 @@ public partial class App : Application
         window.Show();
         window.TestLibrary();
         Capture(window, Path.Combine(folder, "library.png"));
+        window.TestRoutesAndBookmarks();
+        Capture(window, Path.Combine(folder, "triple.png"));
         window.TestUpdates();
         Capture(window, Path.Combine(folder, "updates.png"));
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+        window.TestLibrary();
+        Capture(window, Path.Combine(folder, "compact.png"));
         window.Close();
-        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, rota, ana ekran güncellemeleri, rapor kategorileri");
+        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, sürüm filtresi, BP ve Triple kartları, kayıtlar, güncelleme ekranı, kompakt pencere");
     }
 
     private static void Capture(Window window, string path)
