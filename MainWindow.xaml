@@ -488,9 +488,9 @@
                 </Border>
                 <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,10,0,0" Padding="17,12">
                     <DockPanel>
-                        <Button x:Name="DownloadRelease" Content="EXE’yi indir" Click="DownloadRelease_Click"
+                        <Button x:Name="InstallRelease" Content="Rehberi güncelle" Click="InstallRelease_Click"
                                 DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"
-                                Style="{StaticResource Primary}" Visibility="Collapsed"/>
+                                Style="{StaticResource Primary}"/>
                         <Button x:Name="CheckRelease" Content="Yalnızca rehberi denetle" Click="CheckRelease_Click"
                                 DockPanel.Dock="Right" VerticalAlignment="Center"/>
                         <StackPanel>

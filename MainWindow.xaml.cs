@@ -41,7 +41,6 @@ public partial class MainWindow : Window
     private AuditReport? _report;
     private CancellationTokenSource? _check;
     private readonly CancellationTokenSource _windowLifetime = new();
-    private AppRelease? _newRelease;
     private int _versionIndex;
     private int _questKindIndex;
     private int _questRegionIndex;
@@ -80,7 +79,7 @@ public partial class MainWindow : Window
         TopBadge.Text = $"{guide.Entries.Length} kayıt";
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
         ReleaseStatus.Text = $"Saha Rehberi · {AppUpdates.Current}";
-        ReleaseDetail.Text = "Denetim, GitHub’daki Windows EXE sürümünü de kontrol eder.";
+        ReleaseDetail.Text = "Yeni sürüm varsa tek tıklamayla yükle ve rehberi yeniden aç.";
         _initialized = true;
         RefreshLibrary();
         RefreshUpdate();
@@ -232,9 +231,8 @@ public partial class MainWindow : Window
     {
         if (!CheckRelease.IsEnabled) return;
         CheckRelease.IsEnabled = false;
-        DownloadRelease.Visibility = Visibility.Collapsed;
+        InstallRelease.IsEnabled = false;
         ReleaseDetail.Text = "GitHub sürümü denetleniyor.";
-        _newRelease = null;
         try
         {
             ShowRelease(await AppUpdates.GetLatest(token));
@@ -245,22 +243,59 @@ public partial class MainWindow : Window
                 ? "Rehber denetimi iptal edildi."
                 : "GitHub sürümüne erişilemedi. GitHub sürümleri bağlantısını kullanabilirsin.";
         }
-        finally { CheckRelease.IsEnabled = true; }
+        finally
+        {
+            CheckRelease.IsEnabled = true;
+            InstallRelease.IsEnabled = true;
+        }
     }
 
     private void ShowRelease(AppRelease release)
     {
-        _newRelease = release.IsNewer ? release : null;
-        DownloadRelease.Visibility = release.IsNewer ? Visibility.Visible : Visibility.Collapsed;
         ReleaseDetail.Text = release.IsNewer
             ? $"GitHub’da yeni rehber sürümü var · {release.Version}"
             : release.Version == AppUpdates.Current ? $"Rehber güncel · GitHub {release.Version}"
             : $"GitHub’da yayımlanan son sürüm {release.Version}. Bu EXE daha yeni.";
     }
 
-    private void DownloadRelease_Click(object sender, RoutedEventArgs e)
+    private async void InstallRelease_Click(object sender, RoutedEventArgs e)
     {
-        if (_newRelease is not null) OpenLink(_newRelease.Download.AbsoluteUri);
+        var token = _windowLifetime.Token;
+        InstallRelease.IsEnabled = false;
+        CheckRelease.IsEnabled = false;
+        ReleaseDetail.Text = "GitHub sürümü denetleniyor.";
+        try
+        {
+            var release = await AppUpdates.GetLatest(token);
+            ShowRelease(release);
+            if (!release.IsNewer) return;
+            var progress = new Progress<int>(percent => ReleaseDetail.Text = percent < 100
+                ? $"Rehber {release.Version} indiriliyor · %{percent}"
+                : "İndirilen EXE doğrulanıyor.");
+            ReleaseDetail.Text = $"Rehber {release.Version} indiriliyor.";
+            await UpdateInstall.DownloadAndStart(release, progress, token);
+            ReleaseDetail.Text = "Yeni sürüm kuruluyor. Rehber yeniden açılacak.";
+            Application.Current.Shutdown();
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or HttpRequestException
+            or InvalidDataException or JsonException or OperationCanceledException or System.ComponentModel.Win32Exception)
+        {
+            ReleaseDetail.Text = "Güncelleme tamamlanamadı. " + error.Message;
+        }
+        finally
+        {
+            InstallRelease.IsEnabled = true;
+            CheckRelease.IsEnabled = true;
+        }
+    }
+
+    internal void ShowUpdateResult(bool success, string detail)
+    {
+        ShowUpdates();
+        ReleaseDetail.Text = success
+            ? $"Rehber {AppUpdates.Current} sürümüne güncellendi."
+            : "Önceki rehber yeniden açıldı. " + detail;
     }
 
     private void RefreshLibrary()
@@ -682,16 +717,16 @@ public partial class MainWindow : Window
     internal void TestUpdates()
     {
         HeaderUpdates.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        if (Updates.Visibility != Visibility.Visible || CheckRelease.Visibility != Visibility.Visible)
+        if (Updates.Visibility != Visibility.Visible || CheckRelease.Visibility != Visibility.Visible || !InstallRelease.IsEnabled)
             throw new InvalidOperationException("Ana ekrandaki güncellemeler düğmesi çalışmadı.");
         var newer = new AppRelease("v99.0.0", new Version(99, 0, 0),
-            new Uri(AppUpdates.ReleasesPage + "/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe"));
+            new Uri(AppUpdates.ReleasesPage + "/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe"), 1, new string('0', 64));
         ShowRelease(newer);
-        if (DownloadRelease.Visibility != Visibility.Visible || _newRelease != newer)
+        if (!ReleaseDetail.Text.Contains("99.0.0") || InstallRelease.Visibility != Visibility.Visible)
             throw new InvalidOperationException("Yeni rehber sürümü ekranda gösterilmedi.");
-        ShowRelease(new AppRelease($"v{AppUpdates.Current}", AppUpdates.Current, newer.Download));
-        if (DownloadRelease.Visibility != Visibility.Collapsed)
-            throw new InvalidOperationException("Güncel rehber için indirme düğmesi gösterildi.");
+        ShowRelease(newer with { Version = AppUpdates.Current });
+        if (ReleaseDetail.Text != $"Rehber güncel · GitHub {AppUpdates.Current}")
+            throw new InvalidOperationException("Güncel rehberin sürümü gösterilmedi.");
         if (AuditCategories.Items.Count < 2 || Findings.Items.Count == 0)
             throw new InvalidOperationException("Yayın geçmişi açılamadı.");
         AuditCategories.SelectedIndex = 1;

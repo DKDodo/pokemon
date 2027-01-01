@@ -10,7 +10,13 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test" or "--updates-test")
+        if (e.Args.FirstOrDefault() == "--apply-update")
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Shutdown(await UpdateInstall.Apply(e.Args));
+            return;
+        }
+        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test" or "--updates-test" or "--download-test")
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             var destination = e.Args[1];
@@ -42,6 +48,11 @@ public partial class App : Application
                         await File.WriteAllTextAsync(destination,
                             $"Yerel {installed} · GitHub {latest.Version} · Yeni sürüm {latest.IsNewer}\n{latest.Download}");
                         break;
+                    case "--download-test":
+                        var target = await AppUpdates.GetLatest(CancellationToken.None);
+                        await AppUpdates.Download(target, destination + ".exe", null, CancellationToken.None);
+                        await File.WriteAllTextAsync(destination, $"PASS · {target.Tag} · {target.Size} bayt · SHA-256 {target.Sha256}");
+                        break;
                 }
                 Shutdown(0);
             }
@@ -54,8 +65,10 @@ public partial class App : Application
             return;
         }
 
-        MainWindow = new MainWindow(Guide.Load());
-        MainWindow.Show();
+        var window = new MainWindow(Guide.Load());
+        MainWindow = window;
+        window.Show();
+        await UpdateInstall.Finish(e.Args, window);
     }
 
     private static string TestData(Guide guide)
@@ -112,18 +125,20 @@ public partial class App : Application
     private static void TestReleaseDocument()
     {
         var trusted = AppUpdates.Read("""
-           {"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://github.com/DKDodo/pokemon/releases/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe"}]}
+           {"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://github.com/DKDodo/pokemon/releases/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe","size":1234,"digest":"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}]}
            """u8.ToArray());
-        if (!trusted.IsNewer || trusted.Version != new Version(99, 0, 0))
+        if (!trusted.IsNewer || trusted.Version != new Version(99, 0, 0) || trusted.Size != 1234 || trusted.Sha256.Length != 64)
             throw new InvalidOperationException("Yeni sürüm karşılaştırması çalışmadı.");
-        try
+        foreach (var invalid in new[]
         {
-            AppUpdates.Read("""
-               {"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://example.invalid/PokemonMMO-Saha-Rehberi.exe"}]}
-               """u8.ToArray());
+            """{"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://example.invalid/PokemonMMO-Saha-Rehberi.exe"}]}""",
+            """{"tag_name":"v99.0.0","assets":[{"name":"PokemonMMO-Saha-Rehberi.exe","browser_download_url":"https://github.com/DKDodo/pokemon/releases/download/v99.0.0/PokemonMMO-Saha-Rehberi.exe","size":1234}]}"""
+        })
+        {
+            try { AppUpdates.Read(System.Text.Encoding.UTF8.GetBytes(invalid)); }
+            catch (InvalidDataException) { continue; }
+            throw new InvalidOperationException("Yayın belgesinde doğrulanamayan bir indirme kabul edildi.");
         }
-        catch (InvalidDataException) { return; }
-        throw new InvalidOperationException("Yayın belgesinde depo dışı bir indirme kabul edildi.");
     }
 
     private static void TestWindow(Guide guide, string folder)

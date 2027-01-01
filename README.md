@@ -10,6 +10,7 @@ PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows reh
 - Ana ekrandan Driftveil’de 24 Unova BP, Johto’da 48 Frontier BP, PWT Triple kadrosu ve yumurta rotasına doğrudan erişim. Sık kullanılan kayıtlar **Kaydedilenler** bölümünde saklanır.
 - TM, eşya ve NPC konumlarında bölge adları. Unova’nın Black 1 kayıtları ve Sevii Adaları ayrıca belirtilir.
 - Ana ekrandaki **Güncellemeler** bölümünde tek düğmeyle oyun sunucusu ve GitHub EXE sürümü denetimi. Program iki sonucu ayrı gösterir. Oyun başlatıcısı ve Markdown raporu aynı ekrandadır.
+- **Rehberi güncelle** yeni EXE’yi uygulama içinde indirip doğrular, mevcut dosyayı değiştirir ve rehberi yeniden açar. Kullanıcı ayarları ve Kaydedilenler korunur. Eski sürümlerden geçiş için v1.4.0 EXE’si bir defa indirilir.
 
 ## Derleme
 
