@@ -1,0 +1,190 @@
+[
+  {
+    "id": "field-notes",
+    "title": "Az bilinenler · av, antrenman ve farm",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Fenomenlerden daha iyi IV, doğru liderle daha hızlı av, 15 dakikada özel toplar ve yanlış EV harcamadan antrenman.",
+    "details": [
+      "İyi IV’li yetiştirme adayı arıyorsan sallanan çim, su kabarcığı ve diğer savaş çıkaran fenomenlerden başla. Oyun içi Radar ile o haritanın karşılaşma yöntemlerini kontrol et.",
+      "Belirli Nature, nadir tür veya sık karşılaşma için liderini hedefine göre seç. Synchronize, tür çeken yetenekler ve karşılaşma hızlandıran yetenekler farklı işler yapar.",
+      "Eşya farmında Unova’da toz bulutundan shard, Johto’da Headbutt ağacından Heracross veya meyve, uygun parti üyeleriyle de pasif Honey toplayabilirsin.",
+      "Yakalama ve antrenman kayıtlarında top çarpanları, Kurt’un sipariş süresi, EXP Share ile saklanan EV’ler ve Power Item örnekleri bulunur.",
+      "Kayıtlar 0.988.0 istemcisinde etkin paket sırasına göre doğrulandı. Yüzdeler ilgili oyun dalının hesabından türetildi."
+    ],
+    "terms": "az bilinenler keşif ipucu sır avantaj pratik püf noktası fenomen iv av farm hızlı yetiştirme",
+    "source": "0.988.0 · REA paket envanteri ve etkin GDScript davranışı"
+  },
+  {
+    "id": "field-phenomenon-ivs",
+    "title": "Fenomen avı · aynı IV için iki çekiliş",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Fenomen savaşı her IV için ikinci bir 0–31 çekilişi yapıp yükseğini saklar. En az bir 31 gelme olasılığı %17,34’ten %31,68’e çıkar.",
+    "details": [
+      "1. Bölgeden en az bir rozet aldıktan sonra uygun bir haritada yürü. Oyun 30 uygun adımda bir %10 çıkış denemesi yapar. Yakında uygun kare yoksa nokta oluşmaz.",
+      "2. Sallanan çim, köpüren su, toz veya uçan gölge gördüğünde üstüne git. Katılan oyuncu olmayan bir nokta yaklaşık beş saniye kalır. Bazı fenomenler eşya verir.",
+      "3. Fenomen savaşından çıkan Pokémon’u yakalayıp Summary üzerinden IV’lerini incele. Belirli bir statın 31 çıkması normalde %3,125, fenomen savaşında yaklaşık %6,15. Attack ve Speed’in ikisinin de 31 gelmesi yaklaşık %0,098 yerine %0,379.",
+      "Özel renk kuralı olmayan standart bir Pokémon’da, charmsız 1/4.096 Shiny çekilişi başarısız olursa fenomen 1/4.096 ile bir kez daha dener. Pokémon başına toplam yaklaşık 1/2.048 olur.",
+      "Su kabarcığına doğrudan olta atmak özel tür havuzunu seçebilir. IV ve Shiny artışı, kabarcığın üstüne Surf ile giderek açılan fenomen savaşında uygulanır."
+    ],
+    "terms": "fenomen phenomenon phenomenon iv 31 iv 2x31 attack speed shiny sallanan çim shaking grass şans encounter iv ikinci çekiliş",
+    "source": "Game/wild_phenomena.gdc · Game/game_state.gdc · Network/world_session.gdc · Game/field_activities.gdc"
+  },
+  {
+    "id": "field-dust-shards",
+    "title": "Unova · toz bulutundan Shard ve Everstone",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Relic Passage ve Reversal Mountain’da toz bulutu %60 eşya dalına girer. Bu iki yerde çıkan eşya her zaman dört renkten bir Shard olur.",
+    "details": [
+      "1. Unova’da Relic Passage veya Reversal Mountain’ın karşılaşma olan mağara kısmında yürü. Yanında çıkan toz bulutunun üzerine beş saniye içinde git.",
+      "2. Bu iki mağarada eşya çıkarsa Red, Blue, Yellow ve Green Shard eşit ağırlıklı. Tetiklenen toz bulutu başına istediğin tek rengin olasılığı %15.",
+      "3. Bu iki yer dışındaki toz bulutlarının eşya havuzunda %85 Gem, %10 evrim taşı ve %5 Everstone var. Tetiklenen bulut başına Everstone %3, herhangi bir evrim taşı %6.",
+      "Unova · Driftveil Drawbridge ve Marvelous Bridge’de uçan gölgeyi de takip edebilirsin. Gölge %80 eşya dalına girer. Eşya çıkarsa %90 EV veren Wing, %10 Pretty Wing olur."
+    ],
+    "terms": "shard farm red blue yellow green kırmızı mavi sarı yeşil dust cloud toz bulutu relic passage reversal mountain everstone evrim taşı gem wing driftveil drawbridge marvelous bridge",
+    "source": "Game/wild_phenomena.gdc · WorldData/wild_phenomena.json · Unova harita verileri",
+    "region": "Unova"
+  },
+  {
+    "id": "field-white-flute",
+    "title": "Johto · White Flute ile daha sık karşılaşma",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "White Flute ×1,5 ve Arena Trap, Illuminate veya No Guard lideri ×2. Birlikte uygun adımın karşılaşma çekilişini ×3 yaparlar.",
+    "details": [
+      "1. Johto · Route 47’de (14, 11) yerdeki White Flute’u al ve çantadan kullan. Flüt tekrar kullanılabilir. Etkisi diğer flüt çalınana kadar sürer.",
+      "2. Arena Trap Diglett, Illuminate Volbeat veya No Guard Machop gibi doğru yeteneğe sahip bir Pokémon’u birinci sıraya koy. Örnek olarak taban %10 olan bir uygun adım artık %30 olur.",
+      "3. Liderde Cleanse Tag veya Pure Incense varsa çıkar. Bunlar karşılaşma oranını 2/3’e indirir. Oyun karşılaşma tetiklenince altı uygun adımlık bir ara uygular. ×3, çekiliş olasılığına uygulanır.",
+      "Savaşmadan ilerlemek istediğinde tersini kullanabilirsin. Johto · Dark Cave’in Route 31 tarafında (17, 25) Black Flute var. Bu flüt çekiliş oranını yarıya indirir."
+    ],
+    "terms": "white flute black flute beyaz siyah flüt route 47 dark cave cleanse tag pure incense arena trap illuminate no guard karşılaşma hızlandır shiny hunt",
+    "source": "Game/encounter_rate.gdc · Game/usable_items.gdc · SoulSilver Route 47 ve Dark Cave haritaları",
+    "region": "Johto"
+  },
+  {
+    "id": "field-synchronize",
+    "title": "Synchronize lideri · istediğin Nature’ı avla",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Örneğin Adamant Synchronize Abra’yı birinci sıraya koy. Uygun vahşi karşılaşmada Adamant olasılığı %4’ten %52’ye çıkar.",
+    "details": [
+      "1. Abra veya Ralts gibi Synchronize yeteneği olabilen bir Pokémon bul. Hem yeteneğini hem de istediğin Nature’a sahip olduğunu Summary’de kontrol et.",
+      "2. Avlanmaya bu Pokémon birinci sıradayken başla. Oyun önce 25 Nature’dan birini çeker, sonra %50 olasılıkla liderin Nature’ını uygular. Böylece toplam olasılık %52 olur.",
+      "3. Yetiştirmede başlangıç için istediğin Nature’ı yakaladığında Everstone ile o ebeveynin Nature’ını aktarabilirsin.",
+      "Vahşi avda başka bir hedef için Cute Charm kullanılır. İki cinsiyeti de bulunabilen türlerde liderin karşı cinsiyetini 2/3 olasılıkla zorlayan ayrı bir çekiliş yapar."
+    ],
+    "terms": "synchronize nature adamant timid jolly modest abra ralts yakalamadan nature avı everstone cute charm vahşi cinsiyet",
+    "source": "Game/game_state.gdc · Game/field_abilities.gdc · WorldData/Gen9/species.json · Game/johto_daycare.gdc"
+  },
+  {
+    "id": "field-targeted-encounters",
+    "title": "Radar ve liderle belirli türü daha sık bul",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Magnet Pull, Static ve dört başka yetenek %50 olasılıkla mevcut havuzu bir tipe daraltır. Sticky Hold veya Suction Cups oltada ısırık ihtimalini artırır.",
+    "details": [
+      "1. Oyun içi Radar’da önce hedef türün bulunduğu yöntem ve saati seç. Normal ve koyu çim, mağara, olta türleri, Headbutt ve fenomenler farklı gruplardır. Koyu çimde listelenen türlerin seviyeleri normal çime göre 8–12 daha yüksek seçilebilir.",
+      "2. Çelik için Magnet Pull, Elektrik için Static veya Lightning Rod, Ateş için Flash Fire, Su için Storm Drain, Çim için Harvest taşıyan bir lider koy. Oyun %50’lik tip dalında o tipte uygun tür bulamazsa normal havuza döner.",
+      "3. Olta ile kısa sürede daha fazla ısırık istiyorsan Suction Cups veya Sticky Hold lideri kullan. Oyun iki ısırık denemesinden birinin tutmasıyla eşdeğer hesap yapar. Taban %50, yetenekle %75 olur.",
+      "Normal ağırlıklı karşılaşmada Rare Charm, Rare, Very Rare ve Ultra Rare türlerin ağırlığını ikiye katlar. Son olasılık diğer türlerin ağırlıklarına da bağlıdır. Charm süresi oyundan uzaktayken de işler."
+    ],
+    "terms": "radar wild radar pokedex magnet pull static flash fire lightning rod harvest storm drain suction cups sticky hold fishing olta isirik remoraid octillery rare charm koyu çim",
+    "source": "Game/wild_radar.gdc · UI/wild_radar.gdc · Game/field_abilities.gdc · Game/field_activities.gdc · Game/usable_items.gdc"
+  },
+  {
+    "id": "field-ball-multipliers",
+    "title": "Doğru Poké Ball · Quick Ball ×4, Timer Ball 30. tur",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "İlk tur Quick Ball ×4. Mağarada veya gece Dusk Ball ×3,5. Timer Ball ×4’e 30. turda ulaşır.",
+    "details": [
+      "İlk turda Quick Ball ×4, sonraki turlarda ×1. Timer Ball tur başına ×0,1 ekler ve ×4’te durur. 10. turda ×2, 20. turda ×3, 30. turda ×4.",
+      "Normal yakalamada Ultra Ball ×2. Dusk Ball mağarada veya oyun içinde gece ×3,5. Surf veya olta karşılaşmasına Dive Ball ×3,5, olta karşılaşmasına Lure Ball ×4.",
+      "Net Ball Su veya Böcek türüne ×3. Repeat Ball Pokédex’te yakalanmış türde ×3. Fast Ball taban Speed’i en az 100 olan türde ×4.",
+      "Level Ball’da savaştaki Pokémon’un seviye üstünlüğünü kullan. Rakibin iki katı seviyede ×4, dört katı seviyede ×8. Love Ball için rakiple aynı türden ve karşı cinsiyetten bir Pokémon’u savaşta kullanırsan ×8.",
+      "Çarpan yakalama hesabının bir girdisi. Normal hesapta uyku ve donma ×2,5, felç, zehir ve yanık ×1,5. Özel savaşlar kendi yakalama kurallarını uygulayabilir."
+    ],
+    "terms": "quick ball timer ball dusk ball repeat ball dive ball lure ball level ball love ball fast ball ultra ball net ball 30 tur 4x 8x pokeball yakalama çarpan uyku felç",
+    "source": "Game/capture_balls.gdc · Game/gen9_rules.gdc"
+  },
+  {
+    "id": "field-critical-capture",
+    "title": "Pokédex doldurmak yakalamayı kolaylaştırır",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Pokédex’te 31 farklı tür yakalandı olarak işaretlenince kritik yakalama bonusu başlar. Sonraki eşikler 151, 301, 451 ve 601.",
+    "details": [
+      "1. Pokédex’in yakalanan farklı tür sayısına bak. Her tür bir kayıt sayılır. Evrimle kaydedilen yeni tür de listeye eklenir.",
+      "2. Bir sonraki eşiğe yakınsan eksik ve kolay bulunan türleri tamamla. Kritik yakalama hesabındaki tür katsayısı 31’de 0,5, 151’de 1, 301’de 1,5, 451’de 2 ve 601’de 2,5 olur.",
+      "Kritik çekiliş devreye girdiğinde oyun dört başarılı sarsıntı yerine bir başarılı sarsıntı ister. Katsayı sabit bir yakalama yüzdesi vermez. HP, statü ve topun türü ilk hesabı etkilemeye devam eder."
+    ],
+    "terms": "critical capture critical catch kritik yakalama pokedex dex bonus 31 151 301 451 601 yakalanan farklı tür",
+    "source": "Game/gen9_rules.gdc · Game/capture_balls.gdc · Game/game_state.gdc"
+  },
+  {
+    "id": "field-kurt-friend-ball",
+    "title": "Kurt · 15 dakikada 99’a kadar top ve 200 dostluk",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Kurt, aynı renkte 99’a kadar Apricorn’u para almadan 15 gerçek dakikada işler. Green Apricorn’dan çıkan Friend Ball, yakalanan Pokémon’a 200 dostluk verir.",
+    "details": [
+      "1. Johto · Route 30 Apricorn House’da (5, 5) Apricorn Man’den kutuyu al. Ağaçlar her gün 03.00 TSİ’de yenilenir. Green Apricorn için Route 29 ve Route 30’da ağaç bulunur.",
+      "2. Slowpoke Well hikâyesini tamamlayıp Kurt’un ödülünü aldıktan sonra Johto · Azalea · Kurt’s House’da (4, 4) sipariş aç. 1 Apricorn 1 top verir. Kurt bir defada tek renk işler, süre çevrimdışıyken de geçer.",
+      "3. Green → Friend Ball, Red → Level Ball, Blue → Lure Ball, White → Fast Ball, Pink → Love Ball, Yellow → Moon Ball, Black → Heavy Ball.",
+      "Friend Ball ile yakalama dostluğu 200’e kurar. Dostluk eşiği 160 olan uygun evrimlerde, kalan şartları karşılayıp bir sonraki seviyeyi almak yeterli olabilir. Örneğin Eevee için gündüz ve gece evrimleri ayrıdır."
+    ],
+    "terms": "kurt azalea apricorn box friend ball 200 dostluk friendship 160 eevee umbreon espeon green level ball lure moon heavy apricorn 15 dakika 99",
+    "source": "Game/johto_apricorns.gdc · Game/capture_balls.gdc · Game/gen9_rules.gdc · SoulSilver harita ve Apricorn verileri",
+    "region": "Johto"
+  },
+  {
+    "id": "field-headbutt-trees",
+    "title": "Headbutt · doğru ağaçtan Heracross ve Pineco",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Ilex Forest’ta Headbutt ücretsiz. Route 42 ve 44’teki common ağaçların savaş havuzunda Heracross %30. Uygun ağaçlar her gün yenilenir.",
+    "details": [
+      "1. Johto · Ilex Forest’ta Headbutt Tutor (36, 37) ile konuş. Uygun ve sağlıklı bir Pokémon’a Headbutt öğret ya da Headbutt Flute kullan.",
+      "2. Haritada kullanılabilir ağaçları ara. Wild Radar, türlerin common, rare ya da special gruplarını gösterir. Uygun ağaçlar Trainer ID’ye göre değişebilir. Johto · Route 33, 42 ve 44’te Heracross common ağaçlarda, Ilex Forest’ta Pineco rare ağaçlarda çıkar.",
+      "3. Uygun bir ağacın taban çekilişi %60 Pokémon, %30 meyve, %10 boş. İlgili common ağaçta Heracross savaş havuzunun %30’u. Repel ve lider etkileri yoksa ağaç başına taban şansı %18.",
+      "Ağaç başına günlük hak 03.00 TSİ’de yenilenir. Av öncesi Repel’i ve düşük seviyeli Pokémon’u uzaklaştırabilen Intimidate ya da Keen Eye liderini kontrol et."
+    ],
+    "terms": "headbutt tutor kafa atma headbutt flute heracross pineco aipom common rare special ağaç ilex forest route 42 route 44 johto reset 03",
+    "source": "Game/headbutt_trees.gdc · Game/headbutt_tutor.gdc · Game/wild_radar.gdc · WorldData/SoulSilver/headbutt_trees.json",
+    "region": "Johto"
+  },
+  {
+    "id": "field-honey-gather",
+    "title": "Honey Gather · savaşırken pasif Honey üret",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Eşya tutmayan Honey Gather üyesi normal bir galibiyet veya yakalamadan sonra Honey bulabilir. Lv. 91–100’de üye başına %50.",
+    "details": [
+      "1. Sinnoh’daki Honey Tree karşılaşmalarından Honey Gather Combee yakala veya Honey Gather yeteneği olan bir Cutiefly kullan. Yeteneği Summary’den kontrol et.",
+      "2. Honey Gather üyesinin tuttuğu eşyayı çıkar ve partide boş bir yuvaya koy. Partinin herhangi bir sırasından çalışır. Lv. 1–10’da %5, Lv. 51–60’ta %30, Lv. 91–100’de %50 şansı var.",
+      "3. Uygun iki Lv. 91–100 üyesiyle, ilk deneme başarısızsa ikincisi de denenir. Böylece aynı uygun ödül sonunda en az bir Honey bulma olasılığı %75 olur. İlk başarılı üyeden sonra ödül çantaya eklenir.",
+      "Balı Sinnoh’daki Honey Tree turuna ayırabilirsin. Ağaç konumları ve Munchlax koşulları, rehberin Sinnoh Honey Tree kaydında."
+    ],
+    "terms": "honey gather combee cutiefly pasif bal farmı ücretsiz honey kesintisiz pickup savaş yakalama honey tree munchlax",
+    "source": "Game/field_abilities.gdc · Game/game_state.gdc · Game/honey_trees.gdc · WorldData/Gen9/species.json",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-ev-reserve",
+    "title": "EV bankası · 252 Speed için 28 karşılaşma",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Savaş EV’leri bankaya gider. Power Anklet, her uygun ödüle +8 Speed EV ekler. EXP Charm bu ek dahil tüm kazanımı ikiye katlar.",
+    "details": [
+      "1. Speed EV çalışacak Pokémon’a Power Anklet tak. Tek başına +1 Speed EV veren bir hedefi, örneğin Pidgey’yi, eğittiğin Pokémon’u savaşa sokarak yen. Her uygun galibiyette 1 + 8 = 9 Speed EV depolanır.",
+      "2. Üst sınır 252 olduğundan sıfırdan 28 uygun galibiyet gerekir. EXP Charm açıkken ödül 18 Speed EV olur ve aynı hedefe 14 galibiyetle ulaşırsın.",
+      "3. Pokémon’un EV Training ekranında Stored Speed değerini görüp yalnız istediğin EV’leri uygula. Stat başına 252, toplam 510 sınırına uyguladığın EV’ler girer.",
+      "Savaşa girmeden EXP Share tutan Pokémon, kendisi için hesaplanan EXP’nin yarısını ve hedefin temel EV kazanımını alır. Savaşa girenler kendi tam EXP hesaplarını alır. EXP Share ve Power Item aynı tutulan eşya yuvasını kullanır.",
+      "Diğer statlar için Power Weight → HP, Bracer → Attack, Belt → Defense, Lens → Sp. Atk, Band → Sp. Def. Macho Brace ise yenilen Pokémon’un temel EV verimini ikiye katlar."
+    ],
+    "terms": "ev training ev bankası stored exp share evs power anklet speed 252 pidgey macho brace ev farm 28 14 exp charm power item",
+    "source": "Game/ev_training.gdc · UI/ev_training_window.gdc · Game/game_state.gdc · Game/buff_charms.gdc · WorldData/Gen9/species.json"
+  }
+]

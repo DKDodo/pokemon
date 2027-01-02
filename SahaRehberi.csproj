@@ -9,7 +9,7 @@
     <AssemblyName>SahaRehberi</AssemblyName>
     <RootNamespace>SahaRehberi</RootNamespace>
     <ApplicationIcon>Data/app.ico</ApplicationIcon>
-    <Version>1.6.0</Version>
+    <Version>1.6.1</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
@@ -18,6 +18,7 @@
     <PackageReference Include="Tesseract" Version="5.2.0" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive" />
     <EmbeddedResource Include="Data/guide.json" LogicalName="guide.json" />
     <EmbeddedResource Include="Data/egg-route.json" LogicalName="egg-route.json" />
+    <EmbeddedResource Include="Data/field-notes.json" LogicalName="field-notes.json" />
     <EmbeddedResource Include="Data/quests.json" LogicalName="quests.json" />
     <EmbeddedResource Include="Data/ocr/eng.traineddata" LogicalName="ocr.eng.traineddata" />
     <EmbeddedResource Include="Data/ocr/LICENSE" LogicalName="ocr.LICENSE" />

@@ -97,7 +97,13 @@ public partial class App : Application
             ["newmoon night ferry 25 19"] = "sinnoh-travel", ["vs seeker rare candy"] = "sinnoh-vs-seeker",
             ["regigigas lv 70"] = "sinnoh-legend-regigigas", ["rotom old chateau lv 55"] = "sinnoh-legend-rotom",
             ["blaine ember 11 7"] = "journal-boss-guardian_moltres", ["zuki bell tower 15 16"] = "trial-guardian_ho-oh",
-            ["dungeon scout route 209"] = "dungeon-scout-schedule", ["dungeon ne zaman açılıyor"] = "dungeon-scout-schedule"
+            ["dungeon scout route 209"] = "dungeon-scout-schedule", ["dungeon ne zaman açılıyor"] = "dungeon-scout-schedule",
+            ["fenomen iv 31"] = "field-phenomenon-ivs", ["reversal mountain shard"] = "field-dust-shards",
+            ["white flute route 47"] = "field-white-flute", ["adamant synchronize"] = "field-synchronize",
+            ["suction cups olta"] = "field-targeted-encounters", ["timer ball 30 tur"] = "field-ball-multipliers",
+            ["kritik yakalama 151"] = "field-critical-capture", ["kurt friend ball"] = "field-kurt-friend-ball",
+            ["heracross headbutt route 42"] = "field-headbutt-trees", ["honey gather combee"] = "field-honey-gather",
+            ["power anklet speed 252"] = "field-ev-reserve"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -124,6 +130,10 @@ public partial class App : Application
             throw new InvalidOperationException("Görev kataloğu eksik veya yinelenen kayıt içeriyor.");
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
+        var fieldNotes = search.Find("", "Az Bilinenler", guide.Baseline.Version);
+        if (fieldNotes.Count != 12 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
+            || !guide.Featured.Contains("field-notes"))
+            throw new InvalidOperationException("Az Bilinenler kategorisi veya ana sayfa bağlantısı eksik.");
         var server = Version.Parse(guide.Baseline.Version);
         if (Audit.InstalledStatus("0.938.0", server) != "Oyun güncellemesi var"
             || Audit.InstalledStatus(guide.Baseline.Version, server) != "Kurulu oyun sürümü sunucuyla aynı"

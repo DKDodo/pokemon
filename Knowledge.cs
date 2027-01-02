@@ -27,10 +27,11 @@ internal sealed record Guide(Entry[] Entries, Release[] Releases, Baseline Basel
         var guide = Read<Guide>("guide.json");
         var routes = Read<Entry[]>("egg-route.json");
         var quests = Read<Entry[]>("quests.json");
+        var fieldNotes = Read<Entry[]>("field-notes.json");
         return guide with
         {
-            Entries = [.. guide.Entries, .. routes, .. quests],
-            Featured = ["egg-farm-route", .. guide.Featured]
+            Entries = [.. guide.Entries, .. routes, .. quests, .. fieldNotes],
+            Featured = ["field-notes", "egg-farm-route", .. guide.Featured]
         };
     }
 
