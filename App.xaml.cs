@@ -112,7 +112,15 @@ public partial class App : Application
             ["juniper lucky egg 220"] = "field-lucky-egg-exp-stack",
             ["ruins unown omanyte"] = "field-ruins-unown-forms",
             ["rotom shopping mall nine"] = "field-rotom-shopping-mall",
-            ["tetramon great card pack"] = "field-tetramon-legendary-packs"
+            ["tetramon great card pack"] = "field-tetramon-legendary-packs",
+            ["johto derek nugget"] = "field-johto-derek-nugget",
+            ["johto flash fire magmar"] = "field-johto-safari-habitats",
+            ["johto para rotası"] = "field-johto-money-route",
+            ["johto nadir pokemon av rotası"] = "field-johto-rare-hunt-route",
+            ["kanto saffron dojo cumartesi"] = "field-kanto-dojo-calendar",
+            ["kanto chansey tauros"] = "field-kanto-safari-rare-grass",
+            ["kanto para rotası"] = "field-kanto-money-route",
+            ["kanto nadir pokemon av rotası"] = "field-kanto-rare-hunt-route"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -140,7 +148,7 @@ public partial class App : Application
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
         var fieldNotes = search.Find("", "Az Bilinenler", guide.Baseline.Version);
-        if (fieldNotes.Count != 21 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
+        if (fieldNotes.Count != 39 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
             || !guide.Featured.Contains("field-notes"))
             throw new InvalidOperationException("Az Bilinenler kategorisi veya ana sayfa bağlantısı eksik.");
         var server = Version.Parse(guide.Baseline.Version);
