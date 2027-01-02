@@ -9,8 +9,8 @@ PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows reh
 - Günlük yumurta farmı için sekiz duraklı kısa tur ve 30 NPC’yi kapsayan bölge rotaları.
 - Ana ekrandan Driftveil’de 24 Unova BP, Johto’da 48 Frontier BP, PWT Triple kadrosu ve yumurta rotasına doğrudan erişim. Sık kullanılan kayıtlar **Kaydedilenler** bölümünde saklanır.
 - TM, eşya ve NPC konumlarında bölge adları. Unova’nın Black 1 kayıtları ve Sevii Adaları ayrıca belirtilir.
-- Ana ekrandaki **Güncellemeler** bölümünde tek düğmeyle oyun sunucusu ve GitHub EXE sürümü denetimi. Program iki sonucu ayrı gösterir. Oyun başlatıcısı ve Markdown raporu aynı ekrandadır.
-- **Rehberi güncelle** yeni EXE’yi uygulama içinde indirip doğrular, mevcut dosyayı değiştirir ve rehberi yeniden açar. Kullanıcı ayarları ve Kaydedilenler korunur. Eski sürümlerden geçiş için v1.4.0 EXE’si bir defa indirilir.
+- **Güncellemeler → Denetle ve güncelle** oyun sunucusunu kontrol eder ve varsa yeni rehber EXE’sini aynı tıklamayla indirip kurar. Rehber yeniden açılır. Kullanıcı ayarları ve Kaydedilenler korunur.
+- Oyun başlatıcısı ve Markdown raporu aynı ekrandadır. Uygulama içi kurulum v1.4.0 ile geldi. Daha eski sürümlerden geçerken son EXE bir defa indirilir.
 
 ## Derleme
 
