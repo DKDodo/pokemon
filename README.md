@@ -2,8 +2,8 @@
 
 PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows rehberi. [Windows x64 sürümleri](https://github.com/DKDodo/pokemon/releases)
 
-- 783 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
-- **Az Bilinenler** bölümünde fenomen IV’leri, Unova toz bulutları, avı hızlandıran liderler, yakalama topları, Kurt’un siparişleri ve EV bankası gibi 0.988.0 mekanikleri yer alır.
+- 792 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
+- **Az Bilinenler** bölümünde 21 kayıt bulunur. Fenomen IV’leri, avı hızlandıran liderler, Rock Smash ganimetleri, National Park yarışması, Raikou ve Entei takibi, EXP bonusları, Unown, Rotom ve Tetramon paketleri gibi 0.988.0 mekaniklerini kapsar.
 - Görevler bölümünde 261 ana hikâye, yan görev, ödül ilanı, etkinlik ve tesis kaydı. Başlangıç ve tamamlama adımları, bölge ve görev türü filtreleri.
 - Heart Scale alma konumları, Sinnoh Underground giriş rotaları ve kazıdan çıkabilen 58 eşya.
 - 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.988.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.

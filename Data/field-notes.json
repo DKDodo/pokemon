@@ -4,8 +4,10 @@
     "title": "Az bilinenler · av, antrenman ve farm",
     "category": "Az Bilinenler",
     "version": "0.988.0",
-    "summary": "Fenomenlerden daha iyi IV, doğru liderle daha hızlı av, 15 dakikada özel toplar ve yanlış EV harcamadan antrenman.",
+    "summary": "Rock Smash ganimetleri, National Park puanları, Raikou ve Entei takibi, EXP çarpanları, Rotom formları ve daha fazlası.",
     "details": [
+      "Johto’da HM06 Rock Smash ile Violet’ta Heart Scale, Dark Cave’de Dunsparce ara. National Park yarışmasında puan hesabını, Goldenrod’da iki berberin günlerini ve Johto şampiyonluğundan sonra Raikou ile Entei’nin güncel rotasını kullan.",
+      "Dört Ruins of Alph paneli farklı Unown harflerini açar. Unova’da Celestial Tower’dan Lucky Egg al, Route 9’daki depoda Rotom’un formunu değiştir. Tetramon paketlerinde son kartın çekilişi daha yüksek nadirlik verir.",
       "İyi IV’li yetiştirme adayı arıyorsan sallanan çim, su kabarcığı ve diğer savaş çıkaran fenomenlerden başla. Oyun içi Radar ile o haritanın karşılaşma yöntemlerini kontrol et.",
       "Belirli Nature, nadir tür veya sık karşılaşma için liderini hedefine göre seç. Synchronize, tür çeken yetenekler ve karşılaşma hızlandıran yetenekler farklı işler yapar.",
       "Eşya farmında Unova’da toz bulutundan shard, Johto’da Headbutt ağacından Heracross veya meyve, uygun parti üyeleriyle de pasif Honey toplayabilirsin.",
@@ -186,5 +188,144 @@
     ],
     "terms": "ev training ev bankası stored exp share evs power anklet speed 252 pidgey macho brace ev farm 28 14 exp charm power item",
     "source": "Game/ev_training.gdc · UI/ev_training_window.gdc · Game/game_state.gdc · Game/buff_charms.gdc · WorldData/Gen9/species.json"
+  },
+  {
+    "id": "field-violet-rock-heart-scale",
+    "title": "Violet · kayadan %11 Heart Scale şansı",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Violet’ta (55, 37) kayasının taban Heart Scale şansı %5. Serene Grace veya Super Luck lideri ve doğru takipçiyle %11 olur.",
+    "details": [
+      "1. Johto · Route 36’da Hiker Denny (74, 22) ile konuşup HM06 Rock Smash al. Hareketi uygun bir Pokémon’a öğret ve sahada kullanmak için Falkner’ın Zephyr Badge’ini kazan.",
+      "2. Johto · Violet City’deki (55, 37) kayasına git. Serene Grace veya Super Luck yeteneğine sahip Pokémon’u partinin ilk sırasına koy. Rock Smash’i kullanacak Pokémon’u takipçi olarak çıkar. İki görev ayrı Pokémon’larda olabilir.",
+      "3. Kaya tabanda %50 eşya verir. Takipçinin türü Rock Smash’i kullanan Pokémon’un türüyle eşleştiğinde eşya çıkma oranı %55’e çıkar. Serene Grace veya Super Luck, eşya çıktığında Heart Scale’in payını %10’dan %20’ye çıkarır. Toplam %55 × %20 = %11.",
+      "Bu kayanın ödül tablosunda vahşi savaş bulunmaz. Kaya sunucunun günlük resetinde geri gelir."
+    ],
+    "terms": "violet rock smash heart scale serene grace super luck takipçi hiker denny route 36 hm06 55 37 74 22 11 yüzde kaya",
+    "source": "Game/hm_field.gdc · Game/johto_npc_rewards.gdc · WorldData/SoulSilver/rock_smash.json · WorldData/SoulSilver/world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-dark-cave-dunsparce",
+    "title": "Dark Cave · kayadan %40 Dunsparce şansı",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Dark Cave’in Route 31 tarafında uygun kaya başına taban Dunsparce şansı %40. Bu kayalar her günlük resette geri gelir.",
+    "details": [
+      "1. Johto · Route 31’deki (53, 13) mağara girişinden Dark Cave’in Route 31 tarafına gir. Kaya konumları mağara içinde (17, 17), (17, 18), (40, 13) ve (55, 53). Mağaranın farklı noktalarına ulaşmak için Surf gerekebilir.",
+      "2. Zephyr Badge ve sahada kullanabileceğin Rock Smash ile kayayı kır. Kaya %50 olasılıkla vahşi savaş dalına girer. Savaş havuzunun %80’i Dunsparce, %20’si Geodude. Repel karşılaşmayı engellemiyorsa taban Dunsparce şansı kaya başına %50 × %80 = %40.",
+      "3. Dunsparce yakalarsan Summary’den yeteneğine bak. Serene Grace olan bir Dunsparce, Violet’taki Heart Scale rotasında parti lideri olarak kullanılabilir."
+    ],
+    "terms": "dunsparce dark cave route 31 kaya rock smash serene grace geodude 40 13 17 17 55 53 40 yüzde",
+    "source": "Game/hm_field.gdc · WorldData/SoulSilver/rock_smash.json · WorldData/Gen9/species.json · WorldData/SoulSilver/world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-national-park-contest",
+    "title": "National Park · yarışma puanı ve Sun Stone",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Bug-Catching Contest’te tam HP 20, Shiny 50 puan ekler. 240 puan birinciliği garantiler ve ödülü Sun Stone’dur.",
+    "details": [
+      "1. Johto · National Park’ın Route 35 kapısında Receptionist Knut (21, 4) veya Route 36 kapısında Receptionist Arran (5, 4) ile konuş. Yarışma UTC gününe göre Salı, Perşembe ve Cumartesi yapılır. Sağlıklı bir Pokémon gerekir. Her yarışma gününde bir giriş hakkı, 20 Park Ball ve 20 dakika verilir.",
+      "2. Scyther ve Pinsir yarışma tablosunda ayrı ayrı %5 çıkar ve tür puanları 100’dür. Toplam puana tür puanı, her seviye için 2 puan, IV toplamına göre 0–100 puan, kalan HP’ye göre 0–20 puan ve Shiny ise 50 puan eklenir.",
+      "3. Oyun dokuz rakibin her biri için 90–240 arasında puan çeker. Eşitlikte puanın öne geçer. 240 ve üzeri kesin birincilik. Birinci Sun Stone, ikinci Everstone, üçüncü Sitrus Berry alır. Diğer derecelerin ödülü Shed Shell.",
+      "Yarışma yalnız en yüksek puanlı yakalamanı saklar. Yeni yakalanan bir Shiny, 50 bonus puana rağmen önceki adayın puanını aşamazsa serbest kalır. Adayını korumak istiyorsan park çıkışından yarışmayı bitirebilirsin."
+    ],
+    "terms": "national park bug catching contest scyther pinsir sun stone everstone shiny 240 puan yarışma 20 park ball route 35 route 36",
+    "source": "Game/johto_bug_contest.gdc · Game/game_state.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-goldenrod-haircuts",
+    "title": "Goldenrod · hangi berber daha çok dostluk verir?",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Büyük kardeş kesim başına ortalama 7,6, küçük kardeş 3,1 dostluk puanı verir. İkisi aynı günlük hakkı kullanır.",
+    "details": [
+      "1. Johto · Goldenrod Tunnel B1F’de dostluk kazandırmak istediğin Pokémon’u partide yumurta olmayan ilk sıraya al. Kesim o Pokémon’a uygulanır.",
+      "2. Büyük kardeş (10, 21), UTC gününe göre Salı, Perşembe ve Cumartesi çalışır. Kesim ₽500. %60 +10, %30 +5, %10 +1 dostluk. Beklenti 7,6 puan.",
+      "3. Küçük kardeş (10, 22), UTC gününe göre Pazar, Çarşamba ve Cuma çalışır. Kesim ₽300. %60 +1, %30 +5, %10 +10 dostluk. Beklenti 3,1 puan.",
+      "Günlük saç kesimi hakkı ortak. Dostluk 255’e kadar artabilir. Saat dilimi farkı nedeniyle berberlerin UTC günü Türkiye’de 03.00’te değişir."
+    ],
+    "terms": "goldenrod haircut berber dostluk friendship büyük küçük kardeş tunnel b1f 7 6 3 1 togepi crobat 10 21",
+    "source": "Game/goldenrod_underground.gdc · Game/reset_clock.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-beast-tracking",
+    "title": "Raikou ve Entei · güncel rota ve saklanan HP",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Johto Şampiyonu olduktan sonra görev günlüğü Raikou ve Entei’nin güncel rotasını gösterir. Doğru rotada uygun bir vahşi karşılaşma için çekiliş %30.",
+    "details": [
+      "1. Johto · Ecruteak · Burned Tower’ın bodrumunda efsanevi Pokémon’ları serbest bırak. Johto Şampiyonluğu tamamlanınca Quest Journal’da Legendary search — Raikou veya Legendary search — Entei kaydını aç.",
+      "2. Günlüğün gösterdiği Johto rotasının uzun çiminde ara. İkisi de Lv. 40. Pokémon o rotadaysa ve toparlanma süresi bittiyse, normal vahşi karşılaşma tetiklendikten sonra dolaşan efsanevi için %30 çekiliş olur. İkisi aynı rotada uygunsa başarılı çekiliş aralarında eşit dağılır.",
+      "3. Rota değişiklikleri Pokémon’un yerini değiştirebilir. Karşılaşmada kaçtığında kalan HP’si ve statü durumu korunur. Bayıltırsan veya savaşı kaybedersen 10 gerçek dakika sonra tam HP ile geri döner. Pokémon’un kimliği ve Shiny durumu aynı kalır.",
+      "Repel kullanıyorsan Lv. 40 karşılaşmasını engellemeyecek bir lider seviyesi seç."
+    ],
+    "terms": "raikou entei dolaşan efsanevi legendary search quest journal 30 yüzde kalan hp statü johto şampiyonluğu burned tower 10 dakika repels",
+    "source": "Game/johto_beasts.gdc · Network/world_session.gdc · Game/usable_items.gdc",
+    "region": "Johto"
+  },
+  {
+    "id": "field-lucky-egg-exp-stack",
+    "title": "Lucky Egg · dört EXP bonusunu birleştir",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Lucky Egg, 220 dostluk, hazır seviye evrimi ve EXP Charm birlikte aynı savaşın ham Pokémon EXP’sini yaklaşık ×3,24 yapar.",
+    "details": [
+      "1. Unova · Route 7 · Celestial Tower 1F’de Professor Juniper (13, 10) ile hikâye sırasında konuş. Verdiği Lucky Egg’i eğiteceğin Pokémon’a tak. Lucky Egg ×1,5 Pokémon EXP sağlar.",
+      "2. Aynı Pokémon’un dostluğunu 220 veya üstüne çıkar. Bu eşik yaklaşık ×1,20 bonus ekler. Normal seviye evrimine uygun olup henüz evrimleşmemiş bir Pokémon da yaklaşık ×1,20 alır. Lucky Egg takılıyken evrim teklifini erteleyebilirsin.",
+      "3. EXP Charm aç. Pokémon EXP’sine ×1,5 eklenir. Bonuslar çarpılır. Lucky Egg ve Charm tek başlarına birlikte ×2,25, dört koşul birlikte yaklaşık ×3,24 verir. Oyun tam sayıya yuvarladığı için ekrandaki EXP küçük miktarlarda farklı çıkabilir."
+    ],
+    "terms": "lucky egg 220 friendship dostluk exp charm 3 24 3x exp kasma evrim ertele celestial tower juniper route 7",
+    "source": "Game/unova_route7.gdc · WorldData/Unova/items.json · Game/game_state.gdc · Game/gen9_rules.gdc · Game/buff_charms.gdc",
+    "region": "Unova"
+  },
+  {
+    "id": "field-ruins-unown-forms",
+    "title": "Ruins of Alph · Unown harfleri ve ! / ? kilidi",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Dört panel farklı Unown harflerini açar. 26 harfin tamamı yakalandığında ! ve ? yeraltı salonu havuzuna eklenir.",
+    "details": [
+      "1. Johto · Ruins of Alph’ta odaların ilk bölümündeki (6, 7) Stone Panel ile etkileş. Kuzeydoğudaki Kabuto paneli A–J, kuzeybatıdaki Omanyte K–Q, güneydoğudaki Aerodactyl R–V, güneybatıdaki Ho-Oh W–Z harflerini açar.",
+      "2. Panelleri çözdükten sonra Underground Hall’da Lv. 5 Unown karşılaşmalarına gir. Açık şekiller eşit olasılıklıdır. Yalnız Kabuto paneli açıksa her harf karşılaşma başına %10.",
+      "3. Farklı yakaladığın harfleri Research Center’da Researcher Jericho (8, 4) ile kontrol et. Dört panel açık ve 26 harf kaydedilmişse ! ve ? de çıkar. 28 şekilli havuzda tek bir işaretin şansı yaklaşık %3,57, ikisinden herhangi birinin şansı yaklaşık %7,14."
+    ],
+    "terms": "ruins of alph unown harf 26 28 işaret kabuto omanyte aerodactyl ho oh jericho 6 7 underground hall puzzle gizli",
+    "source": "Game/johto_ruins.gdc · Network/world_session.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-rotom-shopping-mall",
+    "title": "Rotom · Shopping Mall Nine deposunda form değiştir",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Unova Black 2’de Route 9’daki Shopping Mall Nine deposunda Rotom’un formu ve forma özel hareketi seçilebilir. İşlem ücretsizdir.",
+    "details": [
+      "1. Rotom’u partine koy. Örneğin Sinnoh Şampiyonu olduktan sonra Old Chateau’daki TV’de (11, 4) Lv. 55 Rotom ile karşılaşabilirsin.",
+      "2. Unova (Black 2) · Route 9 · Shopping Mall Nine içinde (23, 13) depo kapısından geç. Depoda (2, 4) çevresindeki kutularla etkileş ve cihazı seç. Seçim belirli bir formu açar, rastgele çekiliş yapılmaz.",
+      "3. Heat → Overheat, Wash → Hydro Pump, Frost → Blizzard, Fan → Air Slash, Mow → Leaf Storm. Varsa önceki forma özgü hareket yeni hareketle değiştirilir. Dört hamle doluysa ve değiştirilebilen eski form hareketi yoksa unutulacak hareketi sen seçersin."
+    ],
+    "terms": "rotom wash heat frost fan mow shopping mall nine route 9 23 13 depo 2 4 unova black 2 hydro pump overheat blizzard form değişimi",
+    "source": "Game/unova_route9.gdc · Game/unova_rotom.gdc · Game/sinnoh_legends.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2) / Sinnoh"
+  },
+  {
+    "id": "field-tetramon-legendary-packs",
+    "title": "Tetramon Master · efsanevi kart şansı",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "En az bir efsanevi kart şansı Card Pack’te yaklaşık %1,79, Great Card Pack’te %11,63. Son yuvanın oranı diğerlerinden yüksektir.",
+    "details": [
+      "1. Oyun menüsündeki Tetramon Master bölümünden beş kartlık paketlerini aç. Günlük boss galibiyeti, 3 tamamlanmış bounty veya 7 Battle Frontier galibiyeti birer Card Pack verir. Uygun raid boss galibiyeti bir Great Card Pack verir.",
+      "2. Card Pack’in ilk dört yuvasında kart başına %0,2, son yuvada %1 efsanevi kart şansı var. Paket içinde en az bir efsanevi kart gelme olasılığı yaklaşık %1,79.",
+      "3. Great Card Pack’in ilk dört yuvasında kart başına %1, son yuvada %8 şans var. Paket içinde en az bir efsanevi kart olasılığı yaklaşık %11,63.",
+      "Her yeni spor salonu rozeti bir Card Pack, bölge şampiyonluğu iki Great Card Pack kazandırır. Paketi açabilmek için albümünde beş kartlık boş yer gerekir."
+    ],
+    "terms": "tetramon master great card pack legendary efsanevi kart 11 63 1 79 raid bounty frontier paket son yuva boss",
+    "source": "Game/card_rewards.gdc · Game/card_rules.gdc · Game/card_book.gdc"
   }
 ]

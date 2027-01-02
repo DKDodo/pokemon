@@ -103,7 +103,16 @@ public partial class App : Application
             ["suction cups olta"] = "field-targeted-encounters", ["timer ball 30 tur"] = "field-ball-multipliers",
             ["kritik yakalama 151"] = "field-critical-capture", ["kurt friend ball"] = "field-kurt-friend-ball",
             ["heracross headbutt route 42"] = "field-headbutt-trees", ["honey gather combee"] = "field-honey-gather",
-            ["power anklet speed 252"] = "field-ev-reserve"
+            ["power anklet speed 252"] = "field-ev-reserve",
+            ["violet rock smash heart scale"] = "field-violet-rock-heart-scale",
+            ["dark cave dunsparce route 31"] = "field-dark-cave-dunsparce",
+            ["national park 240 sun stone"] = "field-national-park-contest",
+            ["goldenrod berber dostluk"] = "field-goldenrod-haircuts",
+            ["raikou entei güncel rota"] = "field-johto-beast-tracking",
+            ["juniper lucky egg 220"] = "field-lucky-egg-exp-stack",
+            ["ruins unown omanyte"] = "field-ruins-unown-forms",
+            ["rotom shopping mall nine"] = "field-rotom-shopping-mall",
+            ["tetramon great card pack"] = "field-tetramon-legendary-packs"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -131,7 +140,7 @@ public partial class App : Application
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
         var fieldNotes = search.Find("", "Az Bilinenler", guide.Baseline.Version);
-        if (fieldNotes.Count != 12 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
+        if (fieldNotes.Count != 21 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
             || !guide.Featured.Contains("field-notes"))
             throw new InvalidOperationException("Az Bilinenler kategorisi veya ana sayfa bağlantısı eksik.");
         var server = Version.Parse(guide.Baseline.Version);
