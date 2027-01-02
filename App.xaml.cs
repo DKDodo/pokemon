@@ -120,7 +120,16 @@ public partial class App : Application
             ["kanto saffron dojo cumartesi"] = "field-kanto-dojo-calendar",
             ["kanto chansey tauros"] = "field-kanto-safari-rare-grass",
             ["kanto para rotası"] = "field-kanto-money-route",
-            ["kanto nadir pokemon av rotası"] = "field-kanto-rare-hunt-route"
+            ["kanto nadir pokemon av rotası"] = "field-kanto-rare-hunt-route",
+            ["sinnoh amity square amulet coin"] = "field-sinnoh-amity-amulet-coin",
+            ["sinnoh seven stars restaurant"] = "field-sinnoh-seven-stars-cash",
+            ["sinnoh iron island 19600"] = "field-sinnoh-iron-island-star-pieces",
+            ["sinnoh wayward cave gible"] = "field-sinnoh-wayward-gible",
+            ["sinnoh drifloon cuma"] = "field-sinnoh-windworks-drifloon",
+            ["sinnoh route 209 spiritomb"] = "field-sinnoh-route-209-spiritomb",
+            ["sinnoh great marsh yanma"] = "field-sinnoh-great-marsh-yanma",
+            ["sinnoh para rotası"] = "field-sinnoh-money-route",
+            ["sinnoh nadir pokemon av rotası"] = "field-sinnoh-rare-hunt-route"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -148,7 +157,7 @@ public partial class App : Application
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
         var fieldNotes = search.Find("", "Az Bilinenler", guide.Baseline.Version);
-        if (fieldNotes.Count != 39 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
+        if (fieldNotes.Count != 48 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
             || !guide.Featured.Contains("field-notes"))
             throw new InvalidOperationException("Az Bilinenler kategorisi veya ana sayfa bağlantısı eksik.");
         var server = Version.Parse(guide.Baseline.Version);

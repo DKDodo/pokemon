@@ -4,9 +4,9 @@
     "title": "Az bilinenler · av, antrenman ve farm",
     "category": "Az Bilinenler",
     "version": "0.988.0",
-    "summary": "Johto ve Kanto para ve nadir Pokémon av rotaları, Rock Smash ganimetleri, yakalama bonusları ve oyun içi keşifler.",
+    "summary": "Johto, Kanto ve Sinnoh için para ve nadir Pokémon av rotaları, yakalama bonusları ve oyun içi keşifler.",
     "details": [
-      "Johto ve Kanto için ayrı Para rotası ve Nadir Pokémon av rotası kayıtları var. Bölge adıyla arayarak konum, şart ve oranları açabilirsin.",
+      "Johto, Kanto ve Sinnoh için ayrı Para rotası ve Nadir Pokémon av rotası kayıtları var. Bölge adıyla arayarak konum, şart ve oranları açabilirsin.",
       "Johto’da HM06 Rock Smash ile Violet’ta Heart Scale, Dark Cave’de Dunsparce ara. National Park yarışmasında puan hesabını, Goldenrod’da iki berberin günlerini ve Johto şampiyonluğundan sonra Raikou ile Entei’nin güncel rotasını kullan.",
       "Dört Ruins of Alph paneli farklı Unown harflerini açar. Unova’da Celestial Tower’dan Lucky Egg al, Route 9’daki depoda Rotom’un formunu değiştir. Tetramon paketlerinde son kartın çekilişi daha yüksek nadirlik verir.",
       "İyi IV’li yetiştirme adayı arıyorsan sallanan çim, su kabarcığı ve diğer savaş çıkaran fenomenlerden başla. Oyun içi Radar ile o haritanın karşılaşma yöntemlerini kontrol et.",
@@ -608,5 +608,147 @@
     "terms": "Kanto kanto nadir pokemon av rotası snorlax safari lapras dratini dragonair scyther chansey tauros kangaskhan",
     "source": "Game/firered_snorlax.gdc · Game/firered_silph.gdc · Game/firered_safari.gdc · Game/firered_kanto.gdc · world.ready",
     "region": "Kanto"
+  },
+  {
+    "id": "field-sinnoh-amity-amulet-coin",
+    "title": "Sinnoh · Amity Square’de ücretsiz Amulet Coin",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Hearthome’daki Amity Square’in (41, 9) karesinde bir defalık garantili Amulet Coin. Taşıyan Pokémon partideyken uygun savaş parası ×2.",
+    "details": [
+      "Hearthome City’nin kuzeydoğusunda (52, 11) kapısından geç. Giriş binasından kuzeye devam ederek Amity Square’in doğu kapısına çık. Başlangıç Pokémon’unu partine alabilirsin.",
+      "Parkın kuzeydoğusunda (41, 9) karesindeki görünür item topunu al. Doğu duvarındaki kulübenin (52, 26) geçidi seni (47, 11) yakınına taşır.",
+      "Amulet Coin’i bir parti Pokémon’una tak. Seven Stars Restaurant çiftlerinde taban para ×2. Parayı artıran Money Charm da aktifse aynı ödül yaklaşık ×2,4."
+    ],
+    "terms": "sinnoh hearthome amity square amulet coin 41 9 para gezinti parkı",
+    "source": "Game/sinnoh_parks.gdc · Game/held_items.gdc · Game/studio_trainers.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-seven-stars-cash",
+    "title": "Sinnoh · Seven Stars Restaurant’ta beş günlük çift savaş",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Valor Lakefront Restaurant’ta günlük beş masa. Taban toplam ₽10.560–11.360, Amulet Coin ve Money Charm ile ₽25.344–27.264.",
+    "details": [
+      "Valor Lakefront · (34, 54) kapısından Seven Stars Restaurant’a gir. İki savaşabilir Pokémon’u ilk sıralara al. Açık masalardan birindeki iki kişiden biriyle konuşman çift savaşı başlatır.",
+      "Her UTC gününde dokuz masadan beşi açılır. Belirli bir masanın seçilme payı 5/9, yaklaşık %55,56. Her masa bulunduğu gün tek galibiyet öder. Takımlar Lv.24–31 aralığında.",
+      "Masa başı taban ₽2.080–2.480. En yüksek tek ödeme içerideki Henri (4, 11) veya Marisela (6, 11) masasında ₽2.480. İki para bonusuyla aynı masa ₽5.952.",
+      "Beş açık masanın tüm galibiyetleri ₽10.560–11.360 taban. Amulet Coin veya Luck Incense ile ₽21.120–22.720. Üstüne Money Charm aktifse ₽25.344–27.264."
+    ],
+    "terms": "sinnoh valor lakefront seven stars restaurant çift savaş double battle günlük para henri marisela 27264",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · Game/studio_trainers.gdc · Game/held_items.gdc · Game/buff_charms.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-iron-island-star-pieces",
+    "title": "Sinnoh · Iron Island’da geri gelen Star Piece’ler",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Dört gizli Star Piece ilk turda toplam ₽19.600. Hepsini topladıktan sonraki her UTC gününde bir veya iki konum yenilenir, ₽4.900–9.800.",
+    "details": [
+      "Canalave Gym’de Byron’ı yenip Mine Badge’i al. Canalave City iskelesinde Sailor Udo (24, 50) ile Iron Island’a geç. Adada (21, 9) mağara kapısından gir.",
+      "İlk odada sağdaki (8, 3) merdiveninden C1 odasına in. Star Piece (11, 9). C1’deki (16, 26) merdiveniyle küçük yan odaya geç, Star Piece (12, 17).",
+      "C1’e dönüp (6, 26) merdivenini kullan. Riley’nin bulunduğu büyük odada Star Piece (29, 29) ve (14, 31). Görünür top yerine gizli eşya karesinde etkileşime gir.",
+      "Bir Star Piece normal Poké Mart’ta ₽4.900. Dört konum her UTC gününde iki kez eşit ağırlıkla çekiliyor. Konum başına yeniden belirme şansı %43,75. Dördü de önceki gün alınmışsa bir konumun dönme payı %25, iki ayrı konumun dönme payı %75. Günlük ortalama satış karşılığı ₽8.575.",
+      "Riley’nin odasında Galactic ikilisini yenersen Riley (34, 3) bir kez garantili Riolu yumurtası verir. Para turunda hikâyen uygunsa aynı uğrakta al."
+    ],
+    "terms": "sinnoh canalave iron island star piece 19600 8575 starpiece gizli eşya hazine para farmı mine badge riley",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · WorldData/Sinnoh/hidden_items.json · WorldData/item_resale.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-wayward-gible",
+    "title": "Sinnoh · Wayward Cave’in gizli kolunda Gible",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Route 206’da Cycling Road altındaki gizli girişten Wayward Cave alt katına in. Gible Lv.17–20, taban karşılaşma payı %3,70.",
+    "details": [
+      "Route 206’nın çimlik alt yoluna geç. Bisiklet yolunun altındaki gizli kapı (11, 35) konumunda. Buradan girdiğinde ilk mağara odasında (30, 54) civarına çıkarsın.",
+      "İçeride sola yönelip (28, 54) merdiveninden alt kata in. Gible bu katta Lv.17, 19 veya 20 olarak açılan normal savaşların yaklaşık %3,70’ini oluşturur.",
+      "Tam Lv.20 lider ve Repel ile açılan savaşların %4’ü Gible olur. Daha çok Gible denemesi yapmak için Repel’i kapalı tut ve Illuminate, Arena Trap veya No Guard lideriyle uygun adım başına daha sık karşılaşma dene."
+    ],
+    "terms": "sinnoh wayward cave route 206 gible garchomp gizli giriş alt kat 11 35 3,70 repel cycling road",
+    "source": "Game/wild_rarity.gdc · Game/usable_items.gdc · Game/encounter_rate.gdc · Network/world_session.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-windworks-drifloon",
+    "title": "Sinnoh · Cuma günü garantili Drifloon",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Valley Windworks dışarıda (17, 20). Mars yenildikten sonra UTC cuma gününde bir garantili Lv.15 Drifloon savaşı.",
+    "details": [
+      "Floaroma Town’dan doğuya çık. Valley Windworks içindeki Galactic Commander Mars’ı yenerek hikâye bayrağını aç.",
+      "UTC cuma gününde Windworks binasının önündeki Drifloon (17, 20) ile konuş. Türkiye saatiyle cuma 03.00–cumartesi 02.59 arasında görünür.",
+      "Karşılaşma Lv.15 ve %100. Oyun cuma hakkını savaşı başlatırken işaretler. Takımını iyileştirip yeterli topu aldıktan sonra konuş."
+    ],
+    "terms": "sinnoh valley windworks floaroma drifloon mars cuma friday 17 20 guaranteed 15",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-route-209-spiritomb",
+    "title": "Sinnoh · Odd Keystone ile garantili Spiritomb",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Route 209’da çantadan bir Odd Keystone kullanınca garantili Lv.25 Spiritomb savaşı açılır. Tüketilen taş başına bir deneme.",
+    "details": [
+      "Hearthome Gym’de Relic Badge’i al. Hikâye ödül zinciri bir Odd Keystone verir. Twinleaf Town’da (11, 29) karesinde bir gizli Odd Keystone daha var. Yeraltı eşya takasçılarında da 8 Prism Sphere karşılığında stoğa girebilir.",
+      "Hearthome’un doğusundaki Route 209’a çık. Kırık kule rotasındayken çantadan Odd Keystone kullan. Takımda savaşabilir Pokémon varsa Lv.25 Spiritomb karşılaşması %100.",
+      "Her açılan savaş bir Odd Keystone tüketir. İlk savaşa yeterli top ve durum etkisi uygulayabilecek bir Pokémon ile gir."
+    ],
+    "terms": "sinnoh spiritomb route 209 odd keystone hallowed tower relic badge twinleaf prism sphere",
+    "source": "Game/field_items.gdc · Game/sinnoh_story.gdc · Game/underground_traders.gdc · WorldData/Sinnoh/hidden_items.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-great-marsh-yanma",
+    "title": "Sinnoh · Great Marsh’ta Yanma için doğru alan ve saat",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Pastoria Great Marsh’ta sabah, gündüz ve akşam 3–6. alanlarda Yanma yaklaşık %8,05. Giriş ₽500, 30 Safari Ball ve 500 adım.",
+    "details": [
+      "Pastoria City’nin kuzeyindeki Great Marsh giriş binasında Receptionist (2, 7). Girişten sonra tramvayın güney durağı Alan 5–6, orta durağı Alan 3–4.",
+      "Oyun saatiyle 05.00–20.59 arası 3–6. alanlar Yanma %8,05. Gece 1–2. alanlar yaklaşık %7,45, 3–4. alanlar %5,69, 5–6. alanlar %6,03. Yüzdeler etkin çim tablolarındaki taban karşılaşma paylarıdır.",
+      "Yanma’nın tur başına taban kaçışı %36,67. Bait ile %18,33, Mud ile %73,33. Bait yakalama katsayısını ×0,5, Mud ×2 yapar ve atışın kendisi de bir kaçış denemesi doğurur. Denk geldiğinde doğrudan Safari Ball atmak ilk yakalama şansını geciktirmez.",
+      "Üst kattaki Observer (4, 5) günlük tür listesini söyler. Bu sürümde alanın saat tablosu günlük ekleme yapılan genel tablodan önce seçildiği için Yanma rotası saat tablosuna dayanır."
+    ],
+    "terms": "sinnoh pastoria great marsh yanma yanmega 8,05 safari ball tramvay bait mud 500 adım",
+    "source": "Game/sinnoh_parks.gdc · Game/johto_safari.gdc · Game/land_encounters.gdc · Game/wild_time.gdc · Game/wild_rarity.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-money-route",
+    "title": "Sinnoh · Para rotası",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Hearthome’da Amulet Coin → Valor Lakefront’ta günlük beş masa → Mine Badge’den sonra Iron Island Star Piece turu.",
+    "details": [
+      "1. Hearthome · kuzeydoğu (52, 11) kapısı → Amity Square. Görünür Amulet Coin (41, 9). Bir parti Pokémon’una tak ve iki savaşabilir Pokémon hazırla.",
+      "2. Route 214 üzerinden Valor Lakefront’a ulaştığında (34, 54) kapısından Seven Stars Restaurant’a gir. Beş açık masayı yen. Amulet Coin ile ₽21.120–22.720, aktif Money Charm ile ₽25.344–27.264.",
+      "3. Mine Badge sonrası Canalave · Sailor Udo (24, 50) → Iron Island. C1 (11, 9) → yan oda (12, 17) → Riley odası (29, 29) ve (14, 31). İlk tam tur ₽19.600. Sonraki UTC günlerinde yeniden gelen parçaları topla.",
+      "4. Restaurant ve Star Piece’lerin ikisi de UTC gününü izler. Türkiye saatiyle 03.00 sonrasında kontrol et. Tam günlük rota Amulet Coin ile ₽26.020–32.520, Money Charm da aktifken ₽30.244–37.064. Bu aralık, bir önceki gün dört Star Piece konumunun da temizlendiği gün içindir."
+    ],
+    "terms": "sinnoh sinnoh para rotası günlük para farmı hearthome amulet coin valor lakefront seven stars canalave iron island star piece",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · Game/studio_trainers.gdc · WorldData/item_resale.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-rare-hunt-route",
+    "title": "Sinnoh · Nadir Pokémon av rotası",
+    "category": "Az Bilinenler",
+    "version": "0.988.0",
+    "summary": "Floaroma’da cuma Drifloon → Route 206 gizli mağarada Gible → Route 209 Spiritomb → Pastoria Great Marsh’ta Yanma.",
+    "details": [
+      "1. Mars yenildiyse cuma günü Valley Windworks (17, 20) konumundaki garantili Lv.15 Drifloon’a uğra. Giriş zamanı Türkiye saatiyle cuma 03.00–cumartesi 02.59.",
+      "2. Route 206 alt yoldaki (11, 35) gizli girişten Wayward Cave’e gir ve içeride (28, 54) merdiveninden alt kata in. Lv.17–20 Gible %3,70.",
+      "3. Hearthome’dan doğuya Route 209’a geç. Relic Badge ödülünden veya başka kaynaktan gelen Odd Keystone ile garantili Lv.25 Spiritomb savaşını aç.",
+      "4. Pastoria · Great Marsh’a oyun saatiyle 05.00–20.59 arasında gir. Tramvayla 3–6. alanlara geçip Yanma’yı yaklaşık %8,05 taban oranla ara. Giriş ₽500.",
+      "5. Mine Badge sonrası Iron Island para turunu yapıyorsan Riley’nin odasındaki Galactic ikilisini de yen. Riley (34, 3) bir kez garantili Riolu yumurtası verir."
+    ],
+    "terms": "sinnoh sinnoh nadir pokemon av rotası windworks drifloon gible wayward cave spiritomb yanma great marsh riolu riley",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_parks.gdc · Game/field_items.gdc · Game/wild_rarity.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
   }
 ]
