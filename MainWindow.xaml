@@ -306,7 +306,7 @@
                     </Border>
                 </DockPanel>
                 <UniformGrid x:Name="RouteShelf" Grid.Row="1" Columns="4" Margin="0,13,0,2">
-                    <Button x:Name="DriftveilTile" Tag="bp-driftveil-24" Click="RouteTile_Click" Style="{StaticResource RouteTile}"
+                    <Button x:Name="DriftveilTile" Tag="bp-driftveil-24" Click="EntryLink_Click" Style="{StaticResource RouteTile}"
                             Background="{StaticResource RouteMint}" AutomationProperties.Name="Driftveil PWT 24 Unova BP rotası">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,5">
@@ -317,7 +317,7 @@
                             <TextBlock Text="36 galibiyet · 12 turnuva" Style="{StaticResource TileInfo}"/>
                         </StackPanel>
                     </Button>
-                    <Button x:Name="JohtoTile" Tag="bp-johto-48" Click="RouteTile_Click" Style="{StaticResource RouteTile}"
+                    <Button x:Name="JohtoTile" Tag="bp-johto-48" Click="EntryLink_Click" Style="{StaticResource RouteTile}"
                             Background="{StaticResource RouteGold}" AutomationProperties.Name="Johto Battle Tower 48 Frontier BP rotası">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,5">
@@ -328,7 +328,7 @@
                             <TextBlock Text="42 galibiyet · 2 seri" Style="{StaticResource TileInfo}"/>
                         </StackPanel>
                     </Button>
-                    <Button x:Name="TripleTile" Tag="pwt-triple-team" Click="RouteTile_Click" Style="{StaticResource RouteTile}"
+                    <Button x:Name="TripleTile" Tag="pwt-triple-team" Click="EntryLink_Click" Style="{StaticResource RouteTile}"
                             Background="{StaticResource RouteIndigo}" AutomationProperties.Name="PWT Triple takım stratejisi">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,5">
@@ -339,7 +339,7 @@
                             <TextBlock Text="Nature · Hamle · Diziliş" Style="{StaticResource TileInfo}"/>
                         </StackPanel>
                     </Button>
-                    <Button Tag="egg-farm-route" Click="RouteTile_Click" Style="{StaticResource RouteTile}" Margin="0"
+                    <Button Tag="egg-farm-route" Click="EntryLink_Click" Style="{StaticResource RouteTile}" Margin="0"
                             Background="{StaticResource RouteBlue}" AutomationProperties.Name="Günlük yumurta farm rotası">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,5">
@@ -487,11 +487,15 @@
                     </DockPanel>
                 </Border>
                 <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,10,0,0" Padding="17,12">
-                    <StackPanel>
-                        <TextBlock x:Name="ReleaseStatus" FontSize="15" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="ReleaseDetail" FontSize="12" Margin="0,5,0,0" Foreground="{StaticResource Muted}"
-                                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
-                    </StackPanel>
+                    <DockPanel>
+                        <Button x:Name="PatchReportButton" Content="Son yama raporunu aç" Click="EntryLink_Click"
+                                DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock x:Name="ReleaseStatus" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ReleaseDetail" FontSize="12" Margin="0,5,0,0" Foreground="{StaticResource Muted}"
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </DockPanel>
                 </Border>
                 <Border Grid.Row="2" Style="{StaticResource Panel}" Margin="0,10,0,11" Padding="17,12">
                     <DockPanel>

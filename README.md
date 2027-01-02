@@ -2,14 +2,15 @@
 
 PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows rehberi. [Windows x64 sürümleri](https://github.com/DKDodo/pokemon/releases)
 
-- 758 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
-- Görevler bölümünde 259 ana hikâye, yan görev, ödül ilanı ve tesis kaydı. Her kayıt için başlangıç ve tamamlama adımları, bölge ve görev türü filtreleri.
+- 770 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
+- Görevler bölümünde 261 ana hikâye, yan görev, ödül ilanı, etkinlik ve tesis kaydı. Başlangıç ve tamamlama adımları, bölge ve görev türü filtreleri.
 - Heart Scale alma konumları, Sinnoh Underground giriş rotaları ve kazıdan çıkabilen 58 eşya.
-- 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.961.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.
+- 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.988.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.
 - Günlük yumurta farmı için sekiz duraklı kısa tur ve 30 NPC’yi kapsayan bölge rotaları.
 - Ana ekrandan Driftveil’de 24 Unova BP, Johto’da 48 Frontier BP, PWT Triple kadrosu ve yumurta rotasına doğrudan erişim. Sık kullanılan kayıtlar **Kaydedilenler** bölümünde saklanır.
 - TM, eşya ve NPC konumlarında bölge adları. Unova’nın Black 1 kayıtları ve Sevii Adaları ayrıca belirtilir.
 - **Güncellemeler → Denetle ve güncelle** oyun sunucusunu kontrol eder ve varsa yeni rehber EXE’sini aynı tıklamayla indirip kurar. Rehber yeniden açılır. Kullanıcı ayarları ve Kaydedilenler korunur.
+- **Güncellemeler → Son yama raporunu aç** 0068, 0069 ve 0070 yamalarının tam raporunu açar. Event Dungeon, Honey Tree, Altering Cave ve Sinnoh konumları içerik aramasında da bulunur.
 - Oyun başlatıcısı ve Markdown raporu aynı ekrandadır. Uygulama içi kurulum v1.4.0 ile geldi. Daha eski sürümlerden geçerken son EXE bir defa indirilir.
 
 ## Derleme

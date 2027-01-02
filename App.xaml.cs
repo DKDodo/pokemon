@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -86,7 +87,12 @@ public partial class App : Application
             ["sinnoh roark oreburgh"] = "story-sinnoh-", ["unova black 2 plasma frigate"] = "story-unova2-",
             ["bug catcher sammy rematch"] = "bounty-viridian_sherman", ["mew vivi viridian"] = "trial-guardian_mew",
             ["heart scale nerden edinilir"] = "heart-scale", ["en iyi kazı yapılacak yerler"] = "underground-dig-places",
-            ["kazı fossilized drake"] = "underground-dig-items", ["explorer kit underground man"] = "side-explorer-kit"
+            ["kazı fossilized drake"] = "underground-dig-items", ["explorer kit underground man"] = "side-explorer-kit",
+            ["0.988.0 güncelleme raporu"] = "update-report-0.988.0", ["dungeon 60 token"] = "event-dungeon",
+            ["sinnoh honey tree munchlax"] = "sinnoh-honey", ["altering cave smeargle"] = "altering-cave",
+            ["newmoon night ferry 25 19"] = "sinnoh-travel", ["vs seeker rare candy"] = "sinnoh-vs-seeker",
+            ["regigigas lv 70"] = "sinnoh-legend-regigigas", ["rotom old chateau lv 55"] = "sinnoh-legend-rotom",
+            ["blaine ember 11 7"] = "journal-boss-guardian_moltres", ["zuki bell tower 15 16"] = "trial-guardian_ho-oh"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -113,13 +119,29 @@ public partial class App : Application
             throw new InvalidOperationException("Görev kataloğu eksik veya yinelenen kayıt içeriyor.");
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
-        var server = new Version(0, 961, 0);
+        var server = Version.Parse(guide.Baseline.Version);
         if (Audit.InstalledStatus("0.938.0", server) != "Oyun güncellemesi var"
-            || Audit.InstalledStatus("0.961.0", server) != "Kurulu oyun sürümü sunucuyla aynı"
+            || Audit.InstalledStatus(guide.Baseline.Version, server) != "Kurulu oyun sürümü sunucuyla aynı"
             || Audit.InstalledStatus("Bulunamadı", server) != "Kurulu oyun sürümü okunamadı")
             throw new InvalidOperationException("Oyun sürümü durumları ayrıştırılamadı.");
+        if (!guide.Baseline.Packs.Contains("patches/0070.pck") || !guide.Releases.Any(release => release.Version == "0.988.0")
+            || !guide.Entries.Single(entry => entry.Id == "egg-farm-sinnoh").Details.Any(line => line.Contains("Night Ferry (8, 18)")))
+            throw new InvalidOperationException("0.988.0 yayın verisi veya güncel feribot rotası eksik.");
         TestReleaseDocument();
+        TestRewardMetrics();
         return $"PASS · {guide.Entries.Length} rehber kaydı · {quests.Length} görev · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
+    }
+
+    private static void TestRewardMetrics()
+    {
+        using var tuning = JsonDocument.Parse("""
+            {"daily_bosses":[{"name":"Red","egg_chance":30.0,"rewards":{"money_min":5000.0,"money_max":12000.00}},
+            {"name":"Ghetsis","egg_chance":0.0,"raid_egg":5.0}],"facilities":{}}
+            """);
+        var metrics = MetricReader.Read("WorldData/game_tuning.json", tuning.RootElement);
+        if (metrics["Yumurtalar|Red yumurta şansı"] != "%30" || metrics["Yumurtalar|Ghetsis yumurta şansı"] != "%5"
+            || metrics["Boss ve Raid|Red nakit ödülü"] != "5000–12000")
+            throw new InvalidOperationException("Aynı oyun değerinin farklı sayı biçimi değişiklik olarak göründü.");
     }
 
     private static void TestReleaseDocument()

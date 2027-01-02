@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -245,6 +246,7 @@ internal static class Audit
         if (Regex.IsMatch(path, @"(?:shiny|abilit)")) return "Shiny ve Yetenek";
         if (Regex.IsMatch(path, @"(?:_tm|/tms|tutor|move)")) return "TM ve Hareket";
         if (Regex.IsMatch(path, @"(?:eggs?|hatch)")) return "Yumurtalar";
+        if (Regex.IsMatch(path, @"(?:event_dungeon|dungeon_maker|dungeon_schedule|dungeon_window)")) return "Boss ve Raid";
         if (Regex.IsMatch(path, @"(?:gts|dojo|frontier|battle_tower|money|daily_rebattles|pwt|subway)")) return "Para ve BP";
         if (Regex.IsMatch(path, @"(?:boss|raid|guild|game_tuning|dark_lord)")) return "Boss ve Raid";
         if (Regex.IsMatch(path, @"(?:item|charm|shop|loot)")) return "Eşya ve Konum";
@@ -406,6 +408,9 @@ internal static class MetricReader
         if (chance != "0") output[$"Yumurtalar|{name} yumurta şansı"] = "%" + chance;
     }
 
-    private static string Number(JsonElement entry, string key) =>
-        entry.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.Number ? value.GetRawText() : "0";
+    private static string Number(JsonElement entry, string key)
+    {
+        if (!entry.TryGetProperty(key, out var value) || value.ValueKind != JsonValueKind.Number) return "0";
+        return value.TryGetDecimal(out var number) ? number.ToString("G29", CultureInfo.InvariantCulture) : value.GetRawText();
+    }
 }

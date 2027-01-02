@@ -3,7 +3,7 @@
     "id": "story-kanto-0",
     "title": "Kanto 01 · Pallet ve Viridian başlangıcı",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pallet Town Reds House 1F · 7 adım",
     "details": [
       "1. Kanto · Pallet Town Reds House 1F. Pallet’te evin alt katında annenle konuş.",
@@ -23,7 +23,7 @@
     "id": "story-kanto-1",
     "title": "Kanto 02 · Pewter, Mt. Moon ve Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter Gym · 9 adım",
     "details": [
       "1. Kanto · Pewter Gym. Viridian Forest üzerinden Pewter’a gidip Brock’u yen.",
@@ -45,7 +45,7 @@
     "id": "story-kanto-2",
     "title": "Kanto 03 · Vermilion ve S.S. Anne",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Ss Aqua Vermilion Port Exterior · 3 adım",
     "details": [
       "1. Kanto · Ss Aqua Vermilion Port Exterior. S.S. Ticket ile gemiye giriş sürecini tamamla ve kaptanı bul.",
@@ -61,7 +61,7 @@
     "id": "story-kanto-3",
     "title": "Kanto 04 · Celadon ve Rocket Hideout",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Celadon Gym · 5 adım",
     "details": [
       "1. Kanto · Celadon Gym. Cerulean’dan Route 9 ve Rock Tunnel üzerinden Celadon’a ulaş. Erika’yı yen.",
@@ -79,7 +79,7 @@
     "id": "story-kanto-4",
     "title": "Kanto 05 · Lavender ve Pokémon Tower",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pokémon Tower 7F · 2 adım",
     "details": [
       "1. Kanto · Pokémon Tower 7F. Silph Scope’la kuleye girip en üst katta Fuji’yi kurtar.",
@@ -94,7 +94,7 @@
     "id": "story-kanto-5",
     "title": "Kanto 06 · Saffron ve Silph Co.",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Celadon Condominiums 1F · 6 adım",
     "details": [
       "1. Kanto · Celadon Condominiums 1F. Celadon Condominiums giriş katındaki kadından Tea al.",
@@ -113,7 +113,7 @@
     "id": "story-kanto-6",
     "title": "Kanto 07 · Fuchsia ve Safari Zone",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Fuchsia Gym · 4 adım",
     "details": [
       "1. Kanto · Fuchsia Gym. Fuchsia Gym’de hikâye hattında görünen lideri yen.",
@@ -130,7 +130,7 @@
     "id": "story-kanto-7",
     "title": "Kanto 08 · Cinnabar ve son rozetler",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pokémon Mansion B1F · 3 adım",
     "details": [
       "1. Kanto · Pokémon Mansion B1F. Cinnabar Pokémon Mansion B1F’de Secret Key’i bul.",
@@ -146,7 +146,7 @@
     "id": "story-kanto-8",
     "title": "Kanto 09 · Indigo Plateau ve Hall of Fame",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 22 Pokemon League Reception Gate · 11 adım",
     "details": [
       "1. Kanto · Route 22 Pokemon League Reception Gate. Route 22’den Pokémon League Reception Gate’e geç.",
@@ -170,7 +170,7 @@
     "id": "story-johto-0",
     "title": "Johto 01 · New Bark, Cherrygrove ve Mystery Egg",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · New Bark Player House 1F · 12 adım",
     "details": [
       "1. Johto · New Bark Player House 1F. New Bark’ta evin alt katında annenle konuş.",
@@ -195,7 +195,7 @@
     "id": "story-johto-1",
     "title": "Johto 02 · Violet ve Azalea",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Sprout Tower 3F · 8 adım",
     "details": [
       "1. Johto · Sprout Tower 3F. Violet’te Sprout Tower’ı çıkıp Elder Li’yi yen.",
@@ -216,7 +216,7 @@
     "id": "story-johto-2",
     "title": "Johto 03 · Ilex Forest ve Goldenrod",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ilex Forest · 8 adım",
     "details": [
       "1. Johto · Ilex Forest. Ilex Forest’ta kayıp iki Farfetch’d’i ustalarına döndür.",
@@ -237,7 +237,7 @@
     "id": "story-johto-3",
     "title": "Johto 04 · Ecruteak, Olivine ve Cianwood",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Burned Tower 1F · 11 adım",
     "details": [
       "1. Johto · Burned Tower 1F. Route 37 üzerinden Ecruteak’e gidip Burned Tower’da rakibini yen.",
@@ -261,7 +261,7 @@
     "id": "story-johto-4",
     "title": "Johto 05 · Mahogany ve Rocket Hideout",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Lake Of Rage · 12 adım",
     "details": [
       "1. Johto · Lake Of Rage. Lake of Rage’de kırmızı Gyarados karşılaşmasını tamamla.",
@@ -286,7 +286,7 @@
     "id": "story-johto-5",
     "title": "Johto 06 · Goldenrod Radio Tower kurtarma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Goldenrod Radio Tower 5F · 9 adım",
     "details": [
       "1. Johto · Goldenrod Radio Tower 5F. Radio Tower’daki Rocket olayı için Goldenrod’a dön.",
@@ -308,7 +308,7 @@
     "id": "story-johto-6",
     "title": "Johto 07 · Ice Path, Blackthorn ve Dragon’s Den",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ice Path 1F · 7 adım",
     "details": [
       "1. Johto · Ice Path 1F. Mahogany’den doğuya Route 44 yönüne çık.",
@@ -328,7 +328,7 @@
     "id": "story-johto-7",
     "title": "Johto 08 · Lugia ve Johto Ligi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ecruteak Dance Theater · 8 adım",
     "details": [
       "1. Johto · Ecruteak Dance Theater. Ecruteak Dance Theater’da beş Kimono Girl savaşını bitir.",
@@ -349,7 +349,7 @@
     "id": "story-johto-8",
     "title": "Johto 09 · Rainbow Guardian ve diğer bölgelere geçiş",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · New Bark Elms Lab 1F · 13 adım",
     "details": [
       "1. Johto · New Bark Elms Lab 1F. Elm’in Pokégear haberinden sonra onunla görüş.",
@@ -375,8 +375,8 @@
     "id": "story-sinnoh-0",
     "title": "Sinnoh 01 · Twinleaf, Lake Verity ve Sandgem",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Twinleaf Town · 7 adım",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Twinleaf Town · 8 adım",
     "details": [
       "1. Sinnoh · Twinleaf Town. Twinleaf’te evin alt katında annenle konuş.",
       "2. Sinnoh · Route 201. Route 201’de Barry ve başlangıç Pokémon’u aşamasını tamamla.",
@@ -384,7 +384,8 @@
       "4. Sinnoh · Lake Verity. Route 201’in batısından Lake Verity sahnesini aç.",
       "5. Sinnoh · Sandgem Town. Sandgem’de Rowan’ın laboratuvarından Pokédex al.",
       "6. Sinnoh · Twinleaf Town. Twinleaf’te annenle yeniden görüş.",
-      "7. Sinnoh · Oreburgh City. Oreburgh Mine’da Roark’ı bulup Gym’e dön ve Coal Badge’i al."
+      "7. Sinnoh · Oreburgh City. Oreburgh Mine’da Roark’ı bulup Gym’e dön ve Coal Badge’i al.",
+      "8. Sinnoh · Oreburgh City. Gym galibiyetinden sonra Dawn’dan 1 Rare Candy al."
     ],
     "source": "Game/story_targets.gdc · Game/sinnoh_story.gdc · world.ready",
     "terms": "Sinnoh Ana Hikâye  quest görev",
@@ -395,7 +396,7 @@
     "id": "story-sinnoh-1",
     "title": "Sinnoh 02 · Floaroma ve Eterna",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Floaroma Meadow · 4 adım",
     "details": [
       "1. Sinnoh · Floaroma Meadow. Floaroma Meadow’daki Team Galactic görevlisini yenerek Works Key’i al.",
@@ -412,7 +413,7 @@
     "id": "story-sinnoh-2",
     "title": "Sinnoh 03 · Hearthome, Veilstone ve Pastoria",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Hearthome City · 4 adım",
     "details": [
       "1. Sinnoh · Hearthome City. Hearthome Gym’de Fantina’dan Relic Badge’i al.",
@@ -429,7 +430,7 @@
     "id": "story-sinnoh-3",
     "title": "Sinnoh 04 · Canalave ve göl olayları",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Canalave City · 6 adım",
     "details": [
       "1. Sinnoh · Canalave City. Canalave Gym’de Byron’ı yen.",
@@ -448,15 +449,16 @@
     "id": "story-sinnoh-4",
     "title": "Sinnoh 05 · Galactic HQ, Spear Pillar ve Distortion World",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Veilstone City · 6 adım",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Veilstone City · 7 adım",
     "details": [
       "1. Sinnoh · Veilstone City. Veilstone deposu üzerinden Galactic HQ’ya gir.",
       "2. Sinnoh · Galactic HQ. Galactic HQ’da Cyrus’ı yen.",
       "3. Sinnoh · Galactic HQ. Warp paneli arkasında Saturn’ü yenip göl Pokémon’larını serbest bırak.",
-      "4. Sinnoh · Spear Pillar. Mt. Coronet’ten Spear Pillar’a çıkıp Mars ve Jupiter’i yen.",
-      "5. Sinnoh · Distortion World. Cynthia’yı Distortion World’e kadar izle ve Cyrus’ı yen.",
-      "6. Sinnoh · Distortion World. Distortion World’de Giratina ile karşılaşmayı tamamla."
+      "4. Sinnoh · Veilstone City. Saturn’den sonra Veilstone City’de Cynthia (54, 27) ile Spear Pillar’a geçebilir veya Mt. Coronet’ten çıkabilirsin.",
+      "5. Sinnoh · Spear Pillar. Spear Pillar’da Mars ve Jupiter’i yen. Veilstone’a dönerken Hiker Alban (31, 51) ile konuş.",
+      "6. Sinnoh · Distortion World. Cynthia’yı Distortion World’e kadar izle ve Cyrus’ı yen.",
+      "7. Sinnoh · Distortion World. Distortion World’de Giratina ile karşılaşmayı tamamla."
     ],
     "source": "Game/story_targets.gdc · Game/sinnoh_story.gdc · world.ready",
     "terms": "Sinnoh Ana Hikâye  quest görev",
@@ -467,7 +469,7 @@
     "id": "story-sinnoh-5",
     "title": "Sinnoh 06 · Sunyshore, Victory Road ve Sinnoh Ligi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Sunyshore City · 7 adım",
     "details": [
       "1. Sinnoh · Sunyshore City. Sunyshore Gym’de Volkner’ı yen.",
@@ -487,7 +489,7 @@
     "id": "story-unova1-0",
     "title": "Unova Black 1 01 · Nuvema ve Accumula",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Nuvema Town · 5 adım",
     "details": [
       "1. Unova (Black 1) · Nuvema Town. Odandaki kutudan başlangıç Pokémon’unu seç ve Bianca ile Cheren savaşlarını bitir.",
@@ -505,7 +507,7 @@
     "id": "story-unova1-1",
     "title": "Unova Black 1 02 · Striaton, Dreamyard ve Wellspring Cave",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Striaton City · 6 adım",
     "details": [
       "1. Unova (Black 1) · Striaton City. Route 2’yi geç. Dreamyard’dan tipini tamamlayan maymunu al ve Striaton Gym’i bitir.",
@@ -524,7 +526,7 @@
     "id": "story-unova1-2",
     "title": "Unova Black 1 03 · Nacrene ve Pinwheel Forest",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Nacrene City · 4 adım",
     "details": [
       "1. Unova (Black 1) · Nacrene City. Müzeyi ziyaret et, kütüphane düzenini çöz ve Lenora’dan Basic Badge’i al.",
@@ -541,7 +543,7 @@
     "id": "story-unova1-3",
     "title": "Unova Black 1 04 · Castelia ve Nimbasa",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Castelia City · 6 adım",
     "details": [
       "1. Unova (Black 1) · Castelia City. Skyarrow Bridge’den Castelia’ya gel ve Gym’e uğra.",
@@ -560,7 +562,7 @@
     "id": "story-unova1-4",
     "title": "Unova Black 1 05 · Driftveil, Cold Storage ve Chargestone Cave",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Driftveil City · 5 adım",
     "details": [
       "1. Unova (Black 1) · Driftveil City. Route 5’in sonunda Elesa ve Cheren ile görüş, açılan köprüden geç.",
@@ -578,7 +580,7 @@
     "id": "story-unova1-5",
     "title": "Unova Black 1 06 · Mistralton, Celestial Tower ve Icirrus",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Mistralton City · 4 adım",
     "details": [
       "1. Unova (Black 1) · Mistralton City. Skyla’yı Route 7’deki Celestial Tower’ın tepesinde bul.",
@@ -595,7 +597,7 @@
     "id": "story-unova1-6",
     "title": "Unova Black 1 07 · Dragonspiral, Relic Castle ve Opelucid",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Icirrus City · 6 adım",
     "details": [
       "1. Unova (Black 1) · Dragonspiral Tower. Icirrus’taki Plasma olayını izleyip kuzeydeki Dragonspiral Tower’a çık. Tepede N ile karşılaş.",
@@ -614,7 +616,7 @@
     "id": "story-unova1-7",
     "title": "Unova Black 1 08 · Black 1 Ligi ve N’s Castle",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · Route 10 · 5 adım",
     "details": [
       "1. Unova (Black 1) · Route 10. Route 10 sonunda rozet muhafızlarını geçip Victory Road’a tırman.",
@@ -632,7 +634,7 @@
     "id": "story-unova2-home",
     "title": "Unova Black 2 01 · Aspertia City · Ev ve başlangıç",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Aspertia City · 2 hedef",
     "details": [
       "1. Aspertia’daki eve dön.",
@@ -647,7 +649,7 @@
     "id": "story-unova2-aspertia",
     "title": "Unova Black 2 02 · Aspertia City · Bianca ve Hugh",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Aspertia City · 6 hedef",
     "details": [
       "1. Hugh’yu evinin yakınında bul.",
@@ -666,7 +668,7 @@
     "id": "story-unova2-route19",
     "title": "Unova Black 2 03 · Route 19",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 19 · 2 hedef",
     "details": [
       "1. Bianca’nın Route 19 yakalama eğitimini bitir.",
@@ -681,7 +683,7 @@
     "id": "story-unova2-floccesy",
     "title": "Unova Black 2 04 · Floccesy Town",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Floccesy Town · 1 hedef",
     "details": [
       "1. Floccesy kasabasında Alder ile buluş."
@@ -695,7 +697,7 @@
     "id": "story-unova2-alder_house",
     "title": "Unova Black 2 05 · Floccesy Town · Alder’in evi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Floccesy Town · 1 hedef",
     "details": [
       "1. Alder’in evindeki eğitim adımını tamamla."
@@ -709,7 +711,7 @@
     "id": "story-unova2-aspertia_gym",
     "title": "Unova Black 2 06 · Aspertia City · Cheren’in Gym’i",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Aspertia City · 2 hedef",
     "details": [
       "1. Gym’den çıkınca Bianca ile görüş.",
@@ -724,7 +726,7 @@
     "id": "story-unova2-ranch",
     "title": "Unova Black 2 07 · Floccesy Ranch",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Floccesy Ranch · 2 hedef",
     "details": [
       "1. Çiftlikte kayıp Herdier’i Hugh ile arayıp Team Plasma olayını çöz.",
@@ -739,7 +741,7 @@
     "id": "story-unova2-route20",
     "title": "Unova Black 2 08 · Route 20",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 20 · 2 hedef",
     "details": [
       "1. Route 20’de Team Plasma’yı Hugh ile ara.",
@@ -754,7 +756,7 @@
     "id": "story-unova2-virbank",
     "title": "Unova Black 2 09 · Virbank City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Virbank City · 6 hedef",
     "details": [
       "1. Virbank Gym’de Roxie’yi yen.",
@@ -773,7 +775,7 @@
     "id": "story-unova2-virbank_gym",
     "title": "Unova Black 2 10 · Virbank City · Roxie’nin Gym’i",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Virbank City · 1 hedef",
     "details": [
       "1. Virbank Gym sahnesinin yanında Roxie ile görüş."
@@ -787,7 +789,7 @@
     "id": "story-unova2-pokestar",
     "title": "Unova Black 2 11 · Pokéstar Studios · İlk film",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Pokéstar Studios · 2 hedef",
     "details": [
       "1. Virbank’ın kuzeyindeki Pokéstar Studios’a gir.",
@@ -802,7 +804,7 @@
     "id": "story-unova2-castelia",
     "title": "Unova Black 2 12 · Castelia City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Castelia City · 5 hedef",
     "details": [
       "1. Virbank gemisiyle Castelia’ya geç.",
@@ -820,7 +822,7 @@
     "id": "story-unova2-sewers",
     "title": "Unova Black 2 13 · Castelia Sewers",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Castelia Sewers · 1 hedef",
     "details": [
       "1. Kanalizasyonda Hugh ile Team Plasma savaşını tamamla."
@@ -834,7 +836,7 @@
     "id": "story-unova2-castelia_gym",
     "title": "Unova Black 2 14 · Castelia City · Burgh’un Gym’i",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Castelia City · 1 hedef",
     "details": [
       "1. Castelia Gym’de Burgh’a meydan oku."
@@ -848,7 +850,7 @@
     "id": "story-unova2-castelia_streets",
     "title": "Unova Black 2 15 · Castelia City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Castelia City · 2 hedef",
     "details": [
       "1. Merkez meydan üzerinden Route 4 çıkışına ilerle.",
@@ -863,7 +865,7 @@
     "id": "story-unova2-medal_office",
     "title": "Unova Black 2 16 · Castelia City · Ödül töreni",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Castelia City · 1 hedef",
     "details": [
       "1. Ödül töreni için Castelia Medal Office’e git."
@@ -877,7 +879,7 @@
     "id": "story-unova2-route4",
     "title": "Unova Black 2 17 · Route 4",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 4 · 1 hedef",
     "details": [
       "1. Route 4 üzerinden Nimbasa’ya ilerle."
@@ -891,7 +893,7 @@
     "id": "story-unova2-nimbasa",
     "title": "Unova Black 2 18 · Nimbasa City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Nimbasa City · 1 hedef",
     "details": [
       "1. Nimbasa’da Hugh’nun Team Plasma olayına katıl."
@@ -905,7 +907,7 @@
     "id": "story-unova2-nimbasa_gym",
     "title": "Unova Black 2 19 · Nimbasa City · Elesa’nın Gym’i",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Nimbasa City · 2 hedef",
     "details": [
       "1. Nimbasa Gym’de Elesa’yı yen.",
@@ -920,7 +922,7 @@
     "id": "story-unova2-route5",
     "title": "Unova Black 2 20 · Route 5",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 5 · 2 hedef",
     "details": [
       "1. Route 5’te Charles’ın savaşını tamamlayarak geçişi aç.",
@@ -935,7 +937,7 @@
     "id": "story-unova2-driftveil",
     "title": "Unova Black 2 21 · Driftveil City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Driftveil City · 3 hedef",
     "details": [
       "1. Eski Plasma üyesini evine kadar izle.",
@@ -951,7 +953,7 @@
     "id": "story-unova2-driftveil_gym",
     "title": "Unova Black 2 22 · Driftveil City · Clay’in Gym’i",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Driftveil City · 1 hedef",
     "details": [
       "1. Driftveil Gym’de Clay’den Quake Badge al."
@@ -965,7 +967,7 @@
     "id": "story-unova2-pwt",
     "title": "Unova Black 2 23 · PWT · Driftveil Tournament",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · PWT · 3 hedef",
     "details": [
       "1. Hikâye Driftveil turnuvasını kazan.",
@@ -981,7 +983,7 @@
     "id": "story-unova2-frigate",
     "title": "Unova Black 2 24 · Plasma Frigate · İlk baskın",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Plasma Frigate · 2 hedef",
     "details": [
       "1. Hugh ile ilk gemi girişini bul.",
@@ -996,7 +998,7 @@
     "id": "story-unova2-route6",
     "title": "Unova Black 2 25 · Route 6",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 6 · 1 hedef",
     "details": [
       "1. Route 6 ve Chargestone Cave’i kullanarak Mistralton’a ulaş."
@@ -1010,7 +1012,7 @@
     "id": "story-unova2-mistralton",
     "title": "Unova Black 2 26 · Mistralton City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Mistralton City · 2 hedef",
     "details": [
       "1. Gym sonrasında dışarıda Skyla’yla buluş.",
@@ -1025,7 +1027,7 @@
     "id": "story-unova2-route7",
     "title": "Unova Black 2 27 · Route 7",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 7 · 2 hedef",
     "details": [
       "1. Celestial Tower’da Juniper ile görüş.",
@@ -1040,7 +1042,7 @@
     "id": "story-unova2-lentimas",
     "title": "Unova Black 2 28 · Lentimas Town",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Lentimas Town · 2 hedef",
     "details": [
       "1. Lentimas’ta Juniper’ın konuşmasını tamamla.",
@@ -1055,7 +1057,7 @@
     "id": "story-unova2-reversal",
     "title": "Unova Black 2 29 · Reversal Mountain",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Reversal Mountain · 1 hedef",
     "details": [
       "1. Bianca ile Reversal Mountain geçişini tamamla."
@@ -1069,7 +1071,7 @@
     "id": "story-unova2-undella",
     "title": "Unova Black 2 30 · Undella Town",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Undella Town · 2 hedef",
     "details": [
       "1. Undella’nın kuzeyine ilerle.",
@@ -1084,7 +1086,7 @@
     "id": "story-unova2-lacunosa",
     "title": "Unova Black 2 31 · Lacunosa Town",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Lacunosa Town · 4 hedef",
     "details": [
       "1. Juniper ve Bianca ile kasabadaki sahneyi tamamla.",
@@ -1101,7 +1103,7 @@
     "id": "story-unova2-opelucid",
     "title": "Unova Black 2 32 · Opelucid City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Opelucid City · 5 hedef",
     "details": [
       "1. Opelucid Gym’de Drayden’ı yen.",
@@ -1119,7 +1121,7 @@
     "id": "story-unova2-opelucid_gym",
     "title": "Unova Black 2 33 · Opelucid City",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Opelucid City · 1 hedef",
     "details": [
       "1. Gym’de ejderha başının yanındaki ışıklı düğmeye bas."
@@ -1133,7 +1135,7 @@
     "id": "story-unova2-humilau",
     "title": "Unova Black 2 34 · Marine Tube",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Marine Tube · 3 hedef",
     "details": [
       "1. Undella’daki Marine Tube’dan Humilau’ya geç.",
@@ -1149,7 +1151,7 @@
     "id": "story-unova2-route22",
     "title": "Unova Black 2 35 · Route 22",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 22 · 1 hedef",
     "details": [
       "1. Humilau’nun batısından Route 22’ye geç."
@@ -1163,7 +1165,7 @@
     "id": "story-unova2-route21",
     "title": "Unova Black 2 36 · Route 21",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 21 · 3 hedef",
     "details": [
       "1. Seaside Cave üzerinden Route 21’deki Plasma Frigate’e ulaş.",
@@ -1179,7 +1181,7 @@
     "id": "story-unova2-frigate_ship",
     "title": "Unova Black 2 37 · Plasma Frigate · Bariyerler, Shadow Triad ve Colress",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Plasma Frigate · 7 hedef",
     "details": [
       "1. Geminin alt bölümüne Hugh ile in.",
@@ -1199,7 +1201,7 @@
     "id": "story-unova2-frigate_pipes",
     "title": "Unova Black 2 38 · Plasma Frigate · Boru ve şifre yolu",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Plasma Frigate · 2 hedef",
     "details": [
       "1. Bariyerler geçilince Kyurem yönünde ilerle.",
@@ -1214,7 +1216,7 @@
     "id": "story-unova2-giant_chasm",
     "title": "Unova Black 2 39 · Giant Chasm",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Giant Chasm · 3 hedef",
     "details": [
       "1. Hugh ile Giant Chasm’a gir.",
@@ -1230,7 +1232,7 @@
     "id": "story-unova2-chasm_cave",
     "title": "Unova Black 2 40 · Giant Chasm · Black Kyurem ve Ghetsis",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Giant Chasm · 3 hedef",
     "details": [
       "1. Son mağaranın derinliğine gir.",
@@ -1246,7 +1248,7 @@
     "id": "story-unova2-route23",
     "title": "Unova Black 2 41 · Route 23",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Route 23 · 1 hedef",
     "details": [
       "1. Route 23 üzerinden Victory Road’a çık."
@@ -1260,7 +1262,7 @@
     "id": "story-unova2-victory_road",
     "title": "Unova Black 2 42 · Victory Road",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Victory Road · 2 hedef",
     "details": [
       "1. Rozet kontrolünden geç.",
@@ -1275,7 +1277,7 @@
     "id": "story-unova2-league",
     "title": "Unova Black 2 43 · Pokémon League · Elite Four ve Iris",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Pokémon League · 4 hedef",
     "details": [
       "1. Lig merkezindeki heykeli kullan.",
@@ -1292,7 +1294,7 @@
     "id": "story-unova2-ns_castle",
     "title": "Unova Black 2 44 · N's Castle · N ve Dark Stone",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · N's Castle · 6 hedef",
     "details": [
       "1. Dark Stone’u Dragonspiral Tower’a taşı.",
@@ -1311,7 +1313,7 @@
     "id": "story-unova2-dragonspiral",
     "title": "Unova Black 2 45 · Dragonspiral Tower",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Dragonspiral Tower · 2 hedef",
     "details": [
       "1. Icirrus’un kuzeyindeki Dragonspiral Tower tepesine Dark Stone ile çık.",
@@ -1326,7 +1328,7 @@
     "id": "story-unova2-join_avenue",
     "title": "Unova Black 2 46 · Join Avenue",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 2) · Join Avenue · 3 hedef",
     "details": [
       "1. Join Avenue asistanlarıyla tanış.",
@@ -1342,7 +1344,7 @@
     "id": "side-explorer-kit",
     "title": "Explorer Kit ve Sinnoh Underground",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Eterna City · Underground Man (6, 5)",
     "details": [
       "1. Eterna City’de Underground Man’in evine gir ve Explorer Kit’i al.",
@@ -1359,7 +1361,7 @@
     "id": "side-red-scale",
     "title": "The Red Scale",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Route 30 Mr Pokemon House · Mr. Pokémon",
     "details": [
       "Lake of Rage’deki Red Gyarados karşılaşmasından Red Scale’i al.",
@@ -1374,7 +1376,7 @@
     "id": "side-moomoo-heal",
     "title": "Moomoo Farm · Moomoo’yu iyileştir",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Route 39 Moomoo Farm Stable · Moomoo ve çiftlik sahibi",
     "details": [
       "Route 39’daki Moomoo’ya toplam 7 Oran Berry ver.",
@@ -1390,7 +1392,7 @@
     "id": "side-kurt",
     "title": "Kurt’un Apricorn siparişi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Azalea Kurt House · Kurt",
     "details": [
       "Slowpoke Well olayından sonra Kurt’a Apricorn götür.",
@@ -1406,7 +1408,7 @@
     "id": "side-power-plant",
     "title": "Power Plant · Machine Part",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 10 Power Plant Repaired · Power Plant Manager",
     "details": [
       "1. Route 10 Power Plant’te yöneticiyle konuşup santral görevini aç.",
@@ -1423,7 +1425,7 @@
     "id": "side-expn",
     "title": "Radio Expansion Card ve Snorlax",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender · Radio Tower ve Snorlax",
     "details": [
       "Power Plant çalışınca Lavender Radio Tower’dan Pokégear radyo genişletmesini al.",
@@ -1439,7 +1441,7 @@
     "id": "side-copycat",
     "title": "Copycat · Magnet Train Pass",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Saffron · Copycat",
     "details": [
       "Saffron’da Copycat’in kayıp bebeğiyle ilgili konuş.",
@@ -1455,7 +1457,7 @@
     "id": "side-silver-training",
     "title": "Silver · Mt. Moon ve Dragon’s Den",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter · Silver",
     "details": [
       "Johto hikâyesinin ardından Kanto’da Mt. Moon’un Route 3 ve Route 4 bağlantısında Silver ile savaş.",
@@ -1470,7 +1472,7 @@
     "id": "side-bring-giovanni",
     "title": "Bring in Giovanni · Officer Jenny",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pokemon League Entrance · Officer Jenny",
     "details": [
       "Indigo Plateau’daki Officer Jenny ile konuş.",
@@ -1486,7 +1488,7 @@
     "id": "side-silver-challenge",
     "title": "Silver’s Challenge · Cherrygrove",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Cherrygrove · Silver",
     "details": [
       "Indigo Plateau’daki konuşmadan sonra Cherrygrove City’de Silver’ı yen.",
@@ -1501,7 +1503,7 @@
     "id": "side-willow",
     "title": "The Liquid Metal Pokémon · Willow",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pallet Town Oaks Lab · Professor Willow",
     "details": [
       "Kanto şampiyonluğundan sonra Pallet’te Oak’ın laboratuvarına git.",
@@ -1516,7 +1518,7 @@
     "id": "side-ring",
     "title": "The Ring-bearer",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pallet · Grey Wizard",
     "details": [
       "1. Pallet’te Oak’ın laboratuvarının batısında Grey Wizard’la konuş.",
@@ -1533,7 +1535,7 @@
     "id": "side-sevii-start",
     "title": "Sevii Adaları · Meteorite ve Lostelle",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cinnabar Island · Bill ve Celio",
     "details": [
       "1. Kanto · Cinnabar’da Blaine’den sonra Bill ile görüş. One Island’daki Pokémon Center’da Celio’yu bul.",
@@ -1551,7 +1553,7 @@
     "id": "side-sevii-ruby",
     "title": "Sevii Adaları · Ruby ve Icefall Cave",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sevii Adaları · Pokémon Net Center · Celio ve Lorelei",
     "details": [
       "1. Kanto şampiyonluğu ve Lostelle görevinden sonra Celio’ya konuş.",
@@ -1568,7 +1570,7 @@
     "id": "side-sevii-sapphire",
     "title": "Sevii Adaları · Sapphire ve Rocket Warehouse",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sevii Adaları · Pokémon Net Center · Celio ve Gideon",
     "details": [
       "1. Icefall Cave aşaması bitince Six Island · Ruin Valley · Dotted Hole kapısını Cut ile aç.",
@@ -1585,7 +1587,7 @@
     "id": "side-sinnoh-stark",
     "title": "Stark Mountain · Charon ve Heatran",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Stark Mountain · Buck, Mars, Jupiter, Charon",
     "details": [
       "Sinnoh şampiyonluğundan sonra Battle Zone üzerinden Stark Mountain’a git.",
@@ -1601,7 +1603,7 @@
     "id": "side-sinnoh-lunar",
     "title": "Lunar Wing · Canalave çocuğu",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Canalave City · Sailor Eldritch ve ailesi",
     "details": [
       "Sinnoh şampiyonluğundan sonra Canalave’de uyuyamayan çocukla ilgili olayı aç.",
@@ -1618,7 +1620,7 @@
     "id": "side-sinnoh-orbs",
     "title": "Adamant Orb ve Lustrous Orb",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Celestic Town · Celestic Town Elder",
     "details": [
       "Celestic Town’daki Elder’la konuşup efsanevi küreler hakkındaki olayı aç.",
@@ -1634,7 +1636,7 @@
     "id": "side-unova-bridge-girl",
     "title": "Marvelous Bridge · Lost Item",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Nimbasa City · Curtis veya Yancy",
     "details": [
       "Nimbasa eğlence parkı tarafında yerdeki Lost Item’i bul.",
@@ -1650,7 +1652,7 @@
     "id": "side-unova-liberty",
     "title": "Liberty Garden · Victini ziyareti",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Castelia City · Castelia Liberty Pier",
     "details": [
       "Castelia Liberty Pier’den Liberty Garden’a git.",
@@ -1666,7 +1668,7 @@
     "id": "side-unova-dream",
     "title": "Strange House · Lunar Wing",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Strange House · Strange House",
     "details": [
       "Lentimas → Reversal Mountain dış haritasından Strange House’a gir.",
@@ -1682,7 +1684,7 @@
     "id": "side-unova-regi",
     "title": "Underground Ruins · Regi zinciri",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Rock Peak Chamber · Underground Ruins",
     "details": [
       "1. Clay Tunnel’dan Underground Ruins’e geç. Ana salondaki ipuçlarını çöz ve yerdeki gizli geçiş düğmesini etkinleştir.",
@@ -1699,7 +1701,7 @@
     "id": "side-unova-heatran",
     "title": "Magma Stone · Heatran",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Reversal Mountain · Reversal Mountain Heatran odası",
     "details": [
       "Magma Stone’u aldıktan sonra Reversal Mountain’daki Heatran odasına git.",
@@ -1714,7 +1716,7 @@
     "id": "side-unova-haxorus",
     "title": "Nature Preserve · Shiny Haxorus",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Nature Preserve · Mistralton Cargo Service",
     "details": [
       "Unova Pokédex görülme koşulunu tamamlayıp Nature Preserve uçuş iznini aç.",
@@ -1730,7 +1732,7 @@
     "id": "side-unova-kyurem",
     "title": "Giant Chasm · Kyurem yakalama",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Giant Chasm · Giant Chasm son mağarası",
     "details": [
       "Hikâyedeki Black Kyurem ve Ghetsis savaşlarını bitir.",
@@ -1746,7 +1748,7 @@
     "id": "side-unova-latios",
     "title": "Dreamyard · Latios takibi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Dreamyard · Latios",
     "details": [
       "Ana hikâye bitince Dreamyard’a git ve hareket eden Latios’u alandaki geçişlerden takip et.",
@@ -1761,7 +1763,7 @@
     "id": "side-deoxys-birth",
     "title": "Birth Island · Deoxys yakalama",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sevii Adaları · Birth Island · Deoxys",
     "details": [
       "Kanto şampiyonluğu ve Sevii erişiminden sonra Vermilion limanındaki Sailor ile Birth Island’a git.",
@@ -1777,7 +1779,7 @@
     "id": "side-unova-pokestar",
     "title": "Pokéstar Studios · çekimler",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Pokéstar Studios · Stu Deeoh ve stüdyo görevlileri",
     "details": [
       "Virbank’ın kuzeyine git. Önce hikâyedeki ilk filmi çekip gösterime al.",
@@ -1792,7 +1794,7 @@
     "id": "side-unova-medals",
     "title": "Medal Rally · Medal Office",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Castelia City · Mr. Medal",
     "details": [
       "Medal Rally başlatıldıktan sonra kazandığın madalyaları Mr. Medal’dan al.",
@@ -1807,7 +1809,7 @@
     "id": "side-unova-join",
     "title": "Join Avenue · ilk dükkân",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Join Avenue · Join Avenue asistanları",
     "details": [
       "Nimbasa yakınındaki Join Avenue’de asistanlarla tanış.",
@@ -1822,7 +1824,7 @@
     "id": "side-egg-gifts",
     "title": "Hikâyedeki NPC yumurta hediyeleri",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Violet Pokemart · Elm’in asistanı ve diğer hediye NPC’leri",
     "details": [
       "Johto · Violet Poké Mart (6, 8). Falkner’dan sonra Elm’in asistanından Togepi.",
@@ -1839,7 +1841,7 @@
     "id": "trial-guardian_mew",
     "title": "The Knockout Artist · Mew",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 25 Sea Cottage (11, 8) · Photo Aide Vivi",
     "details": [
       "Açılış koşulu · Kanto şampiyonluğu.",
@@ -1857,7 +1859,7 @@
     "id": "trial-guardian_entei",
     "title": "The Bell Under the Floor · Entei",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Burned Tower 1F (24, 18) · Rin the Bellmaker",
     "details": [
       "Açılış koşulu · Johto şampiyonluğu.",
@@ -1876,7 +1878,7 @@
     "id": "trial-guardian_raikou",
     "title": "The Light That Answered · Raikou",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Olivine Lighthouse Light Room (11, 14) · Keeper Fen",
     "details": [
       "Açılış koşulu · Johto şampiyonluğu.",
@@ -1895,7 +1897,7 @@
     "id": "trial-guardian_lugia",
     "title": "The Silent Measure · Lugia",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ecruteak Dance Theater (9, 13) · Apprentice Mio",
     "details": [
       "Açılış koşulu · Johto şampiyonluğu.",
@@ -1914,13 +1916,13 @@
     "id": "trial-guardian_ho-oh",
     "title": "Five Fans at Sunrise · Ho-Oh",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ecruteak Dance Theater (11, 13) · Theater Drummer",
     "details": [
       "Açılış koşulu · Johto şampiyonluğu + Ho-Oh yakalama kaydı.",
       "1. Johto · Ecruteak Dance Theater (11, 13) adresinde Theater Drummer ile konuşup görevi al.",
       "2. Johto · Bell Tower Roof (17, 16) adresindeki Fan Maker Ume ile görüş ve ipucunu tamamla.",
-      "3. Johto · Bell Tower Roof (13, 13) adresindeki Zuki and the Kimono Girls ile görüş ve Guardian sorularını yanıtla.",
+      "3. Johto · Bell Tower Roof (15, 16) adresindeki Zuki and the Kimono Girls ile görüş ve Guardian sorularını yanıtla.",
       "Bilgi sorularında doğru seçeneğin sırası, görev boyunca · 1. Seçeneklerin ilkini 1 say.",
       "Ödül · Zuki and the Kimono Girls ile günlük rövanş açılır. Her galibiyette %5 Ho-Oh yumurtası."
     ],
@@ -1933,7 +1935,7 @@
     "id": "trial-guardian_celebi",
     "title": "The Tree We Promised · Celebi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Azalea (23, 13) · Kurt",
     "details": [
       "Açılış koşulu · Johto şampiyonluğu.",
@@ -1952,7 +1954,7 @@
     "id": "trial-guardian_dialga",
     "title": "The Missing Minute · Dialga",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Celestic Town (4, 4) · Archivist Nessa",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -1971,7 +1973,7 @@
     "id": "trial-guardian_palkia",
     "title": "A Map Folded Twice · Palkia",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Canalave City (23, 12) · Pilot Orla",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -1990,7 +1992,7 @@
     "id": "trial-guardian_giratina",
     "title": "The Reflection That Stayed · Giratina",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Sendoff Spring (20, 14) · Ranger Toma",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2009,7 +2011,7 @@
     "id": "trial-guardian_azelf",
     "title": "The Last Step · Azelf",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Solaceon Town (28, 20) · Scout Ren",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2028,7 +2030,7 @@
     "id": "trial-guardian_uxie",
     "title": "The Empty Notebook · Uxie",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Snowpoint City (13, 32) · Librarian Edith",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2047,7 +2049,7 @@
     "id": "trial-guardian_mesprit",
     "title": "A Song Without Words · Mesprit",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Twinleaf Town (15, 13) · Cora",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2066,7 +2068,7 @@
     "id": "trial-guardian_cresselia",
     "title": "The Waking Shore · Cresselia",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Canalave City (25, 12) · Mara the Night Nurse",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2085,7 +2087,7 @@
     "id": "trial-guardian_darkrai",
     "title": "The Sleeping Shore · Darkrai",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Fullmoon Island (22, 15) · Night Watch Ivo",
     "details": [
       "Açılış koşulu · Sinnoh şampiyonluğu.",
@@ -2104,7 +2106,7 @@
     "id": "trial-guardian_reshiram",
     "title": "The Kiln That Saved Lentimas · Reshiram",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Lentimas Town (14, 19) · Kiln Worker Paz",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2123,7 +2125,7 @@
     "id": "trial-guardian_zekrom",
     "title": "The Price of a Light · Zekrom",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Virbank City (23, 3) · Nurse Aya",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2142,7 +2144,7 @@
     "id": "trial-guardian_kyurem",
     "title": "A Loaf for Two · Kyurem",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Lacunosa Town (17, 26) · Baker Lio",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2161,7 +2163,7 @@
     "id": "trial-guardian_cobalion",
     "title": "The Line in the Dust · Cobalion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Mistralton Cave (3, 5) · Miner Bram",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2180,7 +2182,7 @@
     "id": "trial-guardian_terrakion",
     "title": "The Mason's Mark · Terrakion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 11 (29, 13) · Mason Cole",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2199,7 +2201,7 @@
     "id": "trial-guardian_virizion",
     "title": "The Gate Left Open · Virizion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Village Bridge (10, 40) · Rancher Ada",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2218,7 +2220,7 @@
     "id": "trial-guardian_keldeo",
     "title": "The Fourth Hoofprint · Keldeo",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Floccesy Town (16, 29) · Stable Hand Pip",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2237,7 +2239,7 @@
     "id": "trial-guardian_tornadus",
     "title": "A Sail for the Way Home · Tornadus",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 13 (33, 14) · Deckhand Cam",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2256,7 +2258,7 @@
     "id": "trial-guardian_thundurus",
     "title": "A Voice on Route 7 · Thundurus",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Mistralton City (29, 45) · Pilot Tess",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2275,7 +2277,7 @@
     "id": "trial-guardian_landorus",
     "title": "A Place at the Table · Landorus",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 12 (29, 13) · Grower Ona",
     "details": [
       "Açılış koşulu · Unova şampiyonluğu.",
@@ -2294,7 +2296,7 @@
     "id": "daily-quest-moomoo",
     "title": "Moomoo's daily care",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Route 39 Moomoo Farm Stable (7, 5) · Moomoo",
     "details": [
       "1. Johto · Route 39 Moomoo Farm Stable (7, 5) adresinde Moomoo ile konuşup görevi kabul et.",
@@ -2312,7 +2314,7 @@
     "id": "daily-quest-kanto_catch_count",
     "title": "Viridian Catch Count",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (37, 40) · Camper Theo",
     "details": [
       "1. Kanto · Viridian (37, 40) adresinde Camper Theo ile konuşup görevi kabul et.",
@@ -2329,7 +2331,7 @@
     "id": "daily-quest-kanto_splash_show",
     "title": "Cerulean Splash Show",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (26, 38) · Swimmer Marina",
     "details": [
       "1. Kanto · Cerulean (26, 38) adresinde Swimmer Marina ile konuşup görevi kabul et.",
@@ -2347,7 +2349,7 @@
     "id": "daily-quest-kanto_fishing_derby",
     "title": "Vermilion Fishing Derby",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (14, 9) · Fisherman Hal",
     "details": [
       "1. Kanto · Vermilion (14, 9) adresinde Fisherman Hal ile konuşup görevi kabul et.",
@@ -2365,7 +2367,7 @@
     "id": "daily-quest-kanto_training_drill",
     "title": "Celadon Training Drill",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Celadon (50, 15) · Coach Rex",
     "details": [
       "1. Kanto · Celadon (50, 15) adresinde Coach Rex ile konuşup görevi kabul et.",
@@ -2383,7 +2385,7 @@
     "id": "daily-quest-kanto_volcano_trial",
     "title": "Cinnabar Volcano Trial",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cinnabar Island (17, 25) · Sage Ignatius",
     "details": [
       "1. Kanto · Cinnabar Island (17, 25) adresinde Sage Ignatius ile konuşup görevi kabul et.",
@@ -2401,7 +2403,7 @@
     "id": "daily-quest-johto_first_aid",
     "title": "Cherrygrove First-Aid Kit",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Cherrygrove (49, 10) · Nurse Trainee Kay",
     "details": [
       "1. Johto · Cherrygrove (49, 10) adresinde Nurse Trainee Kay ile konuşup görevi kabul et.",
@@ -2418,7 +2420,7 @@
     "id": "daily-quest-johto_mail_run",
     "title": "Violet Mail Run",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Violet (46, 49) · Courier Pip",
     "details": [
       "1. Johto · Violet (46, 49) adresinde Courier Pip ile konuşup görevi kabul et.",
@@ -2435,7 +2437,7 @@
     "id": "daily-quest-johto_show_and_tell",
     "title": "Goldenrod Show-and-Tell",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Goldenrod (68, 45) · Lass Bella",
     "details": [
       "1. Johto · Goldenrod (68, 45) adresinde Lass Bella ile konuşup görevi kabul et.",
@@ -2453,7 +2455,7 @@
     "id": "daily-quest-johto_sea_census",
     "title": "Olivine Sea Census",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Olivine (13, 35) · Sailor Brine",
     "details": [
       "1. Johto · Olivine (13, 35) adresinde Sailor Brine ile konuşup görevi kabul et.",
@@ -2471,7 +2473,7 @@
     "id": "daily-quest-johto_dragon_trial",
     "title": "Blackthorn Dragon Trial",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Blackthorn (31, 50) · Dragon Tamer Vance",
     "details": [
       "1. Johto · Blackthorn (31, 50) adresinde Dragon Tamer Vance ile konuşup görevi kabul et.",
@@ -2489,7 +2491,7 @@
     "id": "journal-boss-red",
     "title": "Red · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Mount Silver Cave Summit (30, 11)",
     "details": [
       "1. Johto · Mount Silver Cave Summit (30, 11) adresindeki Red ile konuş.",
@@ -2507,7 +2509,7 @@
     "id": "journal-boss-mewtwo",
     "title": "Mewtwo · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean Cave B1F (56, 24)",
     "details": [
       "1. Kanto · Cerulean Cave B1F (56, 24) adresindeki Mewtwo ile konuş.",
@@ -2525,7 +2527,7 @@
     "id": "journal-boss-garyoak",
     "title": "Gary Oak · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · New Bark (16, 14)",
     "details": [
       "1. Johto · New Bark (16, 14) adresindeki Gary Oak ile konuş.",
@@ -2541,7 +2543,7 @@
     "id": "journal-boss-raid_gyarados",
     "title": "Raging Gyarados · haftalık lonca raidi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Lake Of Rage (51, 47)",
     "details": [
       "1. Johto · Lake Of Rage (51, 47) adresindeki Raging Gyarados ile konuş.",
@@ -2558,7 +2560,7 @@
     "id": "journal-boss-raid_crystal_onix",
     "title": "Crystal Onix · haftalık lonca raidi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Mt. Moon (37, 10)",
     "details": [
       "1. Kanto · Mt. Moon (37, 10) adresindeki Crystal Onix ile konuş.",
@@ -2576,7 +2578,7 @@
     "id": "journal-boss-raid_meta_groudon",
     "title": "Meta Groudon · haftalık lonca raidi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Route 47 (33, 2)",
     "details": [
       "1. Johto · Route 47 (33, 2) adresindeki Meta Groudon ile konuş.",
@@ -2594,7 +2596,7 @@
     "id": "journal-boss-deoxys",
     "title": "Deoxys · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sevii Adaları · Birth Island (15, 12)",
     "details": [
       "1. Sevii Adaları · Birth Island (15, 12) adresindeki Deoxys ile konuş.",
@@ -2611,7 +2613,7 @@
     "id": "journal-boss-guardian_articuno",
     "title": "Lorelei · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Seafoam Islands B4F (30, 12)",
     "details": [
       "1. Kanto · Seafoam Islands B4F (30, 12) adresindeki Lorelei ile konuş.",
@@ -2629,7 +2631,7 @@
     "id": "journal-boss-guardian_zapdos",
     "title": "Lt. Surge · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 10 Power Plant Repaired (19, 10)",
     "details": [
       "1. Kanto · Route 10 Power Plant Repaired (19, 10) adresindeki Lt. Surge ile konuş.",
@@ -2647,10 +2649,10 @@
     "id": "journal-boss-guardian_moltres",
     "title": "Blaine · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sevii Adaları · Mt. Ember Summit (9, 7)",
+    "version": "0.988.0",
+    "summary": "Sevii Adaları · Mt. Ember Summit (11, 7)",
     "details": [
-      "1. Sevii Adaları · Mt. Ember Summit (9, 7) adresindeki Blaine ile konuş.",
+      "1. Sevii Adaları · Mt. Ember Summit (11, 7) adresindeki Blaine ile konuş.",
       "Açılış koşulu · Kanto şampiyonluğu.",
       "2. Çiftli savaşı kazan. Ödül hakkı günlük resetle yenilenir.",
       "Ödül tablosu · ₽5.000–₽12.000 · 300–500 Trainer EXP · 1 × fire stone (%25) · 1 × Charcoal (%15) · 1 × TM125 (%20) · 1 × mega charizarditey (%5) · TMs · berries · Evolution Items.",
@@ -2665,7 +2667,7 @@
     "id": "journal-boss-guardian_entei",
     "title": "Morty · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Burned Tower B1F (18, 12)",
     "details": [
       "1. Johto · Burned Tower B1F (18, 12) adresindeki Morty ile konuş.",
@@ -2684,7 +2686,7 @@
     "id": "journal-boss-guardian_raikou",
     "title": "Jasmine · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Olivine (13, 37)",
     "details": [
       "1. Johto · Olivine (13, 37) adresindeki Jasmine ile konuş.",
@@ -2703,7 +2705,7 @@
     "id": "journal-boss-guardian_suicune",
     "title": "Eusine · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Cianwood (24, 50)",
     "details": [
       "1. Johto · Cianwood (24, 50) adresindeki Eusine ile konuş.",
@@ -2721,7 +2723,7 @@
     "id": "journal-boss-guardian_lugia",
     "title": "Kimono Girl Sayo · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Whirl Islands B3F Lugia Cave (13, 28)",
     "details": [
       "1. Johto · Whirl Islands B3F Lugia Cave (13, 28) adresindeki Kimono Girl Sayo ile konuş.",
@@ -2740,10 +2742,10 @@
     "id": "journal-boss-guardian_ho-oh",
     "title": "Zuki and the Kimono Girls · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Johto · Bell Tower Roof (13, 13)",
+    "version": "0.988.0",
+    "summary": "Johto · Bell Tower Roof (15, 16)",
     "details": [
-      "1. Johto · Bell Tower Roof (13, 13) adresindeki Zuki and the Kimono Girls ile konuş.",
+      "1. Johto · Bell Tower Roof (15, 16) adresindeki Zuki and the Kimono Girls ile konuş.",
       "Açılış koşulu · Johto şampiyonluğu + Ho-Oh yakalama kaydı.",
       "Önce Zuki and the Kimono Girls için Guardian görevini tamamla. Görevler bölümünde adıyla arayabilirsin.",
       "2. Çiftli savaşı kazan. Ödül hakkı günlük resetle yenilenir.",
@@ -2759,7 +2761,7 @@
     "id": "journal-boss-guardian_dialga",
     "title": "The Clockmaker · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Spear Pillar (31, 35)",
     "details": [
       "1. Sinnoh · Spear Pillar (31, 35) adresindeki The Clockmaker ile konuş.",
@@ -2778,7 +2780,7 @@
     "id": "journal-boss-guardian_palkia",
     "title": "Threadkeeper Nia · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Spear Pillar (35, 32)",
     "details": [
       "1. Sinnoh · Spear Pillar (35, 32) adresindeki Threadkeeper Nia ile konuş.",
@@ -2797,7 +2799,7 @@
     "id": "journal-boss-guardian_giratina",
     "title": "The Lost Hiker · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Turnback Cave (15, 12)",
     "details": [
       "1. Sinnoh · Turnback Cave (15, 12) adresindeki The Lost Hiker ile konuş.",
@@ -2816,7 +2818,7 @@
     "id": "journal-boss-guardian_azelf",
     "title": "Bridge Scout Kai · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Lake Valor (38, 14)",
     "details": [
       "1. Sinnoh · Lake Valor (38, 14) adresindeki Bridge Scout Kai ile konuş.",
@@ -2835,7 +2837,7 @@
     "id": "journal-boss-guardian_darkrai",
     "title": "The Dreaming Boy · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Newmoon Island (13, 13)",
     "details": [
       "1. Sinnoh · Newmoon Island (13, 13) adresindeki The Dreaming Boy ile konuş.",
@@ -2854,7 +2856,7 @@
     "id": "journal-boss-guardian_reshiram",
     "title": "Dr. Sera · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Reversal Mountain (16, 11)",
     "details": [
       "1. Unova · Reversal Mountain (16, 11) adresindeki Dr. Sera ile konuş.",
@@ -2873,7 +2875,7 @@
     "id": "journal-boss-guardian_zekrom",
     "title": "Engineer Len · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Nimbasa City (28, 36)",
     "details": [
       "1. Unova · Nimbasa City (28, 36) adresindeki Engineer Len ile konuş.",
@@ -2892,7 +2894,7 @@
     "id": "journal-boss-guardian_kyurem",
     "title": "Ranger Finn · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Giant Chasm (17, 13)",
     "details": [
       "1. Unova · Giant Chasm (17, 13) adresindeki Ranger Finn ile konuş.",
@@ -2911,7 +2913,7 @@
     "id": "journal-boss-guardian_cobalion",
     "title": "Warden Asha · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Guidance Chamber (6, 2)",
     "details": [
       "1. Unova · Guidance Chamber (6, 2) adresindeki Warden Asha ile konuş.",
@@ -2930,7 +2932,7 @@
     "id": "journal-boss-guardian_tornadus",
     "title": "Captain Mira · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Undella Town (30, 13)",
     "details": [
       "1. Unova · Undella Town (30, 13) adresindeki Captain Mira ile konuş.",
@@ -2949,7 +2951,7 @@
     "id": "journal-boss-guardian_mew",
     "title": "Forest Sketcher Pia · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian Forest (18, 49)",
     "details": [
       "1. Kanto · Viridian Forest (18, 49) adresindeki Forest Sketcher Pia ile konuş.",
@@ -2968,7 +2970,7 @@
     "id": "journal-boss-guardian_celebi",
     "title": "Shrine Keeper Hana · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Ilex Forest (16, 56)",
     "details": [
       "1. Johto · Ilex Forest (16, 56) adresindeki Shrine Keeper Hana ile konuş.",
@@ -2987,7 +2989,7 @@
     "id": "journal-boss-guardian_cresselia",
     "title": "Dream Nurse Mara · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Fullmoon Island (13, 13)",
     "details": [
       "1. Sinnoh · Fullmoon Island (13, 13) adresindeki Dream Nurse Mara ile konuş.",
@@ -3006,7 +3008,7 @@
     "id": "journal-boss-guardian_uxie",
     "title": "Keeper of Memory · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Lake Acuity (15, 43)",
     "details": [
       "1. Sinnoh · Lake Acuity (15, 43) adresindeki Keeper of Memory ile konuş.",
@@ -3025,7 +3027,7 @@
     "id": "journal-boss-guardian_mesprit",
     "title": "The Reed Singer · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh · Lake Verity (52, 37)",
     "details": [
       "1. Sinnoh · Lake Verity (52, 37) adresindeki The Reed Singer ile konuş.",
@@ -3044,7 +3046,7 @@
     "id": "journal-boss-guardian_terrakion",
     "title": "Mason Gale · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 22 (29, 5)",
     "details": [
       "1. Unova · Route 22 (29, 5) adresindeki Mason Gale ile konuş.",
@@ -3063,7 +3065,7 @@
     "id": "journal-boss-guardian_virizion",
     "title": "Trail Scout Fern · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 11 (31, 13)",
     "details": [
       "1. Unova · Route 11 (31, 13) adresindeki Trail Scout Fern ile konuş.",
@@ -3082,7 +3084,7 @@
     "id": "journal-boss-guardian_keldeo",
     "title": "Oath Student Lark · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Pledge Grove (14, 29)",
     "details": [
       "1. Unova · Pledge Grove (14, 29) adresindeki Oath Student Lark ile konuş.",
@@ -3101,7 +3103,7 @@
     "id": "journal-boss-guardian_thundurus",
     "title": "Mechanic Penn · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Route 7 (50, 12)",
     "details": [
       "1. Unova · Route 7 (50, 12) adresindeki Mechanic Penn ile konuş.",
@@ -3120,7 +3122,7 @@
     "id": "journal-boss-guardian_landorus",
     "title": "Harvest Keeper Sol · günlük boss",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova · Abundant Shrine (30, 35)",
     "details": [
       "1. Unova · Abundant Shrine (30, 35) adresindeki Harvest Keeper Sol ile konuş.",
@@ -3139,7 +3141,7 @@
     "id": "journal-boss-ghetsis",
     "title": "Ghetsis · haftalık lonca raidi",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (37, 14)",
     "details": [
       "1. Kanto · Vermilion (37, 14) adresindeki Ghetsis ile konuş.",
@@ -3157,7 +3159,7 @@
     "id": "bounty-viridian_rats",
     "title": "The Rat Problem · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3174,7 +3176,7 @@
     "id": "bounty-viridian_sherman",
     "title": "Sammy's Rematch · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3191,7 +3193,7 @@
     "id": "bounty-viridian_aces",
     "title": "Forest Ambush · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3208,7 +3210,7 @@
     "id": "bounty-viridian_feathers",
     "title": "Birds of a Feather · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3225,7 +3227,7 @@
     "id": "bounty-viridian_danny",
     "title": "Rick's Rematch · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3242,7 +3244,7 @@
     "id": "bounty-viridian_sentret",
     "title": "Hard Shells · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3259,7 +3261,7 @@
     "id": "bounty-viridian_bug_catchers",
     "title": "The Bug Catchers' Revenge · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3276,7 +3278,7 @@
     "id": "bounty-viridian_bugs",
     "title": "Bug Removal · Viridian",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Viridian (42, 39) · Officer Hale",
     "details": [
       "1. Officer Hale ile konuş ve listeden ilanı kabul et.",
@@ -3293,7 +3295,7 @@
     "id": "bounty-pewter_double",
     "title": "Double Trouble · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3310,7 +3312,7 @@
     "id": "bounty-pewter_youngsters",
     "title": "Youngster Shenanigans · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3327,7 +3329,7 @@
     "id": "bounty-pewter_otis",
     "title": "Robin's Rematch · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3344,7 +3346,7 @@
     "id": "bounty-pewter_karate",
     "title": "The Bug Catcher Brigade · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3361,7 +3363,7 @@
     "id": "bounty-pewter_snakes",
     "title": "Nidoran Roundup · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3378,7 +3380,7 @@
     "id": "bounty-pewter_birds",
     "title": "Bird Problems · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3395,7 +3397,7 @@
     "id": "bounty-pewter_bats",
     "title": "Song Stopper · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3412,7 +3414,7 @@
     "id": "bounty-pewter_hikers",
     "title": "James's Rematch · Pewter",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Pewter (26, 43) · Officer Slate",
     "details": [
       "1. Officer Slate ile konuş ve listeden ilanı kabul et.",
@@ -3429,7 +3431,7 @@
     "id": "bounty-cerulean_hikers",
     "title": "Hikers Rematch · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3446,7 +3448,7 @@
     "id": "bounty-cerulean_bugs",
     "title": "Bug Problem · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3463,7 +3465,7 @@
     "id": "bounty-cerulean_youngsters",
     "title": "Youngster Brawl · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3480,7 +3482,7 @@
     "id": "bounty-cerulean_pidgey",
     "title": "Pidgeys Everywhere · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3497,7 +3499,7 @@
     "id": "bounty-cerulean_camper",
     "title": "Camping Fun · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3514,7 +3516,7 @@
     "id": "bounty-cerulean_karp",
     "title": "Karp Riddance · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3531,7 +3533,7 @@
     "id": "bounty-cerulean_lass",
     "title": "Lass Troubles · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3548,7 +3550,7 @@
     "id": "bounty-cerulean_abra",
     "title": "The Evasive Pokémon · Cerulean",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean (31, 36) · Officer Calla",
     "details": [
       "1. Officer Calla ile konuş ve listeden ilanı kabul et.",
@@ -3565,7 +3567,7 @@
     "id": "bounty-vermilion_meowth",
     "title": "The Cat's Out of the Bag · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3582,7 +3584,7 @@
     "id": "bounty-vermilion_pidgey",
     "title": "Birds of a Feather · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3599,7 +3601,7 @@
     "id": "bounty-vermilion_goldeen",
     "title": "Fishing for Gold · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3616,7 +3618,7 @@
     "id": "bounty-vermilion_tentacool",
     "title": "Not So Tentacool · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3633,7 +3635,7 @@
     "id": "bounty-vermilion_jeff",
     "title": "Camper Rematch · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3650,7 +3652,7 @@
     "id": "bounty-vermilion_elijah",
     "title": "Eli's Revenge · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3667,7 +3669,7 @@
     "id": "bounty-vermilion_ricky",
     "title": "Camper Fun · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3684,7 +3686,7 @@
     "id": "bounty-vermilion_isabelle",
     "title": "Isabelle Rematch · Vermilion",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Vermilion (19, 7) · Officer Dory",
     "details": [
       "1. Officer Dory ile konuş ve listeden ilanı kabul et.",
@@ -3701,7 +3703,7 @@
     "id": "bounty-lavender_horsea",
     "title": "Horsin' Around · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3718,7 +3720,7 @@
     "id": "bounty-lavender_pidgey",
     "title": "Pidgeys Everywhere · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3735,7 +3737,7 @@
     "id": "bounty-lavender_growlithe",
     "title": "Don't Growl at Me · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3752,7 +3754,7 @@
     "id": "bounty-lavender_karp",
     "title": "Karp Wranglin' · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3769,7 +3771,7 @@
     "id": "bounty-lavender_lasses",
     "title": "Lass Drama · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3786,7 +3788,7 @@
     "id": "bounty-lavender_hikers",
     "title": "Hiking Training · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3803,7 +3805,7 @@
     "id": "bounty-lavender_herman",
     "title": "He's a Maniac! · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3820,7 +3822,7 @@
     "id": "bounty-lavender_nerds",
     "title": "Super Nerds! · Lavender",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Lavender (12, 11) · Officer Moss",
     "details": [
       "1. Officer Moss ile konuş ve listeden ilanı kabul et.",
@@ -3837,7 +3839,7 @@
     "id": "legend-zapdos",
     "title": "Zapdos · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 10 (11, 24)",
     "details": [
       "Açılış koşulu · Kanto macerasına giriş + Saha hareketi surf.",
@@ -3854,7 +3856,7 @@
     "id": "legend-snorlax",
     "title": "Snorlax · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Route 11 (10, 15)",
     "details": [
       "Açılış koşulu · Pokégear EXPN Card.",
@@ -3870,7 +3872,7 @@
     "id": "legend-articuno",
     "title": "Articuno · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Seafoam Islands B4F (27, 22)",
     "details": [
       "Açılış koşulu · Kanto macerasına giriş + Saha hareketi surf + Saha hareketi strength.",
@@ -3887,7 +3889,7 @@
     "id": "legend-moltres",
     "title": "Moltres · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Mount Silver Cave Moltres Chamber (10, 9)",
     "details": [
       "Açılış koşulu · Kanto macerasına giriş + Saha hareketi surf + Saha hareketi waterfall + Saha hareketi climb.",
@@ -3904,7 +3906,7 @@
     "id": "legend-mewtwo",
     "title": "Mewtwo · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · Cerulean Cave B1F (56, 24)",
     "details": [
       "Açılış koşulu · Kanto macerasına giriş + Saha hareketi surf + Saha hareketi smash + Saha hareketi climb.",
@@ -3921,7 +3923,7 @@
     "id": "legend-lapras",
     "title": "Lapras · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Union Cave B2F (18, 88)",
     "details": [
       "Açılış koşulu · Johto’dan Kanto’ya geçişin açılması + Saha hareketi surf.",
@@ -3937,7 +3939,7 @@
     "id": "legend-groudon",
     "title": "Groudon · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Embedded Tower Groudon Room (16, 11)",
     "details": [
       "Açılış koşulu · Hikâye Red galibiyeti + Saha hareketi surf + Saha hareketi waterfall + Saha hareketi climb.",
@@ -3954,7 +3956,7 @@
     "id": "legend-kyogre",
     "title": "Kyogre · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Embedded Tower Kyogre Room (16, 11)",
     "details": [
       "Açılış koşulu · Hikâye Red galibiyeti + Saha hareketi surf + Saha hareketi waterfall + Saha hareketi climb.",
@@ -3971,7 +3973,7 @@
     "id": "legend-rayquaza",
     "title": "Rayquaza · sabit karşılaşma",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Embedded Tower Rayquaza Room (16, 11)",
     "details": [
       "Açılış koşulu · Kyogre yakalama kaydı + Groudon yakalama kaydı.",
@@ -3988,11 +3990,11 @@
     "id": "sinnoh-legend-uxie",
     "title": "Uxie · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Acuity Cavern · Lv. 50",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Acuity Cavern (14, 10) · Lv. 50",
     "details": [
       "Distortion World’deki Giratina hikâyesini bitir.",
-      "Karşılaşmayı başlatmak için Sinnoh · Acuity Cavern adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Acuity Cavern (14, 10) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4003,11 +4005,11 @@
     "id": "sinnoh-legend-mesprit",
     "title": "Mesprit · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Verity Cavern · Lv. 50",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Verity Cavern (12, 13) · Lv. 50",
     "details": [
       "Distortion World’deki Giratina hikâyesini bitir.",
-      "Karşılaşmayı başlatmak için Sinnoh · Verity Cavern adresine git.",
+      "Karşılaşmayı başlatmak için Sinnoh · Verity Cavern (12, 13) adresine git.",
       "İlk sahneden sonra haritada gezerek karşılaşmayı ara."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
@@ -4019,11 +4021,11 @@
     "id": "sinnoh-legend-azelf",
     "title": "Azelf · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Valor Cavern · Lv. 50",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Valor Cavern (16, 14) · Lv. 50",
     "details": [
       "Distortion World’deki Giratina hikâyesini bitir.",
-      "Karşılaşmayı başlatmak için Sinnoh · Valor Cavern adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Valor Cavern (16, 14) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4034,11 +4036,11 @@
     "id": "sinnoh-legend-dialga",
     "title": "Dialga · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Spear Pillar · Lv. 70",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Spear Pillar (29, 29) · Lv. 70",
     "details": [
       "Celestic Elder görevini ve Adamant Orb / Lustrous Orb koşullarını tamamla.",
-      "Karşılaşmayı başlatmak için Sinnoh · Spear Pillar adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Spear Pillar (29, 29) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4049,11 +4051,11 @@
     "id": "sinnoh-legend-palkia",
     "title": "Palkia · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Spear Pillar · Lv. 70",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Spear Pillar (33, 29) · Lv. 70",
     "details": [
       "Celestic Elder görevini ve Adamant Orb / Lustrous Orb koşullarını tamamla.",
-      "Karşılaşmayı başlatmak için Sinnoh · Spear Pillar adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Spear Pillar (33, 29) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4064,11 +4066,11 @@
     "id": "sinnoh-legend-heatran",
     "title": "Heatran · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Stark Mountain · Lv. 50",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Stark Mountain (7, 6) · Lv. 50",
     "details": [
       "Stark Mountain’da Charon olayını bitir.",
-      "Karşılaşmayı başlatmak için Sinnoh · Stark Mountain adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Stark Mountain (7, 6) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4079,11 +4081,11 @@
     "id": "sinnoh-legend-regigigas",
     "title": "Regigigas · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Snowpoint Temple · Lv. 1",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Snowpoint Temple (11, 12) · Lv. 70",
     "details": [
       "Sinnoh şampiyonu ol.",
-      "Karşılaşmayı başlatmak için Sinnoh · Snowpoint Temple adresine git.",
+      "Karşılaşmayı başlatmak için Sinnoh · Snowpoint Temple (11, 12) adresine git.",
       "Partinde Regirock, Regice ve Registeel bulunmalı."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
@@ -4095,11 +4097,11 @@
     "id": "sinnoh-legend-cresselia",
     "title": "Cresselia · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Fullmoon Island · Lv. 50",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Fullmoon Island (16, 15) · Lv. 50",
     "details": [
       "Sinnoh şampiyonu ol.",
-      "Karşılaşmayı başlatmak için Sinnoh · Fullmoon Island adresine git.",
+      "Karşılaşmayı başlatmak için Sinnoh · Fullmoon Island (16, 15) adresine git.",
       "İlk sahneden sonra haritada gezerek karşılaşmayı ara."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
@@ -4111,11 +4113,11 @@
     "id": "sinnoh-legend-giratina",
     "title": "Giratina · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Turnback Cave · Lv. 47",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Turnback Cave (11, 14) · Lv. 47",
     "details": [
       "Sinnoh şampiyonu ol.",
-      "Karşılaşmayı başlatmak için Sinnoh · Turnback Cave adresine git."
+      "Karşılaşmayı başlatmak için Sinnoh · Turnback Cave (11, 14) adresine git."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
     "terms": "Sinnoh Efsanevi Karşılaşma  quest görev",
@@ -4126,11 +4128,11 @@
     "id": "sinnoh-legend-rotom",
     "title": "Rotom · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "Sinnoh · Old Chateau · Lv. 20",
+    "version": "0.988.0",
+    "summary": "Sinnoh · Old Chateau (11, 4) · Lv. 55",
     "details": [
       "Sinnoh şampiyonu ol.",
-      "Karşılaşmayı başlatmak için Sinnoh · Old Chateau adresine git.",
+      "Karşılaşmayı başlatmak için Sinnoh · Old Chateau (11, 4) adresine git.",
       "Old Chateau’daki televizyon ile gece etkileşime gir."
     ],
     "source": "Game/sinnoh_legends.gdc · world.ready",
@@ -4142,7 +4144,7 @@
     "id": "sinnoh-legend-articuno",
     "title": "Articuno · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh rotaları · Lv. 60",
     "details": [
       "Sinnoh şampiyonluğundan sonra Eterna’daki Professor Oak ile konuş.",
@@ -4158,7 +4160,7 @@
     "id": "sinnoh-legend-zapdos",
     "title": "Zapdos · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh rotaları · Lv. 60",
     "details": [
       "Sinnoh şampiyonluğundan sonra Eterna’daki Professor Oak ile konuş.",
@@ -4174,7 +4176,7 @@
     "id": "sinnoh-legend-moltres",
     "title": "Moltres · Sinnoh karşılaşması",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Sinnoh rotaları · Lv. 60",
     "details": [
       "Sinnoh şampiyonluğundan sonra Eterna’daki Professor Oak ile konuş.",
@@ -4190,7 +4192,7 @@
     "id": "roamer-raikou",
     "title": "Raikou · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · dolaşan karşılaşma",
     "details": [
       "Burned Tower’da efsanevileri saldıktan ve Johto şampiyonu olduktan sonra Johto rotalarını kontrol et.",
@@ -4205,7 +4207,7 @@
     "id": "roamer-entei",
     "title": "Entei · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · dolaşan karşılaşma",
     "details": [
       "Burned Tower’da efsanevileri sal. Johto şampiyonluğu sonrasında rotaları değiştirerek Entei’yi ara.",
@@ -4220,7 +4222,7 @@
     "id": "roamer-suicune",
     "title": "Suicune · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · dolaşan karşılaşma",
     "details": [
       "Burned Tower’dan sonra Eusine ve Suicune sahnelerini takip et. Günlük Eusine savaşı ayrı ödüldür.",
@@ -4235,7 +4237,7 @@
     "id": "roamer-latias",
     "title": "Latias · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · dolaşan karşılaşma",
     "details": [
       "Kanto şampiyonluğundan sonra Steven sahnesini tamamla. Latias Kanto rotalarında dolaşır.",
@@ -4250,7 +4252,7 @@
     "id": "roamer-latios",
     "title": "Latios · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Kanto · dolaşan karşılaşma",
     "details": [
       "Steven’ın Latios zincirini Kanto hikâyesinde ilerlet. Dolaşan karşılaşma açılınca Kanto rotalarını kontrol et.",
@@ -4265,7 +4267,7 @@
     "id": "roamer-tornadus",
     "title": "Tornadus · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · dolaşan karşılaşma",
     "details": [
       "Sekiz rozetten sonra Route 7’deki fırtına ve ev sahnesini ilerlet. Tornadus açılırsa Unova rotalarında ara.",
@@ -4280,7 +4282,7 @@
     "id": "roamer-thundurus",
     "title": "Thundurus · efsanevi takip",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Unova (Black 1) · dolaşan karşılaşma",
     "details": [
       "Route 7’deki fırtına sahnesinden sonra açılan Thundurus’u Unova rotalarında ara.",
@@ -4295,7 +4297,7 @@
     "id": "league-rematch-kanto",
     "title": "Kanto Elite Four günlük rövanşı",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Indigo Plateau · Officer Jenny",
     "details": [
       "1. Bölgenin lig sonrası yan görevini bitir.",
@@ -4312,7 +4314,7 @@
     "id": "league-rematch-johto",
     "title": "Johto Elite Four günlük rövanşı",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Indigo Plateau · Silver",
     "details": [
       "1. Bölgenin lig sonrası yan görevini bitir.",
@@ -4329,7 +4331,7 @@
     "id": "facility-battle-tower",
     "title": "Battle Tower",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto veya Sinnoh · Battle Frontier · Resepsiyon",
     "details": [
       "Üç uygun Pokémon seç ve Single Battles başlat.",
@@ -4344,7 +4346,7 @@
     "id": "facility-battle-factory",
     "title": "Battle Factory",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto veya Sinnoh · Battle Frontier · Resepsiyon",
     "details": [
       "Resepsiyonda kiralık Pokémon seç.",
@@ -4359,7 +4361,7 @@
     "id": "facility-battle-hall",
     "title": "Battle Hall",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto veya Sinnoh · Battle Frontier · Resepsiyon",
     "details": [
       "Bir Pokémon ile kayıt yaptır.",
@@ -4374,7 +4376,7 @@
     "id": "facility-battle-castle",
     "title": "Battle Castle",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto veya Sinnoh · Battle Frontier · Resepsiyon",
     "details": [
       "Üç Pokémon seç. Kale puanını sağlık, PP ve eşyalara harca.",
@@ -4389,7 +4391,7 @@
     "id": "facility-battle-arcade",
     "title": "Battle Arcade",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto veya Sinnoh · Battle Frontier · Resepsiyon",
     "details": [
       "Üç uygun Pokémon seç. Tur başındaki rulet koşuluna göre savaş.",
@@ -4404,7 +4406,7 @@
     "id": "facility-pokeathlon",
     "title": "Pokéathlon · Athlete Point kazan",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Johto · Pokéathlon Dome 1F · Reception (23, 8)",
     "details": [
       "1. Partinin ilk üç sırasına uygun Pokémon’ları koy. Resepsiyonda Speed, Power, Skill, Stamina veya Jump parkurunu seç.",
@@ -4417,10 +4419,43 @@
     "region": "Johto"
   },
   {
+    "id": "facility-trainer-tower",
+    "title": "Trainer Tower · Sevii Adaları",
+    "category": "Görevler",
+    "version": "0.988.0",
+    "summary": "Sevii Adaları · Seven Island · Trainer Tower lobisi, Clerk Hewitt (14, 7)",
+    "details": [
+      "1. Lobi görevlisiyle konuşup Single, Double, Knockout veya Mixed modunu seç. Ekip girişte iyileştirilir. Double veya Mixed için en az iki savaşabilir Pokémon gerekir.",
+      "2. Katlardaki rakipleri yen. Knockout modunda aynı kattaki rakipler sırayla işlenir. Çatıya ulaşıp bitiriş görevlisiyle konuş.",
+      "3. Her mod ilk bitirişte ayrı ödül verir. Süre saniyenin yüzde biriyle kaydedilir ve ara verme süresi rekora eklenmez."
+    ],
+    "source": "Game/trainer_tower.gdc · world.ready",
+    "terms": "Sevii Adaları Tesis Mücadelesi seven island en iyi süre challenge savaş quest görev",
+    "questKind": "Tesis Mücadelesi",
+    "region": "Sevii Adaları"
+  },
+  {
+    "id": "event-dungeon-keeper",
+    "title": "Event Dungeon · koruyucuyu yen",
+    "category": "Görevler",
+    "version": "0.988.0",
+    "summary": "Etkinlik duyurusundaki Dungeon Scout · giriş konumu açılışa göre değişir",
+    "details": [
+      "1. Açık bir etkinlikte Dungeon Scout ile konuş. Uygun Easy, Normal, Hard veya Very Hard yolunu seç.",
+      "2. Zindandaki bütün antrenörleri yen. Kapıyı açtıktan sonra koruyucuyla savaş.",
+      "3. İlk galibiyet zorluğa göre 10, 20, 35 veya 60 Dungeon Token ve altın kutuyu verir. Token Trader, Z-Crystal ve Mega Stone satar.",
+      "4. Yakalamalarını kutularda saklayıp çıkışta teslim al. Güncel giriş ve açılış bilgisini oyun duyurusundan kontrol et."
+    ],
+    "source": "Game/event_dungeons.gdc · Game/dungeon_schedule.gdc",
+    "terms": "Johto / Kanto / Sinnoh / Unova Etkinlik zindan dungeon scout token quest görev",
+    "questKind": "Etkinlik",
+    "region": "Johto / Kanto / Sinnoh / Unova"
+  },
+  {
     "id": "studio-editor_roloc_s_island_p2",
     "title": "Check out my crib",
     "category": "Görevler",
-    "version": "0.961.0",
+    "version": "0.988.0",
     "summary": "Özel harita · Roloc's Island (33, 42) · Roloc",
     "details": [
       "1. Özel ada erişimin açıksa Roloc ile konuşup keşif görevini başlat.",
@@ -4436,13 +4471,13 @@
     "id": "quest-index",
     "title": "Görev kataloğu · nasıl kullanılır",
     "category": "Görevler",
-    "version": "0.961.0",
-    "summary": "PokémonMMO 0.961.0 · ana hikâye, yan görevler ve tekrarlanabilir görevler",
+    "version": "0.988.0",
+    "summary": "PokémonMMO 0.988.0 · ana hikâye, yan görevler ve tekrarlanabilir görevler",
     "details": [
       "Bölge ve görev türü filtreleriyle aramayı daralt. İngilizce oyun adlarını ve Türkçe konumları arayabilirsin.",
       "Ana hikâye kayıtları bölüm bölüm sıralanır ve her bölümde izlenecek adımlar yer alır.",
       "Yan görev ve Guardian kayıtları başlangıç NPC’sini ve ilerleme sırasını gösterir. Günlük görevler, ödül ilanları ve raidlerde sunucu reseti geçerlidir.",
-      "Katalog 0.961.0 istemcisinin haritaları, görev günlüğü ve hedef tablolarından oluşturuldu. Kişisel görev ilerlemeni ve sunucunun sonradan tanımlayabileceği özel görevleri oyun içinde kontrol et."
+      "Katalog 0.988.0 istemcisinin haritaları, görev günlüğü ve hedef tablolarından oluşturuldu. Kişisel görev ilerlemeni ve sunucunun tanımladığı etkinlik saatlerini oyun içinde kontrol et."
     ],
     "source": "Game/quest_journal.gdc · Game/story_targets.gdc · Game/daily_bosses.gdc · world.ready",
     "terms": "Birden çok bölge Rehber  quest görev",

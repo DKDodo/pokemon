@@ -20,8 +20,8 @@
     ],
     "terms": "yumurta farm farmı farming günlük rota en verimli hızlı red mewtwo npc sıra boss kısa rotası",
     "category": "Yumurtalar",
-    "version": "0.961.0",
-    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+    "version": "0.988.0",
+    "source": "0.988.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
   },
   {
     "id": "egg-farm-kanto",
@@ -32,14 +32,14 @@
       "2. Kanto · Fly Route 10 (Rock Tunnel) → Power Plant Repaired (19, 10) → Lt. Surge. Zapdos %5.",
       "3. Kanto · Fly Viridian → Route 2 güney kapısından Viridian Forest (18, 49) → Forest Sketcher Pia. Mew %5. İlk seferde Photo Aide Vivi ile Route 25 Sea Cottage’da konuş.",
       "4. Kanto · Fly Cinnabar → Route 20 üzerinden Seafoam Islands B4F (30, 12) → Lorelei. Articuno %5.",
-      "5. Sevii Adaları (Kanto) · Sevii erişimin açıksa One Island → Kindle Road → Mt. Ember Summit (9, 7) → Blaine. Moltres %5. Cinnabar’daki Bill ilk Sevii geçişini açar.",
+      "5. Sevii Adaları (Kanto) · Sevii erişimin açıksa One Island → Kindle Road → Mt. Ember Summit (11, 7) → Blaine. Moltres %5. Cinnabar’daki Bill ilk Sevii geçişini açar.",
       "Üç kuşun özel form günü ihtimali %20. Bu durumda Galar formu ödül havuzuna geçer ve yumurta çekilişi %5 kalır. Uzun mağara ve ada sapmalarını sona bırak.",
       "Mewtwo için 8 Kanto rozeti ve yakalama kaydı. Diğer dört NPC için Kanto şampiyonluğu. Lt. Surge için ayrıca santral onarımı."
     ],
     "terms": "kanto sevii yumurta farm tam rota galar moltres articuno zapdos mew",
     "category": "Yumurtalar",
-    "version": "0.961.0",
-    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+    "version": "0.988.0",
+    "source": "0.988.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
   },
   {
     "id": "egg-farm-johto",
@@ -49,7 +49,7 @@
       "1. Johto · Mt. Silver Fly durağı → Mount Silver Cave Summit (30, 11) → Red. Pikachu %30, hikâyedeki Red galibiyeti gerekir.",
       "2. Johto · Fly Azalea → Ilex Forest (16, 56) → Shrine Keeper Hana. Celebi %5. İlk görev Kurt’ta, Azalea.",
       "3. Johto · Fly Ecruteak → Burned Tower B1F (18, 12) → Morty. Entei %5. İlk görev Rin the Bellmaker’da, Burned Tower 1F.",
-      "4. Johto · Ecruteak’tan Bell Tower Roof (13, 13) → Zuki and the Kimono Girls. Ho-Oh %5. Ho-Oh yakalama kaydı ve Dance Theater’daki Theater Drummer görevi gerekir. Kuleyi çıkacaksan Morty’den sonra yap.",
+      "4. Johto · Ecruteak’tan Bell Tower Roof (15, 16) → Zuki and the Kimono Girls. Ho-Oh %5. Ho-Oh yakalama kaydı ve Dance Theater’daki Theater Drummer görevi gerekir. Kuleyi çıkacaksan Morty’den sonra yap.",
       "5. Johto · Fly Olivine (13, 37) → Jasmine. Raikou %5. İlk seferde Lighthouse Light Room’da Keeper Fen.",
       "6. Johto · Fly Cianwood (16, 23) → Eusine. Suicune %5.",
       "7. Johto · Route 41 → Whirl Islands B3F Lugia Cave (13, 28) → Kimono Girl Sayo. Lugia %5. İlk görev Ecruteak Dance Theater’da Apprentice Mio. Mağara sapmasını sona bırak.",
@@ -57,8 +57,8 @@
     ],
     "terms": "johto yumurta farm tam rota hooh lugia celebi raikou entei suicune",
     "category": "Yumurtalar",
-    "version": "0.961.0",
-    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+    "version": "0.988.0",
+    "source": "0.988.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
   },
   {
     "id": "egg-farm-sinnoh",
@@ -66,10 +66,10 @@
     "summary": "The Reed Singer → Dream Nurse Mara → The Dreaming Boy → Keeper of Memory → The Clockmaker → Threadkeeper Nia → Bridge Scout Kai → The Lost Hiker.",
     "details": [
       "1. Sinnoh · Fly Twinleaf → Lake Verity (52, 37) → The Reed Singer. Mesprit %5. İlk görev Twinleaf’te Cora.",
-      "2. Sinnoh · Fly Canalave → Sailor Eldritch (26, 50) → Fullmoon Island (13, 13) → Dream Nurse Mara. Cresselia %5.",
-      "3. Sinnoh · Fullmoon iskelesindeki Night Ferry (17, 15) → Newmoon Island (13, 13) → The Dreaming Boy. Darkrai %5. İlk görev Fullmoon’da Night Watch Ivo. Buradan dönüş de Night Ferry ile.",
+      "2. Sinnoh · Fly Canalave → Sailor Eldritch (26, 50) → Fullmoon Island’a (6, 18) var. Adanın iç bölümünde Dream Nurse Mara (13, 13). Cresselia %5.",
+      "3. Sinnoh · Fullmoon iskelesindeki Night Ferry (8, 18) → Newmoon Island. Adanın iç bölümünde The Dreaming Boy (13, 13). Darkrai %5. İlk görev Fullmoon’da Night Watch Ivo. Dönüş · Newmoon Island Night Ferry (25, 19).",
       "4. Sinnoh · Fly Snowpoint → Lake Acuity (15, 43) → Keeper of Memory. Uxie %5. İlk görev Snowpoint’te Librarian Edith.",
-      "5. Sinnoh · Mt. Coronet → Spear Pillar (31, 35) → The Clockmaker. Dialga %5. İlk görev Celestic’te Archivist Nessa.",
+      "5. Sinnoh · Mt. Coronet → Spear Pillar (31, 35) → The Clockmaker. Dialga %5. İlk görev Celestic’te Archivist Nessa. Galactic HQ Saturn olayını bitirdiysen Veilstone City’de Cynthia (54, 27) da Spear Pillar’a götürür.",
       "6. Sinnoh · Aynı Spear Pillar haritasında (35, 32) → Threadkeeper Nia. Palkia %5. İlk görev Canalave’de Pilot Orla. İki savaşı tek tırmanışta yap.",
       "7. Sinnoh · Valor Lakefront → Lake Valor (38, 14) → Bridge Scout Kai. Azelf %5. İlk görev Solaceon’da Scout Ren.",
       "8. Sinnoh · Sendoff Spring → Turnback Cave (15, 12) → The Lost Hiker. Giratina %5. İlk görev Sendoff Spring’de Ranger Toma.",
@@ -77,8 +77,8 @@
     ],
     "terms": "sinnoh yumurta farm tam rota dialga palkia darkrai cresselia giratina uxie mesprit azelf",
     "category": "Yumurtalar",
-    "version": "0.961.0",
-    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+    "version": "0.988.0",
+    "source": "0.988.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
   },
   {
     "id": "egg-farm-unova",
@@ -99,7 +99,7 @@
     ],
     "terms": "unova yumurta farm tam rota zekrom reshiram kyurem cobalion virizion terrakion keldeo tornadus landorus thundurus",
     "category": "Yumurtalar",
-    "version": "0.961.0",
-    "source": "0.961.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
+    "version": "0.988.0",
+    "source": "0.988.0 · REA · game_tuning.json, daily_bosses, guardian_trials, fly_travel ve world.ready"
   }
 ]

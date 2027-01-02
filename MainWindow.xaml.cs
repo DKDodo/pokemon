@@ -82,6 +82,10 @@ public partial class MainWindow : Window
         Footer.Text = "Rehber çevrimdışı kullanılabilir.";
         ReleaseStatus.Text = $"Saha Rehberi · {AppUpdates.Current}";
         ReleaseDetail.Text = "Denetle ve güncelle, yeni rehber sürümü varsa otomatik kurar.";
+        string reportId = $"update-report-{guide.Baseline.Version}";
+        PatchReportButton.Tag = reportId;
+        PatchReportButton.Visibility = guide.Entries.Any(entry => entry.Id == reportId)
+            ? Visibility.Visible : Visibility.Collapsed;
         _initialized = true;
         RefreshLibrary();
         RefreshUpdate();
@@ -154,7 +158,7 @@ public partial class MainWindow : Window
         ShowLibrary("Görevler");
     }
 
-    private void RouteTile_Click(object sender, RoutedEventArgs e)
+    private void EntryLink_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string id }) return;
         var entry = _guide.Entries.FirstOrDefault(item => item.Id == id);
@@ -196,7 +200,7 @@ public partial class MainWindow : Window
         Updates.Visibility = Visibility.Visible;
         PageTitle.Text = "Güncelleme denetimi";
         PageDescription.Text = "Oyun kurulumunu PokémonMMO sunucusuyla, rehberini GitHub yayınıyla karşılaştır.";
-        TopBadge.Text = $"Rehber {_guide.Baseline.Version}";
+        TopBadge.Text = $"Oyun verisi {_guide.Baseline.Version}";
         HeaderUpdates.Visibility = Visibility.Collapsed;
         Footer.Text = "Denetim zamanı ve yayın derlemesi kaydedilen raporda yer alır.";
         SyncNavigation();
@@ -534,7 +538,7 @@ public partial class MainWindow : Window
         AuditDetail.Text = _report is null
             ? $"Rehberin oyun verisi {_guide.Baseline.Version}. Canlı sürümü Denetle ve güncelle düğmesiyle kontrol et."
             : $"Sunucu {_report.Remote} · {_report.CheckedAt:dd.MM.yyyy HH:mm} · {_report.Detail}";
-        var items = _report?.Items ?? _releaseNotes;
+        var items = AuditItems;
         var groups = items.GroupBy(item => item.Category).OrderBy(group => group.Key)
             .Select(group => new ReportCategory(group.Key, $"{group.Key}  ·  {group.Count()}"))
             .Prepend(new ReportCategory("", $"Tüm bulgular  ·  {items.Length}")).ToArray();
@@ -548,10 +552,12 @@ public partial class MainWindow : Window
         if (_initialized) RenderFindings();
     }
 
+    private AuditItem[] AuditItems => _report is { Items.Length: > 0 } report ? report.Items : _releaseNotes;
+
     private void RenderFindings()
     {
         var category = (AuditCategories.SelectedItem as ReportCategory)?.Name ?? "";
-        var matches = (_report?.Items ?? _releaseNotes).Where(item => category.Length == 0 || item.Category == category).ToArray();
+        var matches = AuditItems.Where(item => category.Length == 0 || item.Category == category).ToArray();
         AuditHeading.Text = category.Length > 0 ? category : _report is null ? "Bilinen yayın notları" : "Denetim bulguları";
         Findings.ItemsSource = matches.Length == 0
             ? new[] { new AuditItem("Sürüm karşılaştırması", "Ek bulgu yok", "Denetim sonucu yukarıda yer alıyor.") }
@@ -713,6 +719,10 @@ public partial class MainWindow : Window
         if (Findings.Items.OfType<AuditItem>().Select(item => item.Category).Distinct().Count() != 1)
             throw new InvalidOperationException("Rapor filtresi çalışmadı.");
         AuditCategories.SelectedIndex = 0;
+        PatchReportButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (Library.Visibility != Visibility.Visible || (Results.SelectedItem as Entry)?.Id != $"update-report-{_guide.Baseline.Version}")
+            throw new InvalidOperationException("Güncelleme ekranındaki yama raporu açılmadı.");
+        ShowUpdates();
     }
 
     internal async Task<string> TestLiveUpdates(string folder, bool installed)
