@@ -3,18 +3,29 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>SahaRehberi</AssemblyName>
     <RootNamespace>SahaRehberi</RootNamespace>
     <ApplicationIcon>Data/app.ico</ApplicationIcon>
-    <Version>1.5.1</Version>
+    <Version>1.6.0</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <PackageReference Include="Tesseract" Version="5.2.0" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive" />
     <EmbeddedResource Include="Data/guide.json" LogicalName="guide.json" />
     <EmbeddedResource Include="Data/egg-route.json" LogicalName="egg-route.json" />
     <EmbeddedResource Include="Data/quests.json" LogicalName="quests.json" />
+    <EmbeddedResource Include="Data/ocr/eng.traineddata" LogicalName="ocr.eng.traineddata" />
+    <EmbeddedResource Include="Data/ocr/LICENSE" LogicalName="ocr.LICENSE" />
+    <EmbeddedResource Include="Data/ocr/NOTICE.txt" LogicalName="ocr.NOTICE.txt" />
     <Resource Include="Data/app.ico" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PkgTesseract)' != ''">
+    <EmbeddedResource Include="$(PkgTesseract)/x64/leptonica-1.82.0.dll" LogicalName="ocr.leptonica-1.82.0.dll" />
+    <EmbeddedResource Include="$(PkgTesseract)/x64/tesseract50.dll" LogicalName="ocr.tesseract50.dll" />
   </ItemGroup>
 </Project>

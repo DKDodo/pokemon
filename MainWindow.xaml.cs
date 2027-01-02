@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -9,6 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
+using Forms = System.Windows.Forms;
 
 namespace SahaRehberi;
 
@@ -45,6 +47,8 @@ public partial class MainWindow : Window
     private readonly HashSet<string> _bookmarks;
     private AuditReport? _report;
     private CancellationTokenSource? _check;
+    private CancellationTokenSource? _dungeonWatch;
+    private Forms.NotifyIcon? _dungeonTray;
     private readonly CancellationTokenSource _windowLifetime = new();
     private int _versionIndex;
     private int _questKindIndex;
@@ -79,6 +83,10 @@ public partial class MainWindow : Window
             })).ToArray();
 
         InitializeComponent();
+        DungeonWatchEnabled.IsChecked = Read<bool?>("dungeon-watch-enabled.json") ?? true;
+        if (Read<DungeonNotice>("dungeon-notice.json") is { Announcement.Entrances.Length: > 0 } lastNotice)
+            ShowDungeonNotice(lastNotice, notify: false);
+        if (state is null) Loaded += (_, _) => RefreshDungeonWatch();
         DungeonDate.Text = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, NewYork)
             .ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
         BuildNavigation();
@@ -99,6 +107,7 @@ public partial class MainWindow : Window
         {
             _check?.Cancel();
             _windowLifetime.Cancel();
+            _dungeonTray?.Dispose();
             _windowLifetime.Dispose();
         };
     }
@@ -165,7 +174,11 @@ public partial class MainWindow : Window
 
     private void EntryLink_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: string id }) return;
+        if (sender is Button { Tag: string id }) OpenEntry(id);
+    }
+
+    private void OpenEntry(string id)
+    {
         var entry = _guide.Entries.FirstOrDefault(item => item.Id == id);
         if (entry is null) return;
         ResetSearch();
@@ -392,9 +405,101 @@ public partial class MainWindow : Window
         ArticleLead.Visibility = entry is null ? Visibility.Collapsed : Visibility.Visible;
         ArticleSummary.Text = entry?.Summary ?? "";
         DungeonClock.Visibility = entry?.Id == "dungeon-scout-schedule" ? Visibility.Visible : Visibility.Collapsed;
+        DungeonWatchPanel.Visibility = DungeonClock.Visibility;
         ArticleBody.ItemsSource = entry?.Details.Select(ArticleLine.FromText).ToArray();
         ArticleSource.Text = entry is null ? "" : $"Kaynak · {entry.Source}";
         ArticleScroll.ScrollToTop();
+    }
+
+    private void DungeonWatch_Click(object sender, RoutedEventArgs e)
+    {
+        Write("dungeon-watch-enabled.json", DungeonWatchEnabled.IsChecked == true);
+        RefreshDungeonWatch();
+    }
+
+    private void RefreshDungeonWatch()
+    {
+        _dungeonWatch?.Cancel();
+        _dungeonWatch = null;
+        DungeonWatchStatus.ToolTip = null;
+        if (DungeonWatchEnabled.IsChecked != true)
+        {
+            DungeonWatchStatus.Text = "Dungeon bildirimleri kapalı.";
+            if (_dungeonTray is not null) _dungeonTray.Visible = false;
+            return;
+        }
+
+        DungeonWatchStatus.Text = "Oyun penceresi bekleniyor.";
+        var watch = CancellationTokenSource.CreateLinkedTokenSource(_windowLifetime.Token);
+        _dungeonWatch = watch;
+        _ = ObserveDungeon(watch, _gameFolder);
+    }
+
+    private async Task ObserveDungeon(CancellationTokenSource watch, string folder)
+    {
+        var token = watch.Token;
+        var progress = new Progress<DungeonWatchUpdate>(update =>
+        {
+            if (_dungeonWatch != watch || token.IsCancellationRequested) return;
+            DungeonWatchStatus.Text = update.Status;
+            if (update.Notice is not { } notice) return;
+            Write("dungeon-notice.json", notice);
+            ShowDungeonNotice(notice, notify: true);
+        });
+
+        try
+        {
+            await Task.Run(() => DungeonWatcher.Run(folder, _state, progress, token), token);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception
+            or Tesseract.TesseractException or TypeInitializationException or DllNotFoundException
+            or InvalidOperationException or ArgumentException)
+        {
+            if (_dungeonWatch == watch && !token.IsCancellationRequested)
+            {
+                DungeonWatchStatus.Text = "Dungeon duyurusu izlenemedi. İzlemeyi kapatıp yeniden açabilirsin.";
+                DungeonWatchStatus.ToolTip = error.Message;
+            }
+        }
+        finally
+        {
+            if (_dungeonWatch == watch) _dungeonWatch = null;
+            watch.Dispose();
+        }
+    }
+
+    private void ShowDungeonNotice(DungeonNotice notice, bool notify)
+    {
+        DungeonWatchTitle.Text = $"Son duyuru · {notice.Announcement.Title}";
+        DungeonWatchLocations.Text = notice.Announcement.Locations;
+        var local = TimeZoneInfo.ConvertTime(notice.DetectedAt, Turkey);
+        DungeonWatchTime.Text = $"Duyurulan süre {notice.Announcement.Minutes} dk · Okundu {local:dd.MM.yyyy HH:mm} TSİ";
+        if (!notify) return;
+
+        if (_dungeonTray is null)
+        {
+            _dungeonTray = new Forms.NotifyIcon
+            {
+                Icon = System.Drawing.SystemIcons.Information,
+                Text = "PokémonMMO Dungeon bildirimleri"
+            };
+            _dungeonTray.BalloonTipClicked += (_, _) => OpenDungeonFromTray();
+            _dungeonTray.DoubleClick += (_, _) => OpenDungeonFromTray();
+        }
+
+        _dungeonTray.Visible = true;
+        _dungeonTray.ShowBalloonTip(10000, "Event Dungeon açıldı", notice.Announcement.Locations, Forms.ToolTipIcon.Info);
+    }
+
+    private void OpenDungeonFromTray()
+    {
+        _ = Dispatcher.InvokeAsync(() =>
+        {
+            OpenEntry("dungeon-scout-schedule");
+            if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+            Activate();
+        });
     }
 
     private void DungeonConvert_Click(object sender, RoutedEventArgs e)
@@ -499,6 +604,7 @@ public partial class MainWindow : Window
         Write("audit.json", _report);
         Write("folder.json", _gameFolder);
         RefreshUpdate();
+        RefreshDungeonWatch();
     }
 
     private async void Check_Click(object sender, RoutedEventArgs e)
@@ -743,8 +849,14 @@ public partial class MainWindow : Window
         ShowLibrary("");
         Search.Text = "Dungeon Scout rota";
         Results.SelectedItem = Results.Items.OfType<Entry>().Single(entry => entry.Id == "dungeon-scout-schedule");
-        if (DungeonClock.Visibility != Visibility.Visible)
-            throw new InvalidOperationException("Dungeon Scout saat alanı görünmedi.");
+        if (DungeonClock.Visibility != Visibility.Visible || DungeonWatchPanel.Visibility != Visibility.Visible)
+            throw new InvalidOperationException("Dungeon Scout saat veya bildirim alanı görünmedi.");
+
+        ShowDungeonNotice(new DungeonNotice(new DungeonAnnouncement("Crystal Cave", 60,
+            [new("Johto", "Route 34"), new("Sinnoh", "Route 201")], ""),
+            new DateTimeOffset(2027, 1, 2, 15, 5, 0, TimeSpan.Zero)), notify: false);
+        if (DungeonWatchLocations.Text != "Johto · Route 34 / Sinnoh · Route 201" || !DungeonWatchTime.Text.Contains("18:05 TSİ"))
+            throw new InvalidOperationException("Dungeon bildirimi saat veya konumu ekranda yanlış gösterdi.");
 
         foreach (var (date, time, expected) in new[]
         {

@@ -11,6 +11,7 @@ PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows reh
 - TM, eşya ve NPC konumlarında bölge adları. Unova’nın Black 1 kayıtları ve Sevii Adaları ayrıca belirtilir.
 - **Güncellemeler → Denetle ve güncelle** oyun sunucusunu kontrol eder ve varsa yeni rehber EXE’sini aynı tıklamayla indirip kurar. Rehber yeniden açılır. Kullanıcı ayarları ve Kaydedilenler korunur.
 - **Güncellemeler → Son yama raporunu aç** 0068, 0069 ve 0070 yamalarının tam raporunu açar. Event Dungeon, Honey Tree, Altering Cave ve Sinnoh konumları içerik aramasında da bulunur.
+- **Dungeon bildirimleri** açıkken rehber ön plandaki PokémonMMO penceresinin görünür sohbetini okur. Yeni Event Dungeon açılışını algılayınca Windows bildirimi gönderir ve son duyurudaki Dungeon Scout bölgesi ile rotasını gösterir. Aynı görünür duyuru yeniden bildirilmez. İlk taramada görünen duyurular geçmiş kabul edilir. Oyun ve rehber açıkken çalışır.
 - **Dungeon Scout** kaydında standart giriş rotaları ve duyurulan New York saatini tarihine göre Türkiye saatine çeviren alan bulunur.
 - Oyun başlatıcısı ve Markdown raporu aynı ekrandadır. Uygulama içi kurulum v1.4.0 ile geldi. Daha eski sürümlerden geçerken son EXE bir defa indirilir.
 
@@ -21,6 +22,8 @@ Windows ve .NET 10 SDK ile proje dizininde çalıştır:
     dotnet publish SahaRehberi.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 
 Tek dosya 'publish/SahaRehberi.exe'. Kurulu oyunun yayın denetimi için uygulamadaki **Kurulum klasörü** düğmesiyle 'PokemonMMO.exe' başlatıcısının klasörünü seç.
+
+Ekrandaki duyurular yerel Tesseract OCR ile okunur. Ekran görüntüleri kaydedilmez. OCR lisansları [Data/ocr/NOTICE.txt](Data/ocr/NOTICE.txt) dosyasında yer alır.
 
 ## Rehber ve sürüm bakımı
 

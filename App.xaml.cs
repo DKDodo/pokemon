@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Drawing = System.Drawing;
 
 namespace SahaRehberi;
 
@@ -17,7 +18,7 @@ public partial class App : Application
             Shutdown(await UpdateInstall.Apply(e.Args));
             return;
         }
-        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test" or "--updates-test" or "--download-test")
+        if (e.Args.Length >= 2 && e.Args[0] is "--self-test" or "--audit-test" or "--ui-test" or "--release-test" or "--updates-test" or "--download-test" or "--dungeon-ocr-test")
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             var destination = e.Args[1];
@@ -28,6 +29,9 @@ public partial class App : Application
                 {
                     case "--self-test":
                         await File.WriteAllTextAsync(destination, TestData(guide));
+                        break;
+                    case "--dungeon-ocr-test":
+                        await File.WriteAllTextAsync(destination, TestDungeonOcr(destination));
                         break;
                     case "--audit-test":
                         using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(42)))
@@ -130,7 +134,54 @@ public partial class App : Application
             throw new InvalidOperationException("0.988.0 yayın verisi veya güncel feribot rotası eksik.");
         TestReleaseDocument();
         TestRewardMetrics();
+        TestDungeonAnnouncements();
         return $"PASS · {guide.Entries.Length} rehber kaydı · {quests.Length} görev · {tms} güncel TM · {old} arşiv TM · {cases.Count + 1} arama ve GitHub sürüm verisi doğrulandı";
+    }
+
+    private const string DungeonOpening = "[Announcement] Server: A Crystal Cave has opened for one hour!\nAsk a Dungeon Scout: Route 34 (Johto), Route 201 (Sinnoh).";
+
+    private static void TestDungeonAnnouncements()
+    {
+        var notice = DungeonAnnouncement.Read("18:05 " + DungeonOpening).Single();
+        if (notice.Minutes != 60 || notice.Clock != "18:05" || notice.Locations != "Johto · Route 34 / Sinnoh · Route 201")
+            throw new InvalidOperationException("Dungeon duyurusundaki süre veya konum ayrıştırılamadı.");
+        if (DungeonAnnouncement.Read(DungeonOpening.Replace("(Johto)", "Vohto)")).Single().Locations != notice.Locations)
+            throw new InvalidOperationException("OCR birleşik parantez düzeltmesi çalışmadı.");
+
+        var named = DungeonAnnouncement.Read("[Announcement] Server: A Dark Den has opened for 35 minutes!\nAsk a Dungeon Scout: Pinwheel Forest (Unova).").Single();
+        if (named.Minutes != 35 || named.Locations != "Unova · Pinwheel Forest")
+            throw new InvalidOperationException("İsimli Dungeon haritası ayrıştırılamadı.");
+
+        foreach (var chat in new[] { "Player: " + DungeonOpening, DungeonOpening.Split(',')[0] + ",",
+            "[Announcement] Server: A Crystal Cave has closed.", DungeonOpening.Replace("Scout:", "Scout?") })
+            if (DungeonAnnouncement.Read(chat).Count != 0)
+                throw new InvalidOperationException("Geçersiz Dungeon duyurusu algılandı.");
+
+        var tracker = new DungeonAnnouncements();
+        var now = DateTimeOffset.UtcNow;
+        if (tracker.Observe([notice], now) is not null || tracker.Observe([notice, named], now.AddSeconds(3))?.Announcement != named
+            || tracker.Observe([notice, named], now.AddSeconds(6)) is not null)
+            throw new InvalidOperationException("Dungeon izleme ilk tarama veya yinelenen bildirim kontrolü başarısız.");
+    }
+
+    private static string TestDungeonOcr(string destination)
+    {
+        using var ocr = new DungeonOcr(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(destination))!, "ocr-test"));
+        using var bitmap = new Drawing.Bitmap(570, 210);
+        using (var graphics = Drawing.Graphics.FromImage(bitmap))
+        using (var font = new Drawing.Font("Segoe UI", 14, Drawing.GraphicsUnit.Pixel))
+        {
+            graphics.Clear(Drawing.Color.FromArgb(29, 33, 38));
+            graphics.TextRenderingHint = Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            graphics.DrawString("[Local] Player: Event Dungeon?", font, Drawing.Brushes.LightGray, 10, 20);
+            graphics.DrawString(DungeonOpening, font, Drawing.Brushes.LightGoldenrodYellow, 10, 43);
+        }
+
+        string chat = ocr.ReadText(bitmap);
+        var notice = DungeonAnnouncement.Read(chat).SingleOrDefault();
+        if (notice is null || notice.Title != "Crystal Cave" || notice.Minutes != 60 || notice.Locations != "Johto · Route 34 / Sinnoh · Route 201")
+            throw new InvalidOperationException($"Paketlenmiş OCR yanlış duyuru okudu.\n{chat}");
+        return $"PASS · Tek EXE ile yerel OCR · {notice.Title} · {notice.Locations}";
     }
 
     private static void TestRewardMetrics()

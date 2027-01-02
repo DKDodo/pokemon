@@ -38,6 +38,13 @@ jobs:
           $check = Start-Process -FilePath publish/PokemonMMO-Saha-Rehberi.exe -ArgumentList @('--self-test', ('"' + $report + '"')) -Wait -PassThru
           Get-Content $report
           if ($check.ExitCode -ne 0) { exit $check.ExitCode }
+      - name: Verify Dungeon OCR in the packaged executable
+        shell: pwsh
+        run: |
+          $report = Join-Path $env:RUNNER_TEMP 'saha-dungeon-test.txt'
+          $check = Start-Process -FilePath publish/PokemonMMO-Saha-Rehberi.exe -ArgumentList @('--dungeon-ocr-test', ('"' + $report + '"')) -Wait -PassThru
+          Get-Content $report
+          if ($check.ExitCode -ne 0) { exit $check.ExitCode }
       - uses: actions/upload-artifact@v4
         with:
           name: PokemonMMO-Saha-Rehberi-win-x64
