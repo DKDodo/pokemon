@@ -2,8 +2,9 @@
 
 PokémonMMO Godot sürümü için çevrimdışı aranabilen Türkçe Windows rehberi. [Windows x64 sürümleri](https://github.com/DKDodo/pokemon/releases)
 
-- 819 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
-- **Az Bilinenler** bölümünde 48 kayıt bulunur. Johto, Kanto ve Sinnoh için yedişer bulgu ve bölge başına bir para rotası ile bir nadir Pokémon av rotası yer alır. Fenomen IV’leri, Rock Smash ganimetleri, National Park yarışması, Raikou ve Entei takibi, EXP bonusları, Unown, Rotom ve Tetramon paketleri de bu bölümde bulunur.
+- 829 kayıt. Yetiştirme, IV ve Nature, Shiny, Ability, Charm, NPC yumurtaları ve reset takvimi, boss, raid, BP, ekonomi ve eşya konumları.
+- **Region Farm** bölümünde Johto, Kanto, Sinnoh ve Unova (Black 2) için konum, şart ve oranlarla yedişer bulgu yer alır. Her bölgenin bir para rotası ve bir nadir Pokémon av rotası vardır. Bölge filtresi ile istediğin turları açabilirsin.
+- **Az Bilinenler** bölümünde 21 kayıt bulunur. Fenomen IV’leri, Rock Smash ganimetleri, National Park yarışması, Raikou ve Entei takibi, EXP bonusları, Unown, Rotom ve Tetramon paketleri gibi mekanikleri kapsar.
 - Görevler bölümünde 261 ana hikâye, yan görev, ödül ilanı, etkinlik ve tesis kaydı. Başlangıç ve tamamlama adımları, bölge ve görev türü filtreleri.
 - Heart Scale alma konumları, Sinnoh Underground giriş rotaları ve kazıdan çıkabilen 58 eşya.
 - 268 güncel TM kaydı ve 0.938.0 arşivindeki 119 hareket. 0.988.0 rehber verisi, eski sürüm bilgileri sürüm filtresinde.
@@ -28,6 +29,6 @@ Ekrandaki duyurular yerel Tesseract OCR ile okunur. Ekran görüntüleri kaydedi
 
 ## Rehber ve sürüm bakımı
 
-'Data/guide.json' kayıtları, yayın notlarını ve denetim referansını içerir. 'Data/egg-route.json' farm ve bölge turlarını, 'Data/quests.json' görev adımlarını, 'Data/field-notes.json' Az Bilinenler kayıtlarını içerir. Bir oyun sürümü incelendiğinde ilgili kayıtların sürümünü ve kaynak açıklamasını güncelle. 'baseline' manifest, etkin paket sırası ve takip edilen veri değerleri doğrulandıktan sonra değişir.
+'Data/guide.json' kayıtları, yayın notlarını ve denetim referansını içerir. 'Data/egg-route.json' yumurta turlarını, 'Data/quests.json' görev adımlarını, 'Data/field-notes.json' Az Bilinenler kayıtlarını, 'Data/region-farm.json' bölgesel para ve av rotalarını içerir. Bir oyun sürümü incelendiğinde ilgili kayıtların sürümünü ve kaynak açıklamasını güncelle. 'baseline' manifest, etkin paket sırası ve takip edilen veri değerleri doğrulandıktan sonra değişir.
 
 Uygulama sürümünü 'SahaRehberi.csproj' içindeki 'Version' alanından artır. Windows EXE iş akışı ana dala gönderilen değişiklikleri derler, paketlenmiş aramayı test eder ve EXE’yi iş akışı çıktısı olarak saklar. Proje sürümüyle eşleşen bir 'v' etiketi veya ana dalda 'release' girdisiyle başlatılan iş akışı EXE’yi GitHub Releases’a ekler.

@@ -129,7 +129,17 @@ public partial class App : Application
             ["sinnoh route 209 spiritomb"] = "field-sinnoh-route-209-spiritomb",
             ["sinnoh great marsh yanma"] = "field-sinnoh-great-marsh-yanma",
             ["sinnoh para rotası"] = "field-sinnoh-money-route",
-            ["sinnoh nadir pokemon av rotası"] = "field-sinnoh-rare-hunt-route"
+            ["sinnoh nadir pokemon av rotası"] = "field-sinnoh-rare-hunt-route",
+            ["region farm"] = "region-farm",
+            ["unova nimbasa small court para"] = "field-unova-nimbasa-sports-cash",
+            ["unova icirrus ladislas nugget"] = "field-unova-collector-prices",
+            ["unova white treehollow victini meloetta"] = "field-unova-black-white-daily",
+            ["unova route 5 minccino skill link"] = "field-unova-grotto-hidden-ability",
+            ["unova perşembe mandibuzz"] = "field-unova-route-4-mandibuzz",
+            ["unova pwt volcarona"] = "field-unova-relic-passage-volcarona",
+            ["unova rood zorua"] = "field-unova-driftveil-zorua",
+            ["unova para rotası"] = "field-unova-money-route",
+            ["unova nadir pokemon av rotası"] = "field-unova-rare-hunt-route"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -157,9 +167,19 @@ public partial class App : Application
         if (search.Find("", "Görevler", "", questKind: "Guardian", region: "Sinnoh").Count != 8)
             throw new InvalidOperationException("Görev türü ve bölge filtresi yanlış kayıtları içeriyor.");
         var fieldNotes = search.Find("", "Az Bilinenler", guide.Baseline.Version);
-        if (fieldNotes.Count != 48 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
+        if (fieldNotes.Count != 21 || fieldNotes.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source))
             || !guide.Featured.Contains("field-notes"))
             throw new InvalidOperationException("Az Bilinenler kategorisi veya ana sayfa bağlantısı eksik.");
+        var farm = search.Find("", "Region Farm", guide.Baseline.Version);
+        if (farm.Count != 37 || !guide.Featured.Contains("region-farm")
+            || farm.Any(entry => entry.Details.Length == 0 || string.IsNullOrWhiteSpace(entry.Source)))
+            throw new InvalidOperationException("Region Farm kataloğu veya ana sayfa bağlantısı eksik.");
+        foreach (var region in new[] { "Johto", "Kanto", "Sinnoh", "Unova" })
+        {
+            var regionalFarm = search.Find("", "Region Farm", guide.Baseline.Version, region: region);
+            if (regionalFarm.Count != 9 || regionalFarm.Count(entry => entry.Id.EndsWith("-route")) != 2)
+                throw new InvalidOperationException($"Region Farm bölge kayıtları veya rotaları eksik. {region}");
+        }
         var server = Version.Parse(guide.Baseline.Version);
         if (Audit.InstalledStatus("0.938.0", server) != "Oyun güncellemesi var"
             || Audit.InstalledStatus(guide.Baseline.Version, server) != "Kurulu oyun sürümü sunucuyla aynı"

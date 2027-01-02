@@ -1,0 +1,580 @@
+[
+  {
+    "id": "region-farm",
+    "title": "Region Farm · bölgeye göre para ve av rotaları",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Johto, Kanto, Sinnoh ve Unova için konumlar, açılma şartları, kazançlar ve karşılaşma oranları.",
+    "details": [
+      "Johto · Nugget rövanşları, Goldenrod pazartesi dükkânı, Safari, Ditto ve Rock Smash fosilleri.",
+      "Kanto · Günlük para turu, Saffron Dojo takvimi, Fuchsia Safari, Silph Co. Lapras ve Snorlax.",
+      "Sinnoh · Seven Stars Restaurant, Iron Island Star Piece’leri, Gible, Drifloon, Spiritomb ve Yanma.",
+      "Unova (Black 2) · Nimbasa spor sahaları, Icirrus ve Undella koleksiyoncuları, iki günlük tesis, Hidden Grotto, Mandibuzz, Volcarona ve Zorua.",
+      "Bölge filtresinden hedefini seç. Para rotası ve Nadir Pokémon av rotası kayıtları durakları oyun ilerleyişine göre sıralar."
+    ],
+    "terms": "region farm bölgesel farm para rotası nadir pokemon av rotası johto kanto sinnoh unova",
+    "source": "0.988.0 · REA paket envanteri, etkin oyun kodu ve harita verileri"
+  },
+  {
+    "id": "field-johto-derek-nugget",
+    "title": "Johto · Derek’ten garantili Nugget",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 39’da Derek ile günlük rövanş yap. İlk uygun rövanş ve sonraki üç günlük döngülerde Nugget %100. Poké Mart satış fiyatı ₽5.000.",
+    "details": [
+      "Moomoo Farm yolunda Route 39 (22, 43) konumundaki Pokéfan Derek’i önce normal savaşta yen. Günlük reset geçince kendisiyle tekrar konuş. Savaş başına taban ₽432. Uygun daha güçlü takım açıldığında ödeme yükselir.",
+      "Nugget ilk rövanş galibiyetinde ve son hediyeden üç günlük reset sonra kazanılan ilk rövanşta gelir. Normal rövanş parası her günlük galibiyette verilir.",
+      "Yakın duraklar Route 34 · Gina (14, 45), ₽192 ve Leaf Stone. Route 36 · Alan (49, 24), ₽408 ve Fire Stone. Route 38 · Dana (33, 2), ₽456 ve Thunder Stone. Route 42 · Tully (67, 15), ₽608 ve Water Stone. Taşlar aynı üç reset döngüsünde garantili.",
+      "Partide Amulet Coin veya Luck Incense taşıyan bir Pokémon, rövanş parasını ×2 yapar. Aktif Money Charm para ödülünü ayrıca %20 artırır."
+    ],
+    "terms": "Johto derek route 39 nugget moomoo farm rövanş 3 gün 5000 para gina alan dana tully amulet coin",
+    "source": "Game/daily_rebattles.gdc · Game/buff_charms.gdc · WorldData/SoulSilver/johto_violet_trainers.json · WorldData/item_resale.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-bargain-shop",
+    "title": "Johto · Pazartesi dükkânından ₽1.200 kâr",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Goldenrod Tunnel B1F, Bargain Shop (10, 17). UTC pazartesisi, oyun saatiyle 04.00–09.59. Ürün başına bir adet.",
+    "details": [
+      "Goldenrod’daki yeraltı geçidi girişlerinden birini kullan ve B1F’te Bargain Shop’a git. Dükkân, Team Rocket’ın geçidi kapattığı hikâye aşamasında görünmez.",
+      "Nugget ₽4.500 → ₽5.000, Pearl ₽650 → ₽700, Big Pearl ₽3.500 → ₽3.750, Stardust ₽900 → ₽1.000, Star Piece ₽4.600 → ₽4.900.",
+      "Beş ürünün alış toplamı ₽14.150, normal Poké Mart satış toplamı ₽15.350. Stok varsa fiyat farkı garanti. Düşük sermayeyle Nugget ₽500, Star Piece ₽300 kâr bırakır."
+    ],
+    "terms": "Johto goldenrod tunnel underground bargain shop pazartesi monday 1200 nugget pearl stardust para",
+    "source": "Game/goldenrod_underground.gdc · Game/item_prices.gdc · WorldData/item_resale.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-catch-and-show",
+    "title": "Johto · Avla veya Pokémon göster, ₽1.500 al",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Olivine’da dört yakalamaya, Goldenrod’da Lv.25+ Normal tipi bir Pokémon göstermeye günlük ₽1.500 ve 215 Trainer EXP.",
+    "details": [
+      "Olivine · Sailor Brine (13, 35). En az 3 Johto rozetiyle Sea Census görevini ava çıkmadan al. Sonra 4 Pokémon yakala ve Brine’a dön.",
+      "Goldenrod · Lass Bella (68, 45). En az 2 Johto rozetiyle Show-and-Tell görevini al. Partindeki Lv.25 veya üzeri Normal tipi bir Pokémon’u göster.",
+      "Her görev ayrı günlük hak kullanır. Koşulları tamamlayıp teslim ettiğinde ödül garantidir."
+    ],
+    "terms": "Johto olivine sea census brine dört pokemon goldenrod bella show and tell günlük 1500 para görev",
+    "source": "Game/daily_bosses.gdc · WorldData/game_tuning.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-dratini-early",
+    "title": "Johto · Erken Dratini ve Ditto",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Goldenrod Game Corner’da 2.100 Coin karşılığında garantili Lv.15 Dratini. Route 34 çiminde Lv.10 Ditto %18,25.",
+    "details": [
+      "Goldenrod’da (63, 40) kapısından Game Corner’a gir. Mr. Game (7, 5) ücretsiz Coin Case verir. Voltorb Flip ile 2.100 Coin biriktir ve Clerk Barton (11, 5) ile konuş. Aynı tezgahta Lv.15 Abra 200 Coin.",
+      "Voltorb sayısı sıfır olan satır veya sütun güvenlidir. Puan ve Voltorb sayısının toplamı 5 olan satır veya sütunda ×2 veya ×3 kartı yoktur.",
+      "Yetiştirme için Route 34 çiminde Lv.10 Ditto’nun taban payı %18,25. Goldenrod’un kuzeyindeki Route 35’te %10,04. Yüzdeler Swarm ve aktif karşılaşma bonusları hariçtir."
+    ],
+    "terms": "Johto goldenrod game corner clerk barton mr game voltorb flip dratini 2100 abra ditto route 34 route 35",
+    "source": "Game/game_corner.gdc · Game/wild_rarity.gdc · WorldData/SoulSilver/game_corner.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-safari-habitats",
+    "title": "Johto · Safari’de hedef habitat ve saat",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Peak’te Flash Fire liderle Magmar %55. Forest’ta Misdreavus ve Swamp’ta Murkrow gece %30. Mountain’da gündüz Larvitar %10.",
+    "details": [
+      "Fog Badge ve Surf ile Olivine → Route 40–41 → Cianwood → Cliff Edge Gate → Route 47–48 → Safari Zone. Adair (4, 4) giriş için ₽2.000 alır. 350 karşılaşma hakkı ve kendi Poké Ball’larınla girersin.",
+      "Warden Baoba (7, 12) Geodude görevini verir. İlk testi tamamlayınca Area Customizer (10, 7) açılır. Hedef habitatı alt orta yuvaya koyarak girişe bağla.",
+      "Peak · Magmar oyun saatiyle 05.00–20.59 arası %10. Partinin ilk sırasında Flash Fire yetenekli Vulpix ile %55. Vulpix Route 36 çiminde bulunur.",
+      "Forest · Misdreavus ve Swamp · Murkrow, oyun saatiyle 21.00–04.59 arası %30. Diğer saatlerde %10. Wasteland · Kangaskhan 05.00–20.59 arası %20, gece tabloda yok.",
+      "Mountain · Larvitar 05.00–20.59 arası %10, gece tabloda yok. Aynı saatlerde tam Lv.17 lider ve Repel ile açılan savaşların %25’i Larvitar olur. Arka arkaya düşen düşük seviyeli çekilişler savaşa dönüşmez."
+    ],
+    "terms": "Johto cianwood safari route 47 48 baoba flash fire magmar larvitar misdreavus murkrow kangaskhan gece habitat repel",
+    "source": "Game/johto_safari.gdc · Game/field_abilities.gdc · Game/wild_time.gdc · WorldData/SoulSilver/safari_zone.json",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-shuckie-150",
+    "title": "Johto · Kirk’in Shuckle’ını dostlukla al",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Kirk, Lv.20 Shuckie verir. Bir sonraki UTC gününde en az 150 dostlukla iade etme seçeneğini seçersen Shuckie sende kalır.",
+    "details": [
+      "Cianwood · Kirk’s House giriş (10, 47), içeride Kirk (5, 5). Partinde boş yer aç ve Look after Shuckie seçeneğini seç.",
+      "Dostluğu en az 150’ye çıkar. Bir sonraki UTC gününe geçince Shuckie partindeyken Kirk ile konuş ve Give Shuckie back seçeneğini seç. Bu dostlukta kalması garantidir. Daha düşük dostlukta Kirk onu geri alabilir.",
+      "Kendi Shuckle’ını yakalamak için Cianwood’un kuzeyindeki beş Rock Smash kayasını dene. Lv.23–28 Shuckle, Repel kapalıyken kaya başına %6. Beş denemede en az bir karşılaşma yaklaşık %26,61."
+    ],
+    "terms": "Johto cianwood kirk shuckie shuckle 150 friendship dostluk rock smash 6 kaya",
+    "source": "Game/npc_trades.gdc · Game/underground_dig.gdc · Game/hm_field.gdc · WorldData/SoulSilver/rock_smash.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-rock-fossils",
+    "title": "Johto · Rock Smash ile fosil, Pearl ve Big Pearl",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Ruins of Alph’ta Dome Fossil %7 ve Old Amber %3,5. Cliff Cave’de Root Fossil ve Pearl %7, Big Pearl %3,5. Oranlar belirtilen düzenle kaya başınadır.",
+    "details": [
+      "Route 36 · Hiker Denny (74, 22), HM06 Rock Smash verir. Saha kullanımı için Zephyr Badge ve Rock Smash bilen Pokémon gerekir. Kayalar günlük resetle geri gelir.",
+      "Ruins of Alph dış alanındaki beş kaya (8, 6), (7, 7), (10, 8), (1, 16), (0, 17). Lv.15+ lider ve Repel ile Geodude savaşlarını ele. Liderde Serene Grace veya Super Luck olsun. Takipçin Rock Smash’i kullanan Pokémon ile aynı türde olsun.",
+      "Cliff Cave · Cianwood → Cliff Edge Gate → Route 47, altı kaya (29, 3), (28, 13), (25, 2), (25, 3), (24, 11), (28, 11). Lv.32+ lider ve Repel ile Krabby ve Kingler savaşlarını ele. Liderde Keen Eye, Suction Cups veya Magnet Pull ve aynı takipçi düzeniyle Root Fossil %7, Pearl %7, Big Pearl %3,5.",
+      "Normal Poké Mart Pearl için ₽700, Big Pearl için ₽3.750 verir. Dome Fossil → Kabuto, Old Amber → Aerodactyl, Root Fossil → Lileep. Fosilleri Kanto · Cinnabar Pokémon Lab veya Sinnoh · Oreburgh Mining Museum’da canlandırabilirsin."
+    ],
+    "terms": "Johto ruins of alph cliff cave rock smash dome fossil old amber root fossil kabuto aerodactyl lileep pearl big pearl repel hiker denny",
+    "source": "Game/hm_field.gdc · Game/usable_items.gdc · Game/field_items.gdc · Game/firered_cinnabar.gdc · WorldData/SoulSilver/rock_smash.json · WorldData/item_resale.json",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-money-route",
+    "title": "Johto · Para rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Goldenrod ve Route 34’ten başla. Olivine yolu açılınca Route 38–39 rövanşları ve Brine’ın yakalama görevini birleştir.",
+    "details": [
+      "1. İki Johto rozetiyle Goldenrod · Lass Bella (68, 45) için Lv.25+ Normal tipi göster. ₽1.500. Route 34 · Gina (14, 45) ile uygun rövanşı yap. Taban ₽192 ve hediye gününde Leaf Stone.",
+      "2. Yol açılınca Ecruteak’ten batıya çık. Route 38 · Dana (33, 2) → Route 39 · Derek (22, 43) → Olivine · Brine (13, 35). Üç rozetle Brine’a dört yakalama teslim et. Bu üç durak taban ₽2.388 ve Nugget gününde toplam ₽7.388 verir.",
+      "3. Pazartesi ve oyun saatiyle 04.00–09.59 arasında Goldenrod Bargain Shop (10, 17) uğrağına yer aç. Beş ürünün tamamında ₽1.200 satış farkı.",
+      "4. Cianwood tarafına geçtiğinde Cliff Cave’e girip Pearl ve Big Pearl şansını kullan. Günlük rövanş ve görevler resetten sonra, Derek’in Nugget hediyesi üç reset sonra açılır."
+    ],
+    "terms": "Johto johto para rotası para farmı goldenrod route 38 route 39 olivine brine dana derek nugget",
+    "source": "Game/daily_rebattles.gdc · Game/goldenrod_underground.gdc · Game/daily_bosses.gdc · WorldData/game_tuning.json · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-johto-rare-hunt-route",
+    "title": "Johto · Nadir Pokémon av rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Surf öncesi Goldenrod → Route 34 → Ruins of Alph. Surf açılınca Cianwood → Route 47–48 → Safari.",
+    "details": [
+      "1. Goldenrod Game Corner’da 2.100 Coin ile Lv.15 Dratini al. Route 34 çiminde %18,25 taban payla Ditto ara. Route 36’da Flash Fire Vulpix alırsan Safari’de Magmar avına hazır olursun.",
+      "2. Zephyr Badge ve HM06 ile Ruins of Alph kayalarına uğra. Lv.15+ lider, Repel, Serene Grace veya Super Luck ve uygun takipçiyle Dome Fossil %7, Old Amber %3,5.",
+      "3. Fog Badge ve Surf açılınca Olivine’da Brine’ın görevini al. Cianwood’da Kirk ile konuş, sonra Cliff Edge Gate → Route 47–48 → Safari Zone.",
+      "4. Oyun gündüzünde Peak’te Flash Fire ile Magmar %55 veya Mountain’da Larvitar %10. Oyun gecesinde Forest’ta Misdreavus ya da Swamp’ta Murkrow %30. Dört yakalama tamamlanınca Olivine’a dön."
+    ],
+    "terms": "Johto johto nadir pokemon av rotası dratini ditto shuckle safari magmar larvitar fosil",
+    "source": "Game/game_corner.gdc · Game/hm_field.gdc · Game/johto_safari.gdc · Game/npc_trades.gdc · world.ready",
+    "region": "Johto"
+  },
+  {
+    "id": "field-kanto-daily-cash",
+    "title": "Kanto · Beş günlük görevden ₽7.600",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Günlük görevlerin her birinde ödül garantili. İki rozetle ilk üç durak ₽3.100, bütün duraklar ₽7.600.",
+    "details": [
+      "Viridian · Camper Theo (37, 40), rozet şartı yok. Önce görevi al, sonra 2 Pokémon yakala. ₽800 ve 175 Trainer EXP.",
+      "Cerulean · Swimmer Marina (26, 38), 1 Kanto rozeti. Partindeki Water tipi bir Pokémon’u göster. ₽800 ve 175 Trainer EXP.",
+      "Vermilion · Fisherman Hal (14, 9), 2 Kanto rozeti. Önce görevi al, sonra olta ile 3 Pokémon karşılaşması başlat. ₽1.500 ve 215 Trainer EXP.",
+      "Celadon · Coach Rex (50, 15), 3 Kanto rozeti. Görev açıkken 8 vahşi Pokémon yen. ₽1.500 ve 215 Trainer EXP.",
+      "Cinnabar Island · Sage Ignatius (17, 25), 6 Kanto rozeti. Görev açıkken partine toplam 6 seviye kazandır. ₽3.000 ve 260 Trainer EXP. Ödül için ilgili NPC’ye dön."
+    ],
+    "terms": "Kanto günlük görev para kasma viridian theo marina hal fishing derby coach rex cinnabar ignatius 7600",
+    "source": "Game/daily_bosses.gdc · WorldData/game_tuning.json · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-amulet-coin",
+    "title": "Kanto · 40 türde garantili Amulet Coin",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 16 Gatehouse üst katında Aide Apollo (8, 6). Pokédex’te 40 farklı yakalanmış tür varsa tek seferlik Amulet Coin garantili.",
+    "details": [
+      "Celadon’un batısına, Route 16’ya çık. Kuzey gatehouse’un üst katındaki Aide Apollo ile konuş. Pokédex’te yakalanmış olarak işaretli en az 40 tür gerekir.",
+      "Bir Pokémon’a Amulet Coin takıp partide tut. Uygun normal trainer savaşlarında ve Dojo rövanşlarında para ×2. Luck Incense aynı işlevi görür. Money Charm uygun ödülü ayrıca %20 artırır."
+    ],
+    "terms": "Kanto amulet coin route 16 gatehouse oak aide apollo 40 tür para iki kat money charm",
+    "source": "Game/firered_townsfolk.gdc · Game/johto_violet.gdc · Game/daily_rebattles.gdc · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-dojo-calendar",
+    "title": "Kanto · Saffron Dojo’nun para günleri",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "16 Johto ve Kanto rozeti ile Kanto Şampiyonu olduktan sonra Saffron Fighting Dojo. Günde 4–5 lider. Cumartesi ₽37.080 taban, para eşyası ve charm ile ₽88.992.",
+    "details": [
+      "Saffron City · Yan yana iki spor salonundan Fighting Dojo’ya gir. İçeride (7, 12) yönünden günlük liderlere git. Her lider bulunduğu gün bir kez para verir.",
+      "Pazartesi · Bugsy, Whitney, Jasmine, Chuck · ₽27.840 taban. Salı · Falkner, Clair, Brock, Misty, Erika · ₽34.560. Çarşamba · Bugsy, Morty, Lt. Surge, Janine, Blue · ₽35.040.",
+      "Perşembe · Whitney, Brock, Sabrina, Blaine · ₽27.600. Cuma · Pryce, Jasmine, Misty, Lt. Surge, Erika · ₽35.160. Cumartesi · Chuck, Clair, Janine, Blaine, Blue · ₽37.080. Pazar · Falkner, Morty, Pryce, Sabrina · ₽27.120.",
+      "En yüksek üç gün Cumartesi, Cuma, Çarşamba. Ödül garantili. Amulet Coin veya Luck Incense ve Money Charm ile bu günler sırasıyla ₽88.992, ₽84.384, ₽84.096. Haftanın tüm uygun galibiyetleri ₽224.400 taban veya iki bonusla ₽538.560."
+    ],
+    "terms": "Kanto saffron fighting dojo lider gym rematch rövanş 16 rozet cumartesi kanto champion para 88992",
+    "source": "Game/hgss_leaders.gdc · Game/daily_rebattles.gdc · Game/kanto_opening.gdc · WorldData/SoulSilver/johto_violet_trainers.json",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-safari-rare-grass",
+    "title": "Kanto · Fuchsia Safari’de nadir çim türleri",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Merkez’de Scyther %11,79. Kuzey’de Chansey ve Tauros ayrı ayrı %1,09. Batı’da Kangaskhan %2,16.",
+    "details": [
+      "Fuchsia’nın kuzeyinden Safari Zone girişine git. Girişte Attendant Arrow (6, 10) ile konuş. ₽1.000 ücret, 350 vahşi karşılaşma ve kendi Poké Ball’larını kullanma hakkı.",
+      "Merkez çiminde Lv.23 Scyther %11,79, Lv.23 Chansey %0,94. Merkezden (25, 5) kuzeye geç. Kuzey’de Lv.26 Chansey ve Lv.28 Tauros ayrı ayrı %1,09.",
+      "Merkezden (8, 17) batıya geç. Batı’da Lv.28 Kangaskhan %2,16 ve Lv.25 Tauros %0,87. Doğu’da Lv.25 Kangaskhan %2,14 ve Lv.28 Scyther %10,68.",
+      "Oranlar oyunun nadirlik ağırlıkları uygulandıktan sonraki taban tür paylarıdır. Merkez’de (24, 15) konumundaki görünür Nugget bir defa alınır. Normal Poké Mart’ta ₽5.000, ilk giriş ücretinden sonra ₽4.000 kalır."
+    ],
+    "terms": "Kanto fuchsia kanto safari zone north west merkez kuzey batı scyther chansey tauros kangaskhan nugget",
+    "source": "Game/firered_safari.gdc · Game/wild_rarity.gdc · Game/safari_limit.gdc · maps/firered/safari_*.json · WorldData/item_resale.json",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-safari-dragon-fishing",
+    "title": "Kanto · Super Rod ile Dratini ve Dragonair",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Fuchsia Safari göletlerinde Super Rod ile çıkan Pokémon’ların %6,76’sı Dratini, %2,70’i Dragonair. Suction Cups veya Sticky Hold ısırma şansını %50’den %75’e çıkarır.",
+    "details": [
+      "Route 12 · Fishing Brother House, içeride Padraig (5, 5). Olta teklifine evet diyerek ücretsiz Super Rod al.",
+      "Fuchsia Safari’nin Merkez, Doğu, Kuzey ve Batı alanlarındaki göletlerden herhangi birinde Super Rod kullan. Dratini Lv.15–25, Dragonair Lv.25–35. Olta karşılaşması başına tür payları sırasıyla %6,76 ve %2,70.",
+      "Suction Cups veya Sticky Hold lideriyle, ısırığı zamanında yakalarsan Dratini şansı geçerli atış başına yaklaşık %3,38’den %5,07’ye, Dragonair %1,35’ten %2,03’e çıkar. Olta savaşında yakalamak için Lure Ball kullanabilirsin."
+    ],
+    "terms": "Kanto super rod route 12 padraig fuchsia safari dratini dragonair suction cups sticky hold olta lure ball",
+    "source": "Game/firered_kanto.gdc · Game/firered_safari.gdc · Game/field_abilities.gdc · Game/wild_rarity.gdc · maps/firered/safari_*.json",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-silph-lapras",
+    "title": "Kanto · Silph Co. 7F’te garantili Lapras",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Saffron · Silph Co. 7F · Employee Akeem (0, 7). Bir defa ücretsiz ve garantili Lv.25 Lapras.",
+    "details": [
+      "Celadon Mansion’dan Tea alıp Saffron kapısını aç. Silph Co.’ya girip hikâye sırasında 7F’te rakibinin bulunduğu koridora ulaş. Team Rocket ilerleyişindeki rakip savaşından sonra yakınındaki Employee Akeem ile konuş.",
+      "Partinde veya PC’de yer aç. Çalışan sana bir kez Lv.25 Lapras verir. Poké Ball gerekmez."
+    ],
+    "terms": "Kanto lapras silph co 7f saffron employee akeem tea rakip ücretsiz hediye 25",
+    "source": "Game/firered_silph.gdc · Game/firered_kanto.gdc · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-snorlax-two",
+    "title": "Kanto · Poké Flute ile iki Snorlax",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "FireRed Kanto hikâyesinde Route 12 ve Route 16’da birer garantili Lv.30 Snorlax karşılaşması var.",
+    "details": [
+      "Celadon Rocket Hideout’tan Silph Scope’u al. Lavender Pokémon Tower’ın üst katında Mr. Fuji’yi kurtar ve Volunteer Pokémon House’da onunla konuşup Poké Flute’u al.",
+      "Güneyde Route 12 (18, 50) veya Celadon’un batısında Route 16 East (8, 21). Uyuyan Snorlax’la konuşup flüt çalmayı onayla. Her konum bir Lv.30 Snorlax savaşı açar.",
+      "Karşılaşma garantili. Savaş yakalama, kaçış, yenilgi veya Snorlax’ın bayılmasıyla bittiğinde o konumun hakkı kapanır. Gitmeden önce yeterli top al."
+    ],
+    "terms": "Kanto snorlax poke flute pokeflute route 12 route 16 east mr fuji lavender silph scope statik 30",
+    "source": "Game/firered_snorlax.gdc · Game/firered_rockets.gdc · Game/firered_kanto.gdc · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-money-route",
+    "title": "Kanto · Para rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "İlk iki rozetle Viridian → Cerulean → Vermilion, garantili ₽3.100. Üçüncü rozetle Celadon, altıncıyla Cinnabar ekle. Şampiyonluk sonrası en yüksek Dojo günü Cumartesi.",
+    "details": [
+      "1. Viridian · Theo (37, 40) görevini al ve iki Pokémon yakala. Cerulean · Marina’ya (26, 38) Water tipi bir Pokémon göster. Vermilion · Hal (14, 9) görevini alıp üç kez olta karşılaşması başlat. Üç görev ₽3.100.",
+      "2. Üç Kanto rozetiyle Celadon · Rex (50, 15) için 8 vahşi Pokémon yen. Altı rozetle Cinnabar · Ignatius (17, 25) için partine toplam 6 seviye kazandır. Bütün günlük görevler ₽7.600.",
+      "3. Pokédex 40 yakalanmış türe ulaşınca Route 16 Gatehouse üst katı · Apollo (8, 6). Amulet Coin’i bir parti Pokémon’una tak.",
+      "4. Kanto Şampiyonu ve 16 rozetle Saffron Fighting Dojo. Cumartesi ₽37.080, cuma ₽35.160, çarşamba ₽35.040 taban. Para eşyası ve Money Charm ile sırasıyla ₽88.992, ₽84.384, ₽84.096."
+    ],
+    "terms": "Kanto kanto para rotası günlük para farmı viridian cerulean vermilion celadon cinnabar saffron dojo",
+    "source": "Game/daily_bosses.gdc · Game/hgss_leaders.gdc · Game/daily_rebattles.gdc · WorldData/game_tuning.json · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-kanto-rare-hunt-route",
+    "title": "Kanto · Nadir Pokémon av rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Lavender → Route 12 → Fuchsia Safari. Saffron açılınca garantili Lapras, Route 16’dan ikinci Snorlax eklenir.",
+    "details": [
+      "1. Lavender’da Mr. Fuji’den Poké Flute al. Route 12 (18, 50) üzerinde Lv.30 Snorlax’ı uyandır. Aynı rotadaki Fishing Brother House’da Padraig’den (5, 5) Super Rod al.",
+      "2. Fuchsia Safari’ye ₽1.000 ile gir. Merkez çiminde Scyther %11,79. Kuzey’de Chansey ve Tauros ayrı ayrı %1,09. Batı’da Kangaskhan %2,16. Merkez’deki (24, 15) Nugget’ı ilk ziyarette al.",
+      "3. Safari göletlerinde Super Rod ile Dratini %6,76 ve Dragonair %2,70. Suction Cups veya Sticky Hold lideri ısırma şansını %75’e çıkarır.",
+      "4. Saffron · Silph Co. 7F, Employee Akeem (0, 7) garantili Lv.25 Lapras verir. Celadon’un batısında Route 16 East (8, 21) ikinci Lv.30 Snorlax için hazır ol."
+    ],
+    "terms": "Kanto kanto nadir pokemon av rotası snorlax safari lapras dratini dragonair scyther chansey tauros kangaskhan",
+    "source": "Game/firered_snorlax.gdc · Game/firered_silph.gdc · Game/firered_safari.gdc · Game/firered_kanto.gdc · world.ready",
+    "region": "Kanto"
+  },
+  {
+    "id": "field-sinnoh-amity-amulet-coin",
+    "title": "Sinnoh · Amity Square’de ücretsiz Amulet Coin",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Hearthome’daki Amity Square’in (41, 9) karesinde bir defalık garantili Amulet Coin. Taşıyan Pokémon partideyken uygun savaş parası ×2.",
+    "details": [
+      "Hearthome City’nin kuzeydoğusunda (52, 11) kapısından geç. Giriş binasından kuzeye devam ederek Amity Square’in doğu kapısına çık. Başlangıç Pokémon’unu partine alabilirsin.",
+      "Parkın kuzeydoğusunda (41, 9) karesindeki görünür item topunu al. Doğu duvarındaki kulübenin (52, 26) geçidi seni (47, 11) yakınına taşır.",
+      "Amulet Coin’i bir parti Pokémon’una tak. Seven Stars Restaurant çiftlerinde taban para ×2. Parayı artıran Money Charm da aktifse aynı ödül yaklaşık ×2,4."
+    ],
+    "terms": "sinnoh hearthome amity square amulet coin 41 9 para gezinti parkı",
+    "source": "Game/sinnoh_parks.gdc · Game/held_items.gdc · Game/studio_trainers.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-seven-stars-cash",
+    "title": "Sinnoh · Seven Stars Restaurant’ta beş günlük çift savaş",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Valor Lakefront Restaurant’ta günlük beş masa. Taban toplam ₽10.560–11.360, Amulet Coin ve Money Charm ile ₽25.344–27.264.",
+    "details": [
+      "Valor Lakefront · (34, 54) kapısından Seven Stars Restaurant’a gir. İki savaşabilir Pokémon’u ilk sıralara al. Açık masalardan birindeki iki kişiden biriyle konuşman çift savaşı başlatır.",
+      "Her UTC gününde dokuz masadan beşi açılır. Belirli bir masanın seçilme payı 5/9, yaklaşık %55,56. Her masa bulunduğu gün tek galibiyet öder. Takımlar Lv.24–31 aralığında.",
+      "Masa başı taban ₽2.080–2.480. En yüksek tek ödeme içerideki Henri (4, 11) veya Marisela (6, 11) masasında ₽2.480. İki para bonusuyla aynı masa ₽5.952.",
+      "Beş açık masanın tüm galibiyetleri ₽10.560–11.360 taban. Amulet Coin veya Luck Incense ile ₽21.120–22.720. Üstüne Money Charm aktifse ₽25.344–27.264."
+    ],
+    "terms": "sinnoh valor lakefront seven stars restaurant çift savaş double battle günlük para henri marisela 27264",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · Game/studio_trainers.gdc · Game/held_items.gdc · Game/buff_charms.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-iron-island-star-pieces",
+    "title": "Sinnoh · Iron Island’da geri gelen Star Piece’ler",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Dört gizli Star Piece ilk turda toplam ₽19.600. Hepsini topladıktan sonraki her UTC gününde bir veya iki konum yenilenir, ₽4.900–9.800.",
+    "details": [
+      "Canalave Gym’de Byron’ı yenip Mine Badge’i al. Canalave City iskelesinde Sailor Udo (24, 50) ile Iron Island’a geç. Adada (21, 9) mağara kapısından gir.",
+      "İlk odada sağdaki (8, 3) merdiveninden C1 odasına in. Star Piece (11, 9). C1’deki (16, 26) merdiveniyle küçük yan odaya geç, Star Piece (12, 17).",
+      "C1’e dönüp (6, 26) merdivenini kullan. Riley’nin bulunduğu büyük odada Star Piece (29, 29) ve (14, 31). Görünür top yerine gizli eşya karesinde etkileşime gir.",
+      "Bir Star Piece normal Poké Mart’ta ₽4.900. Dört konum her UTC gününde iki kez eşit ağırlıkla çekiliyor. Konum başına yeniden belirme şansı %43,75. Dördü de önceki gün alınmışsa bir konumun dönme payı %25, iki ayrı konumun dönme payı %75. Günlük ortalama satış karşılığı ₽8.575.",
+      "Riley’nin odasında Galactic ikilisini yenersen Riley (34, 3) bir kez garantili Riolu yumurtası verir. Para turunda hikâyen uygunsa aynı uğrakta al."
+    ],
+    "terms": "sinnoh canalave iron island star piece 19600 8575 starpiece gizli eşya hazine para farmı mine badge riley",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · WorldData/Sinnoh/hidden_items.json · WorldData/item_resale.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-wayward-gible",
+    "title": "Sinnoh · Wayward Cave’in gizli kolunda Gible",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 206’da Cycling Road altındaki gizli girişten Wayward Cave alt katına in. Gible Lv.17–20, taban karşılaşma payı %3,70.",
+    "details": [
+      "Route 206’nın çimlik alt yoluna geç. Bisiklet yolunun altındaki gizli kapı (11, 35) konumunda. Buradan girdiğinde ilk mağara odasında (30, 54) civarına çıkarsın.",
+      "İçeride sola yönelip (28, 54) merdiveninden alt kata in. Gible bu katta Lv.17, 19 veya 20 olarak açılan normal savaşların yaklaşık %3,70’ini oluşturur.",
+      "Tam Lv.20 lider ve Repel ile açılan savaşların %4’ü Gible olur. Daha çok Gible denemesi yapmak için Repel’i kapalı tut ve Illuminate, Arena Trap veya No Guard lideriyle uygun adım başına daha sık karşılaşma dene."
+    ],
+    "terms": "sinnoh wayward cave route 206 gible garchomp gizli giriş alt kat 11 35 3,70 repel cycling road",
+    "source": "Game/wild_rarity.gdc · Game/usable_items.gdc · Game/encounter_rate.gdc · Network/world_session.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-windworks-drifloon",
+    "title": "Sinnoh · Cuma günü garantili Drifloon",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Valley Windworks dışarıda (17, 20). Mars yenildikten sonra UTC cuma gününde bir garantili Lv.15 Drifloon savaşı.",
+    "details": [
+      "Floaroma Town’dan doğuya çık. Valley Windworks içindeki Galactic Commander Mars’ı yenerek hikâye bayrağını aç.",
+      "UTC cuma gününde Windworks binasının önündeki Drifloon (17, 20) ile konuş. Türkiye saatiyle cuma 03.00–cumartesi 02.59 arasında görünür.",
+      "Karşılaşma Lv.15 ve %100. Oyun cuma hakkını savaşı başlatırken işaretler. Takımını iyileştirip yeterli topu aldıktan sonra konuş."
+    ],
+    "terms": "sinnoh valley windworks floaroma drifloon mars cuma friday 17 20 guaranteed 15",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-route-209-spiritomb",
+    "title": "Sinnoh · Odd Keystone ile garantili Spiritomb",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 209’da çantadan bir Odd Keystone kullanınca garantili Lv.25 Spiritomb savaşı açılır. Tüketilen taş başına bir deneme.",
+    "details": [
+      "Hearthome Gym’de Relic Badge’i al. Hikâye ödül zinciri bir Odd Keystone verir. Twinleaf Town’da (11, 29) karesinde bir gizli Odd Keystone daha var. Yeraltı eşya takasçılarında da 8 Prism Sphere karşılığında stoğa girebilir.",
+      "Hearthome’un doğusundaki Route 209’a çık. Kırık kule rotasındayken çantadan Odd Keystone kullan. Takımda savaşabilir Pokémon varsa Lv.25 Spiritomb karşılaşması %100.",
+      "Her açılan savaş bir Odd Keystone tüketir. İlk savaşa yeterli top ve durum etkisi uygulayabilecek bir Pokémon ile gir."
+    ],
+    "terms": "sinnoh spiritomb route 209 odd keystone hallowed tower relic badge twinleaf prism sphere",
+    "source": "Game/field_items.gdc · Game/sinnoh_story.gdc · Game/underground_traders.gdc · WorldData/Sinnoh/hidden_items.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-great-marsh-yanma",
+    "title": "Sinnoh · Great Marsh’ta Yanma için doğru alan ve saat",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Pastoria Great Marsh’ta sabah, gündüz ve akşam 3–6. alanlarda Yanma yaklaşık %8,05. Giriş ₽500, 30 Safari Ball ve 500 adım.",
+    "details": [
+      "Pastoria City’nin kuzeyindeki Great Marsh giriş binasında Receptionist (2, 7). Girişten sonra tramvayın güney durağı Alan 5–6, orta durağı Alan 3–4.",
+      "Oyun saatiyle 05.00–20.59 arası 3–6. alanlar Yanma %8,05. Gece 1–2. alanlar yaklaşık %7,45, 3–4. alanlar %5,69, 5–6. alanlar %6,03. Yüzdeler etkin çim tablolarındaki taban karşılaşma paylarıdır.",
+      "Yanma’nın tur başına taban kaçışı %36,67. Bait ile %18,33, Mud ile %73,33. Bait yakalama katsayısını ×0,5, Mud ×2 yapar ve atışın kendisi de bir kaçış denemesi doğurur. Denk geldiğinde doğrudan Safari Ball atmak ilk yakalama şansını geciktirmez.",
+      "Üst kattaki Observer (4, 5) günlük tür listesini söyler. Bu sürümde alanın saat tablosu günlük ekleme yapılan genel tablodan önce seçildiği için Yanma rotası saat tablosuna dayanır."
+    ],
+    "terms": "sinnoh pastoria great marsh yanma yanmega 8,05 safari ball tramvay bait mud 500 adım",
+    "source": "Game/sinnoh_parks.gdc · Game/johto_safari.gdc · Game/land_encounters.gdc · Game/wild_time.gdc · Game/wild_rarity.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-money-route",
+    "title": "Sinnoh · Para rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Hearthome’da Amulet Coin → Valor Lakefront’ta günlük beş masa → Mine Badge’den sonra Iron Island Star Piece turu.",
+    "details": [
+      "1. Hearthome · kuzeydoğu (52, 11) kapısı → Amity Square. Görünür Amulet Coin (41, 9). Bir parti Pokémon’una tak ve iki savaşabilir Pokémon hazırla.",
+      "2. Route 214 üzerinden Valor Lakefront’a ulaştığında (34, 54) kapısından Seven Stars Restaurant’a gir. Beş açık masayı yen. Amulet Coin ile ₽21.120–22.720, aktif Money Charm ile ₽25.344–27.264.",
+      "3. Mine Badge sonrası Canalave · Sailor Udo (24, 50) → Iron Island. C1 (11, 9) → yan oda (12, 17) → Riley odası (29, 29) ve (14, 31). İlk tam tur ₽19.600. Sonraki UTC günlerinde yeniden gelen parçaları topla.",
+      "4. Restaurant ve Star Piece’lerin ikisi de UTC gününü izler. Türkiye saatiyle 03.00 sonrasında kontrol et. Tam günlük rota Amulet Coin ile ₽26.020–32.520, Money Charm da aktifken ₽30.244–37.064. Bu aralık, bir önceki gün dört Star Piece konumunun da temizlendiği gün içindir."
+    ],
+    "terms": "sinnoh sinnoh para rotası günlük para farmı hearthome amulet coin valor lakefront seven stars canalave iron island star piece",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_story.gdc · Game/studio_trainers.gdc · WorldData/item_resale.json · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-sinnoh-rare-hunt-route",
+    "title": "Sinnoh · Nadir Pokémon av rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Floaroma’da cuma Drifloon → Route 206 gizli mağarada Gible → Route 209 Spiritomb → Pastoria Great Marsh’ta Yanma.",
+    "details": [
+      "1. Mars yenildiyse cuma günü Valley Windworks (17, 20) konumundaki garantili Lv.15 Drifloon’a uğra. Giriş zamanı Türkiye saatiyle cuma 03.00–cumartesi 02.59.",
+      "2. Route 206 alt yoldaki (11, 35) gizli girişten Wayward Cave’e gir ve içeride (28, 54) merdiveninden alt kata in. Lv.17–20 Gible %3,70.",
+      "3. Hearthome’dan doğuya Route 209’a geç. Relic Badge ödülünden veya başka kaynaktan gelen Odd Keystone ile garantili Lv.25 Spiritomb savaşını aç.",
+      "4. Pastoria · Great Marsh’a oyun saatiyle 05.00–20.59 arasında gir. Tramvayla 3–6. alanlara geçip Yanma’yı yaklaşık %8,05 taban oranla ara. Giriş ₽500.",
+      "5. Mine Badge sonrası Iron Island para turunu yapıyorsan Riley’nin odasındaki Galactic ikilisini de yen. Riley (34, 3) bir kez garantili Riolu yumurtası verir."
+    ],
+    "terms": "sinnoh sinnoh nadir pokemon av rotası windworks drifloon gible wayward cave spiritomb yanma great marsh riolu riley",
+    "source": "Game/sinnoh_people.gdc · Game/sinnoh_parks.gdc · Game/field_items.gdc · Game/wild_rarity.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Sinnoh"
+  },
+  {
+    "id": "field-unova-nimbasa-sports-cash",
+    "title": "Unova · Nimbasa’da altı günlük sporcu savaşı",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Black 2’de ilk dört rozete ulaşmadan Big Stadium ve Small Court’taki altı tekli savaş günlük ₽15.100–15.500 taban ödül verir.",
+    "details": [
+      "Nimbasa City · Big Stadium kapısı (27, 17), Small Court kapısı (9, 17). Lobide (11, 8) geçidini kullanıp sahaya in. Her sahada üç tekli sporcu savaşı var. Oyun saatiyle 12.00–13.59 iki sahanın da maç saatinin dışında kalır.",
+      "İlk dört rozete ulaşmadan iki sahanın günlük taban toplamı pazartesi ve pazar ₽15.200, salı ₽15.400, çarşamba ₽15.300, perşembe ₽15.100, cuma ₽15.500, cumartesi ₽15.200. Gün seçimini oyun sunucusunun takvimi belirler.",
+      "Amulet Coin veya Luck Incense aynı erken aşama turunu ₽30.200–31.000 yapar. Money Charm da aktifse ₽36.240–37.200. Dört ve altı rozetle rakip kadroları genişler, şampiyonluk sonrasında ek sporcular gelir."
+    ],
+    "terms": "unova black 2 nimbasa big stadium small court spor sahaları günlük 6 savaş trainer para amulet coin 15500",
+    "source": "Game/unova_nimbasa_sports.gdc · Game/unova_state.gdc · Game/unova_trainers.gdc · Game/held_items.gdc · WorldData/Unova/stadium.json · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-collector-prices",
+    "title": "Unova · Icirrus ve Undella koleksiyoncu fiyatları",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Icirrus’ta Nugget ₽10.000, Star Piece ₽9.800 ve Big Pearl ₽7.500. Undella’da Relic Vase ₽50.000 ve Relic Crown ₽300.000.",
+    "details": [
+      "Icirrus City · (24, 35) bina girişi, içeride Ladislas (10, 11). Çantandaki uygun eşyayı seçip teklifi onayla. Nugget ₽10.000, Star Piece ₽9.800, Big Pearl ₽7.500, Pearl ₽1.400, Stardust ₽2.000.",
+      "Bu beş ürün için Ladislas’ın fiyatı normal Poké Mart satışının tam iki katı. Big Nugget ₽30.000, Pearl String ₽25.000 ve Comet Shard ₽60.000.",
+      "Undella Town · (24, 9) bina girişi, içeride Fumio (2, 5). Relic Copper ₽1.000, Silver ₽5.000, Gold ₽10.000, Vase ₽50.000, Band ₽100.000, Statue ₽200.000, Crown ₽300.000. Abyssal Ruins’ten çıkardığın Relic eşyaları burada sat.",
+      "Geçerli eşya çantandaysa onaylanan satış garantili. Fiyatlar eşya başına, koleksiyoncuya yeniden konuşarak başka eşya satabilirsin."
+    ],
+    "terms": "unova black 2 icirrus ladislas undella fumio koleksiyoncu nugget star piece big pearl comet shard relic crown abyssal ruins para",
+    "source": "Game/unova_collectors.gdc · Game/unova_undella.gdc · WorldData/Unova/collectors.json · WorldData/item_resale.json · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-black-white-daily",
+    "title": "Unova · Black Tower ve White Treehollow günlük çift ödeme",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Black City ve White Forest tesisleri ayrı günlük hak kullanır. Her birinin ilk tam turu ₽5.000–12.000 ve 300–500 Trainer EXP.",
+    "details": [
+      "Black City · (28, 18) kapısından Black Tower’a gir, Elisa (9, 6) ile konuş. White Forest · (29, 20) kapısından White Treehollow’a gir, Marques Carmichael (9, 6) ile konuş. Bu rotalar şehirler açılınca kullanılabilir.",
+      "Tam tur 10 oda. Her odada bir patron dövüşü var ve %50 ihtimalle önce bir ek eğitmen gelir. Bir tesis 10–20 savaşa, ortalama 15 savaşa denk gelir.",
+      "Aynı günlük dönemde her iki tesisi birer kez bitirirsen taban toplam ₽10.000–24.000. Aktif Money Charm ile ₽12.000–28.800. Tesis bitirme parası doğrudan dağıtılır, Amulet Coin çarpanı bu ödemeye uygulanmaz.",
+      "Unova’nın ikinci hikâyesi açıkken ilk günlük tam bitirişte Black Tower %5 Victini yumurtası, White Treehollow %5 Meloetta yumurtası dener. Her tesisin para ve yumurta hakkı kendi günlük sayacını kullanır."
+    ],
+    "terms": "unova black 2 black city black tower white forest white treehollow elisa 10 oda günlük 5 victini meloetta money charm",
+    "source": "Game/unova_black_tower.gdc · Game/unova_black_city.gdc · Game/unova_white_forest.gdc · Game/game_tuning.gdc · WorldData/game_tuning.json · WorldData/Unova/black_tower.json · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-grotto-hidden-ability",
+    "title": "Unova · Hidden Grotto’da garantili Hidden Ability",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Bianca’nın Route 5 öğreticisindeki Minccino garantili ve Skill Link yetenekli. Boş Grotto 256 uygun adımda bir %5 dolma denemesi yapar.",
+    "details": [
+      "Nimbasa’nın batısındaki Route 5’te Bianca’nın gösterdiği iki ağaç arasına git. Giriş kareleri (53, 8) ve (54, 8). İlk ders sırasında yuva %100 Lv.20–24 Minccino ile doldurulur. Türün Hidden Ability’si Skill Link’tir.",
+      "Boş bir Grotto her 256 uygun adımda %5 olasılıkla dolar. Doldurulan yuvaların %20’sinde Pokémon, %40’ında görünür eşya, %40’ında gizli eşya olur. Görünürde boşsa orta ganimet karesini de kontrol et.",
+      "Tekrar dolan Route 5 yuvasında Minccino payı %1. Boş yuva başına her 256 adımda bir Minccino gelme ihtimali %0,05. Route 13’te (59, 13) girişindeki yuvada Drifloon dolum başına %4, her 256 adımda boş yuva için %0,20.",
+      "Route 6’daki (37, 39) ve (57, 7) girişleriyle kontrol turunu genişlet. Grotto savaşı, Hidden Ability yuvası bulunan türlerde o yeteneği %100 seçer. Yuva doluyken mevcut bulguyu alarak sonraki dolum için boşalt."
+    ],
+    "terms": "unova black 2 hidden grotto route 5 bianca minccino skill link route 6 route 13 drifloon hidden ability 256",
+    "source": "Game/unova_grottoes.gdc · Game/unova_route5.gdc · Game/game_state.gdc · WorldData/Unova/grottoes.json · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-route-4-mandibuzz",
+    "title": "Unova · Perşembe günü garantili Mandibuzz",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 4’te (30, 89). Oyun sunucusunun takviminde perşembe günü bir garantili Lv.25 Mandibuzz karşılaşması.",
+    "details": [
+      "Castelia’nın kuzey kapısından Route 4’e çık. Black 2 haritasında (30, 89) konumundaki Mandibuzz ile konuş.",
+      "NPC, perşembe günleri görünür ve günlük karşılaşma hakkı bir kez açılır. Hak, sahne tamamlanıp savaş başlatıldığında işaretlenir.",
+      "Karşılaşma %100 ve Lv.25. Toplarını önceden hazırla. Sonraki deneme için sunucu takviminde bir sonraki perşembeyi bekle."
+    ],
+    "terms": "unova black 2 route 4 mandibuzz perşembe thursday vullaby castelia 30 89 sabit pokemon 25",
+    "source": "Game/unova_route4.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-relic-passage-volcarona",
+    "title": "Unova · PWT arkasındaki garantili Volcarona",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Driftveil PWT → Relic Passage → Relic Castle. Arka odadaki (16, 5) Volcarona ile konuşunca karşılaşma garantili.",
+    "details": [
+      "Clay ve Driftveil hikâyesi PWT yolunu açınca açık PWT alanındaki (7, 25) mağara kapısından Relic Passage’a gir.",
+      "İlk odada (57, 28) geçidiyle büyük odaya çık. Orada (89, 4) kapısıyla Relic Castle’a gir. Ardından iki sağ geçit (12, 7) ve (12, 7), sonra (6, 1) kapısı.",
+      "Arka odada (16, 5) konumundaki Volcarona’ya konuş. İlk deneme taban Lv.35. Black 2’nin yükseltilmiş seviye eğrisi etkinse Lv.71. Quick Ball veya uzun sürecek savaş için Timer Ball hazırlayabilirsin."
+    ],
+    "terms": "unova black 2 driftveil pwt relic passage relic castle volcarona larvesta 16 5 35 71 tünel",
+    "source": "Game/unova_relic_castle.gdc · Game/unova_static.gdc · Game/unova_second_half.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-driftveil-zorua",
+    "title": "Unova · Driftveil’de Rood’dan garantili Zorua",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Driftveil City’de Rood (7, 18). Evdeki Rood olayını tamamlayıp teklifini kabul edince tek seferlik Lv.5 Zorua.",
+    "details": [
+      "Driftveil City’de (37, 11) kapısından eski Team Plasma evine gir. İçeride (7, 18) konumundaki Rood ile konuş ve ilgili savaş ile hikâye sahnesini bitir.",
+      "Zorua teklifine evet de. Partide veya PC’de yer varsa hediye %100. Kabulü ertelersen Rood’a yeniden danışabilirsin.",
+      "Kurulu sürümün hediye seviye sınırı Lv.5. Teslimatta Poké Ball harcanmaz."
+    ],
+    "terms": "unova black 2 driftveil rood pokemon zorua zoroark hediye ücretsiz plasma ev 37 11 seviye 5",
+    "source": "Game/unova_driftveil.gdc · Game/unova_join.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-money-route",
+    "title": "Unova · Para rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Nimbasa spor salonları → Icirrus ve Undella koleksiyoncuları → harita açılınca Black Tower ve White Treehollow.",
+    "details": [
+      "1. Nimbasa’da oyun saatiyle 12.00–13.59 arasında Big Stadium (27, 17) → Small Court (9, 17). İlk dört rozet öncesi altı savaştan ₽15.100–15.500 taban. Bir parti üyesinde Amulet Coin veya Luck Incense ve aktif Money Charm ile ₽36.240–37.200.",
+      "2. Icirrus açılınca Ladislas (10, 11) için Nugget, Stardust ve Star Piece’leri sakla. Undella’ya geçtiğinde Relic eşyalarını Fumio (2, 5) ile bozdur.",
+      "3. Black City ve White Forest açılınca Black Tower · Elisa (9, 6) ve White Treehollow · Marques Carmichael (9, 6). İlk günlük tam tur tesis başına ₽5.000–12.000. İki tesisin günlük hakları ayrı.",
+      "4. Sporcu ve tesis sayaçları sunucunun yerel takvim gününü kullanır. Tesisleri, düzenli ilk tur ödülü yanında %5’lik özel yumurtaları hedeflediğinde rotaya ekle."
+    ],
+    "terms": "unova black 2 unova para rotası nimbasa stadium icirrus ladislas undella fumio black tower white treehollow",
+    "source": "Game/unova_nimbasa_sports.gdc · Game/unova_collectors.gdc · Game/unova_black_tower.gdc · WorldData/game_tuning.json · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  },
+  {
+    "id": "field-unova-rare-hunt-route",
+    "title": "Unova · Nadir Pokémon av rotası",
+    "category": "Region Farm",
+    "version": "0.988.0",
+    "summary": "Route 4 → Route 5 → Driftveil → PWT ve Relic Passage. Daha sonra Route 6 ve Route 13 Grotto’larını döngüye ekle.",
+    "details": [
+      "1. Sunucu takviminde perşembeyse Route 4 (30, 89) konumundaki garantili Lv.25 Mandibuzz’ı dene. Nimbasa’dan sonra Route 5 (53, 8) → Bianca’nın garantili Skill Link Minccino’su.",
+      "2. Driftveil’de eski Plasma evi (37, 11) → Rood (7, 18). Sahne tamamlandığında Lv.5 Zorua’yı garantili al.",
+      "3. PWT’de (7, 25) kapısı → Relic Passage → Relic Castle (16, 5). Garantili Volcarona. Yol tarifinin merdiven koordinatları Volcarona kaydında.",
+      "4. Route 6 Grotto’ları (37, 39) ve (57, 7), ardından Route 13 Drifloon yuvası (59, 13). Dolu yuvada ganimeti al. Yolculuktaki her 256 uygun adımda boş yuvanın dolma şansı %5."
+    ],
+    "terms": "unova black 2 unova nadir pokemon av rotası route 4 mandibuzz minccino skill link zorua volcarona hidden grotto drifloon",
+    "source": "Game/unova_route4.gdc · Game/unova_route5.gdc · Game/unova_driftveil.gdc · Game/unova_relic_castle.gdc · Game/unova_grottoes.gdc · WorldData/SoulSilver/world.ready",
+    "region": "Unova (Black 2)"
+  }
+]

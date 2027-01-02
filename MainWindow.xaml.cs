@@ -43,6 +43,7 @@ public partial class MainWindow : Window
     private readonly string[] _versions;
     private readonly string[] _questKinds;
     private readonly string[] _questRegions;
+    private readonly string[] _farmRegions;
     private readonly AuditItem[] _releaseNotes;
     private readonly HashSet<string> _bookmarks;
     private AuditReport? _report;
@@ -53,6 +54,7 @@ public partial class MainWindow : Window
     private int _versionIndex;
     private int _questKindIndex;
     private int _questRegionIndex;
+    private int _farmRegionIndex;
     private string _category = "";
     private bool _savedOnly;
     private string _gameFolder;
@@ -69,6 +71,8 @@ public partial class MainWindow : Window
             .Distinct().Order().Prepend("").ToArray();
         _questRegions = guide.Entries.Select(entry => entry.Region).OfType<string>()
             .Append("Unova").Distinct().Order().Prepend("").ToArray();
+        _farmRegions = guide.Entries.Where(entry => entry.Category == "Region Farm")
+            .Select(entry => entry.Region).OfType<string>().Distinct().Order().Prepend("").ToArray();
         _bookmarks = new HashSet<string>(Read<string[]>("bookmarks.json") ?? [], StringComparer.Ordinal);
         _bookmarks.IntersectWith(guide.Entries.Select(entry => entry.Id));
         _gameFolder = Read<string>("folder.json") ?? Audit.Detect();
@@ -202,6 +206,7 @@ public partial class MainWindow : Window
         PageTitle.Text = savedOnly ? "Kaydedilenler" : category.Length == 0 ? "Rehber kütüphanesi" : category;
         PageDescription.Text = savedOnly ? "Daha sonra açmak için kaydettiğin rehber kayıtları."
             : category == "Görevler" ? "Görevlerin başlangıç noktaları, tamamlanma adımları ve ödülleri."
+            : category == "Region Farm" ? "Para ve nadir Pokémon avı için bölge rotaları."
             : "PokémonMMO Godot · Mekanikler, konumlar ve farm rotaları";
         TopBadge.Text = $"{_guide.Entries.Length} kayıt";
         HeaderUpdates.Visibility = Visibility.Visible;
@@ -302,11 +307,14 @@ public partial class MainWindow : Window
         bool featured = !_savedOnly && query.Length == 0 && version.Length == 0 && _category.Length == 0;
         RouteShelf.Visibility = featured ? Visibility.Visible : Visibility.Collapsed;
         bool quests = _category == "Görevler" && !_savedOnly;
+        bool farm = _category == "Region Farm" && !_savedOnly;
         QuestFilters.Visibility = quests ? Visibility.Visible : Visibility.Collapsed;
+        FarmFilters.Visibility = farm ? Visibility.Visible : Visibility.Collapsed;
         var entries = featured
             ? _guide.Featured.Select(id => _guide.Entries.First(entry => entry.Id == id)).ToArray()
             : _index.Find(query, _category, version, permittedIds: _savedOnly ? _bookmarks : null,
-                questKind: quests ? _questKinds[_questKindIndex] : "", region: quests ? _questRegions[_questRegionIndex] : "");
+                questKind: quests ? _questKinds[_questKindIndex] : "",
+                region: farm ? _farmRegions[_farmRegionIndex] : quests ? _questRegions[_questRegionIndex] : "");
         var previous = (Results.SelectedItem as Entry)?.Id;
         Results.ItemsSource = entries;
         ResultsHeading.Text = featured ? "Sık başvurulan konular" : query.Length > 0 ? "Arama sonuçları" : "Kayıtlar";
@@ -341,6 +349,9 @@ public partial class MainWindow : Window
 
     private void QuestRegion_Click(object sender, RoutedEventArgs e)
         => OpenChoices(QuestRegionFilter, _questRegions, "Tüm bölgeler", _questRegionIndex, SelectQuestRegion);
+
+    private void FarmRegion_Click(object sender, RoutedEventArgs e)
+        => OpenChoices(FarmRegionFilter, _farmRegions, "Tüm bölgeler", _farmRegionIndex, SelectFarmRegion);
 
     private void OpenChoices(Button button, string[] options, string defaultLabel, int selected, Action<int> choose)
     {
@@ -378,6 +389,13 @@ public partial class MainWindow : Window
     {
         _questRegionIndex = choice;
         QuestRegionFilter.Content = choice == 0 ? "Tüm bölgeler" : _questRegions[choice];
+        RefreshLibrary();
+    }
+
+    private void SelectFarmRegion(int choice)
+    {
+        _farmRegionIndex = choice;
+        FarmRegionFilter.Content = choice == 0 ? "Tüm bölgeler" : _farmRegions[choice];
         RefreshLibrary();
     }
 
@@ -838,6 +856,17 @@ public partial class MainWindow : Window
         Search.Text = "The Missing Minute";
         if (Results.SelectedItem is not Entry { Id: "trial-guardian_dialga" })
             throw new InvalidOperationException("Filtreli Guardian araması çalışmadı.");
+        Search.Clear();
+        HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        _navigation["Region Farm"].RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (FarmFilters.Visibility != Visibility.Visible || QuestFilters.Visibility == Visibility.Visible || Results.Items.Count != 37)
+            throw new InvalidOperationException("Region Farm kataloğu açılmadı.");
+        SelectFarmRegion(Array.IndexOf(_farmRegions, "Unova (Black 2)"));
+        if (Results.Items.Count != 9 || Results.Items.OfType<Entry>().Any(entry => entry.Region != "Unova (Black 2)"))
+            throw new InvalidOperationException("Region Farm filtresi doğru bölge kayıtlarını göstermedi.");
+        Search.Text = "unova para rotası";
+        if (Results.SelectedItem is not Entry { Id: "field-unova-money-route" })
+            throw new InvalidOperationException("Filtreli Region Farm araması çalışmadı.");
         Search.Clear();
         HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         QuestNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
