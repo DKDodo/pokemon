@@ -92,7 +92,8 @@ public partial class App : Application
             ["sinnoh honey tree munchlax"] = "sinnoh-honey", ["altering cave smeargle"] = "altering-cave",
             ["newmoon night ferry 25 19"] = "sinnoh-travel", ["vs seeker rare candy"] = "sinnoh-vs-seeker",
             ["regigigas lv 70"] = "sinnoh-legend-regigigas", ["rotom old chateau lv 55"] = "sinnoh-legend-rotom",
-            ["blaine ember 11 7"] = "journal-boss-guardian_moltres", ["zuki bell tower 15 16"] = "trial-guardian_ho-oh"
+            ["blaine ember 11 7"] = "journal-boss-guardian_moltres", ["zuki bell tower 15 16"] = "trial-guardian_ho-oh",
+            ["dungeon scout route 209"] = "dungeon-scout-schedule", ["dungeon ne zaman açılıyor"] = "dungeon-scout-schedule"
         };
         foreach (var (query, expected) in cases)
             if (!search.Find(query, "", "").Any(entry => entry.Id.StartsWith(expected)))
@@ -171,6 +172,8 @@ public partial class App : Application
         Capture(window, Path.Combine(folder, "library.png"));
         window.TestRoutesAndBookmarks();
         Capture(window, Path.Combine(folder, "triple.png"));
+        window.TestDungeonClock();
+        Capture(window, Path.Combine(folder, "dungeon.png"));
         window.TestQuestFilters();
         Capture(window, Path.Combine(folder, "quests.png"));
         window.TestUpdates();
@@ -180,7 +183,7 @@ public partial class App : Application
         window.TestLibrary();
         Capture(window, Path.Combine(folder, "compact.png"));
         window.Close();
-        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, görev türü ve bölgesi, BP ve Triple kartları, kayıtlar, güncelleme ekranı, kompakt pencere");
+        File.WriteAllText(Path.Combine(folder, "status.txt"), "PASS · arama, görev filtreleri, kartlar, Dungeon Scout ve TSİ, güncelleme ekranı, kompakt pencere");
     }
 
     private static async Task<string> TestLiveUpdates(Guide guide, string outputPath)

@@ -4444,7 +4444,7 @@
       "1. Açık bir etkinlikte Dungeon Scout ile konuş. Uygun Easy, Normal, Hard veya Very Hard yolunu seç.",
       "2. Zindandaki bütün antrenörleri yen. Kapıyı açtıktan sonra koruyucuyla savaş.",
       "3. İlk galibiyet zorluğa göre 10, 20, 35 veya 60 Dungeon Token ve altın kutuyu verir. Token Trader, Z-Crystal ve Mega Stone satar.",
-      "4. Yakalamalarını kutularda saklayıp çıkışta teslim al. Güncel giriş ve açılış bilgisini oyun duyurusundan kontrol et."
+      "4. Yakalamalarını kutularda saklayıp çıkışta teslim al. Standart giriş rotalarını ve New York → Türkiye saat dönüşümünü Dungeon Scout kaydında aç."
     ],
     "source": "Game/event_dungeons.gdc · Game/dungeon_schedule.gdc",
     "terms": "Johto / Kanto / Sinnoh / Unova Etkinlik zindan dungeon scout token quest görev",

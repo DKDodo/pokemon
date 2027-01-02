@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
@@ -14,6 +15,8 @@ namespace SahaRehberi;
 public partial class MainWindow : Window
 {
     private const string UpdateButtonLabel = "Denetle ve güncelle";
+    private static readonly TimeZoneInfo NewYork = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+    private static readonly TimeZoneInfo Turkey = TimeZoneInfo.FindSystemTimeZoneById("Turkey Standard Time");
 
     private sealed record ReportCategory(string Name, string Label)
     {
@@ -76,6 +79,8 @@ public partial class MainWindow : Window
             })).ToArray();
 
         InitializeComponent();
+        DungeonDate.Text = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, NewYork)
+            .ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
         BuildNavigation();
         ReferenceVersion.Text = $"Oyun verisi · {guide.Baseline.Version}";
         TopBadge.Text = $"{guide.Entries.Length} kayıt";
@@ -386,9 +391,41 @@ public partial class MainWindow : Window
         ArticleTitle.Text = entry?.Title ?? "Kayıt seç";
         ArticleLead.Visibility = entry is null ? Visibility.Collapsed : Visibility.Visible;
         ArticleSummary.Text = entry?.Summary ?? "";
+        DungeonClock.Visibility = entry?.Id == "dungeon-scout-schedule" ? Visibility.Visible : Visibility.Collapsed;
         ArticleBody.ItemsSource = entry?.Details.Select(ArticleLine.FromText).ToArray();
         ArticleSource.Text = entry is null ? "" : $"Kaynak · {entry.Source}";
         ArticleScroll.ScrollToTop();
+    }
+
+    private void DungeonConvert_Click(object sender, RoutedEventArgs e)
+    {
+        if (!DateOnly.TryParseExact(DungeonDate.Text.Trim(), "dd.MM.yyyy", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var date)
+            || !TimeOnly.TryParseExact(DungeonTime.Text.Trim(), ["H:mm", "HH:mm", "h:mm tt", "hh:mm tt"],
+                CultureInfo.InvariantCulture, DateTimeStyles.None, out var time))
+        {
+            DungeonClockResult.Text = "Tarihi GG.AA.YYYY, saati 18:00 veya 6:00 PM biçiminde gir.";
+            return;
+        }
+
+        DateTime local = date.ToDateTime(time);
+        if (NewYork.IsInvalidTime(local))
+        {
+            DungeonClockResult.Text = "Yaz saatine geçiş nedeniyle bu saat New York’ta oluşmuyor.";
+            return;
+        }
+
+        try
+        {
+            TimeSpan[] offsets = NewYork.IsAmbiguousTime(local) ? NewYork.GetAmbiguousTimeOffsets(local) : [NewYork.GetUtcOffset(local)];
+            var times = offsets.Select(offset => TimeZoneInfo.ConvertTime(new DateTimeOffset(local, offset), Turkey))
+                .Order().Select(value => value.ToString("dd.MM.yyyy · HH:mm", CultureInfo.InvariantCulture) + " TSİ");
+            DungeonClockResult.Text = offsets.Length == 1 ? times.Single() : "Yaz saati değişimindeki iki karşılık · " + string.Join(" / ", times);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            DungeonClockResult.Text = "Bu tarih saat dönüşümü aralığının dışında.";
+        }
     }
 
     private void UpdateBookmarkButton(Entry? entry)
@@ -698,6 +735,34 @@ public partial class MainWindow : Window
         Search.Clear();
         HomeNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         QuestNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    }
+
+    internal void TestDungeonClock()
+    {
+        ResetSearch();
+        ShowLibrary("");
+        Search.Text = "Dungeon Scout rota";
+        Results.SelectedItem = Results.Items.OfType<Entry>().Single(entry => entry.Id == "dungeon-scout-schedule");
+        if (DungeonClock.Visibility != Visibility.Visible)
+            throw new InvalidOperationException("Dungeon Scout saat alanı görünmedi.");
+
+        foreach (var (date, time, expected) in new[]
+        {
+            ("02.01.2027", "6:00 PM", "03.01.2027 · 02:00 TSİ"),
+            ("02.07.2027", "18:00", "03.07.2027 · 01:00 TSİ"),
+            ("14.03.2027", "02:30", "bu saat New York’ta oluşmuyor"),
+            ("07.11.2027", "01:30", "07.11.2027 · 08:30 TSİ / 07.11.2027 · 09:30 TSİ")
+        })
+        {
+            DungeonDate.Text = date;
+            DungeonTime.Text = time;
+            DungeonConvert.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if (!DungeonClockResult.Text.Contains(expected, StringComparison.Ordinal))
+                throw new InvalidOperationException($"TSİ dönüşümü başarısız. {date} {time} · {DungeonClockResult.Text}");
+        }
+        DungeonDate.Text = "02.01.2027";
+        DungeonTime.Text = "6:00 PM";
+        DungeonConvert.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
     }
 
     internal void TestUpdates()
